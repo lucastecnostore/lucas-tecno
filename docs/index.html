@@ -201,12 +201,15 @@ const P=[
  {id:'bor',cat:'f',sec:'Fundas',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0},
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
+ // Protección completa: add17 = recargo para línea 17. ex = extra opcional con precio
+ {id:'pce',cat:'c',sec:'Protección completa',n:'Protección completa Económica',img:'magsafe-templado',p:9900,old:11500,tag:'Ahorrás $1.600',nt:'Funda MagSafe transparente anti-shock + cubre cámaras + templado clásico',m:range('11','17 Pro Max'),add17:1500,ex:['Sumá correa con brillos',3000,5500]},
+ {id:'pci',cat:'c',sec:'Protección completa',n:'Protección completa Intermedia',img:'combo-silicona-cubre',p:11900,tag:'Ahorrás hasta $2.100',nt:'Silicone Case o MagSafe de colores + cubre cámaras + templado antiespía',m:range('11','17 Pro Max'),add17:1500,v:[['Con Silicone Case',11900],['Con MagSafe de colores',12900]],ex:['Sumá correa con brillos',3000,5500]},
+ {id:'pcp',cat:'c',sec:'Protección completa',n:'Protección completa Premium',img:'combo-brillos',p:14900,old:16500,tag:'Ahorrás $1.600',nt:'Funda especial + cubre cámaras + templado antiespía. Con correa con brillos: $17.900',m:range('11','17 Pro Max'),add17:1500,v:[['Con brillo y MagSafe',14900],['Con brillos + cubre cámaras',14900],['Magnetic especial',14900],['MagSafe estilo metal',14900],['MagSafe con soporte',14900],['Selección Argentina',14900],['Importada modelo único',14900]],ex:['Sumá correa con brillos',3000,5500]},
  {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12500,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17: 3 x $14.000',m:[...range('XR','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
  {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
  {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
  {id:'kpre',cat:'c',sec:'Combos',n:'Combo premium: cable C a C 60W + MagSafe color',img:'magsafe-full-color',p:12500,nt:'Cable mallado de 60W',m:range('15','17 Pro Max')},
- {id:'kpro',cat:'c',sec:'Combos',n:'Protección completa',img:'combo-silicona-cubre',p:13500,nt:'Silicona + cubre cámaras + templado clásico',m:from('11')},
  {id:'kcz',cat:'c',sec:'Combos',n:'Silicona + cabezal 20W',img:'silicona-cabezal',p:14500,m:ALL},
  {id:'kaur',cat:'c',sec:'Combos',n:'Auriculares con cable + funda',img:'au-cable-iphone',p:15000,nt:'Ficha Lightning o C + silicona o MagSafe transparente',m:ALL,v:[['Ficha Lightning',15000],['Ficha C',15000]]},
  {id:'kbri',cat:'c',sec:'Combos',n:'Combo brillos protección total',img:'combo-brillos',p:18000,nt:'Funda con brillos + nice cord + templado',m:from('11')},
@@ -280,6 +283,7 @@ function render(){
   $('#grid').innerHTML=list.length?secs.map(sc=>{const it=list.filter(p=>p.sec===sc);return`<h2 class="sh">${esc(sc)}<small>${it.length} ${it.length>1?'productos':'producto'}</small></h2>`+it.map(card).join('')}).join(''):'<div class="empty">No encontré productos con ese filtro. Escribime y lo consulto.</div>';
 }
 
+function priceOf(p,vi,mod,ex){let v=vi>=0?p.v[vi][1]:(p.p17&&L17.includes(mod)?p.p17:p.p);if(p.add17&&L17.includes(mod))v+=p.add17;if(ex&&p.ex)v+=p.ex[1];return v}
 function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 
 function openP(id){
@@ -299,11 +303,14 @@ function openP(id){
       h+=`<label for="pc${i}">Color o diseño${n>1?' (funda '+(i+1)+')':''} <span style="font-weight:400;color:var(--mut)">opcional</span></label><input id="pc${i}" placeholder="Ej: rosa, negro, el que tengas">`;
     }
     if(n===1)h+=`<label>Cantidad</label><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="pq">1</output><button type="button" data-q="1" aria-label="Más">+</button></div>`;
+    if(p.ex)h+=`<label style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);font-weight:500;margin-top:14px"><input type="checkbox" id="pex" style="width:22px;height:22px;min-height:0"><span>${esc(p.ex[0])} por <b>${money(p.ex[1])}</b> más <s style="color:var(--mut)">${money(p.ex[2])}</s></span></label>`;
+    if(p.add17)h+=`<p style="font-size:13px;color:var(--mut);margin:8px 0 0">Línea 17: ${money(p.add17)} más.</p>`;
     h+=`<p id="perr" style="color:var(--acc);margin:8px 0 0;min-height:1em;font-size:14px"></p><button class="main" type="button" id="padd">Agregar al pedido</button>`;
   }
   $('#ppane').innerHTML=h;$('#psheet').classList.add('on');
-  const pv=$('#pv');if(pv)pv.onchange=()=>$('#pp').textContent=money(p.v[pv.value][1]);
-  if(p.p17&&n===1){const s=$('#pm0');s.onchange=()=>$('#pp').textContent=money(L17.includes(s.value.replace('iPhone ',''))?p.p17:p.p)}
+  const pv=$('#pv');
+  if(!p.line&&p.p){const upd=()=>{const s=$('#pm0'),e=$('#pex');$('#pp').textContent=money(priceOf(p,pv?+pv.value:-1,s?s.value.replace('iPhone ',''):'',e&&e.checked))};
+    [pv,$('#pm0'),$('#pex')].forEach(el=>{if(el)el.addEventListener('change',upd)})}
   if(p.line&&n===1){const s=$('#pm0');s.onchange=()=>{if(s.value)$('#pp').textContent=money(LINES[lineOf(s.value.replace('iPhone ',''))].p[0])}}
   const add=$('#padd');if(add)add.onclick=()=>{
     const items=[],mods=[];
@@ -320,10 +327,11 @@ function openP(id){
       save();updCart();close();return;
     }
     const vi=pv?+pv.value:-1,q=n===1?+$('#pq').value:1;
-    const opt=vi>=0?p.v[vi][0]:'';
+    const exOn=!!($('#pex')&&$('#pex').checked);
+    const opt=[vi>=0?p.v[vi][0]:'',exOn?'+ correa con brillos':''].filter(Boolean).join(' ');
     const key=p.id+'|'+opt+'|'+items.join('/');
     const ex=cart.find(c=>c.key===key);
-    if(ex)ex.q+=q;else cart.push({key,id:p.id,opt,det:items.join(' / '),q,price:vi>=0?p.v[vi][1]:(p.p17&&L17.includes(mods[0])?p.p17:p.p)});
+    if(ex)ex.q+=q;else cart.push({key,id:p.id,opt,det:items.join(' / '),q,price:priceOf(p,vi,mods[0],exOn)});
     save();updCart();close();
   };
 }
