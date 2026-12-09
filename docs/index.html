@@ -112,7 +112,7 @@ footer a{display:block;padding:4px 0}
 <section class="wrap hero">
   <div>
     <h1>Fundas, accesorios, audio, smartwatch y más, al mejor precio de Tucumán</h1>
-    <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. Cuanto más llevás, más ahorrás.</p>
+    <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. <b>Fundas y accesorios: 3 o más 5% OFF · 6 o más 8% OFF · 10 o más 10% OFF.</b></p>
     <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case y MagSafe transparente, del X al 16 Pro Max. Mezclá modelos y colores. Línea 17: 3 x $14.000.</span></div>
   </div>
   <div class="collage">
@@ -166,8 +166,8 @@ footer a{display:block;padding:4px 0}
    m (modelos que pide elegir), v (opciones con su precio)
    ========================================================= */
 const WA='5493815600218';
-// Descuento por monto, sobre productos sueltos (no aplica a combos ni a la promo de Silicone Case)
-const TIERS=[]; // Ej: [{min:30000,off:5}] para volver a activar descuento por monto
+// Promo por cantidad en fundas y accesorios
+const TIERS=[{min:3,off:5},{min:6,off:8},{min:10,off:10}]; // Descuento por CANTIDAD de fundas y accesorios sueltos (no aplica a combos, promo Silicone, audio, smartwatch ni vapers)
 // Promos por línea: [1 unidad, 2 unidades, 3 unidades]. Se pueden mezclar Silicone y MagSafe transparente de la misma línea
 const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17',p:[6500,12000,14000]},c:{n:'Línea 18',p:[8500,15000,21000]}};
 const L17=['17','17 Air','17 Pro','17 Pro Max'],L18=['18 Pro','18 Pro Max'];
@@ -235,10 +235,10 @@ const P=[
  // sec = subtítulo donde aparece. p17 = precio distinto para la línea 17
  {id:'tem',cat:'a',sec:'Templados',n:'Templado 9D clásico o antiespía',img:'ac-templado-9d',p:3000,nt:'Clásico $3.000 · antiespía $4.000',m:[...ALL,...L18],v:[['Clásico',3000],['Antiespía',4000]]},
  {id:'cub',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras',img:'ac-lens-11-17',alt:['ac-lens-brillo','ac-lens-varios'],p:4000,old:5500,p17:4500,nt:'Con brillos y de colores, del 11 al 17 Pro Max. Línea 17: $4.500',m:from('11')},
- {id:'cubm',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras completo metalizado',ico:'Metalizado completo',p:7500,nt:'Línea 17',m:L17},
+ {id:'cubm',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras completo metalizado',img:'mw-camm',p:7500,nt:'Línea 17',m:L17},
  {id:'cabc',cat:'a',sec:'Cables',n:'Cable clásico',img:'ac-cable-c-light',alt:['ac-cable-usb-light','ac-cable-cc'],p:5500,old:7500,v:[['USB-C a Lightning',5500],['USB a Lightning',5500],['USB-C a USB-C',5500]]},
  {id:'cabm',cat:'a',sec:'Cables',n:'Cable mallado de colores',img:'cable-cargador',p:5500,nt:'Mismo precio que el clásico',v:[['USB-C a Lightning',5500],['USB a Lightning',5500],['USB-C a USB-C',5500]]},
- {id:'c60',cat:'a',sec:'Cables',n:'Cable mallado carga rápida 60W',ico:'C a C 60W',p:6900,nt:'USB-C a USB-C, para iPhone 15 en adelante'},
+ {id:'c60',cat:'a',sec:'Cables',n:'Cable mallado carga rápida 60W',img:'ac-cable-60w',p:6900,nt:'USB-C a USB-C, para iPhone 15 en adelante'},
  {id:'c60a',cat:'a',sec:'Cables',n:'Cable USB-C Apple 60W, 1 metro',img:'ac-cable-60w',p:7500},
  {id:'czp',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha punto',img:'ac-cabezal-punto',p:8500,old:10500},
  {id:'czc',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha cruzada',img:'ac-cabezal-20w',p:9000,old:10500},
@@ -261,7 +261,7 @@ const P=[
  {id:'n_msdiam',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Diamante',img:'mw-msdiam',p:7000,nt:'Textura diamante, colores pastel.',m:from('11')},
  {id:'n_glossy',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glossy en caja',img:'mw-glossy',p:7000,nt:'Viene en caja, ideal para reventa.',m:from('11')},
  {id:'n_msmate',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Mate',img:'mw-msmate',p:7000,nt:'Traslúcida mate con anillo MagSafe.',m:from('11')},
- {id:'n_mssoft',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Soft Ecocuero',ico:'📦',p:7000,nt:'Ecocuero suave con anillo MagSafe.',m:from('11')},
+ {id:'n_mssoft',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Soft Ecocuero',img:'https://elbajoimportadora.com/wp-content/uploads/2026/12/cdea73c3-6f17-4fd1-a699-d80425f68542_f7ad5528-1748-4792-80df-a7fbe14c0238_upscayl_1x_upscayl-standar-300x300.jpg',p:7000,nt:'Ecocuero suave con anillo MagSafe.',m:from('11')},
  {id:'n_fulldiam',cat:'f',sec:'Fundas',n:'Full Diamante',img:'mw-fulldiam',p:7000,m:from('11')},
  {id:'n_butter',cat:'f',sec:'Fundas',n:'Butterfly',img:'mw-butter',p:7000,nt:'Strass con mariposa.',m:from('11')},
  {id:'n_leon',cat:'f',sec:'Fundas',n:'León Strass',img:'mw-leon',p:7000,nt:'Animal print con strass.',m:from('11')},
@@ -269,20 +269,20 @@ const P=[
  {id:'n_bri',cat:'f',sec:'Fundas',n:'Con brillo y soporte',img:'mw-bri',p:10000,m:from('11')},
  {id:'n_fas',cat:'f',sec:'Fundas',n:'Fashion Case Beautiful Completa',img:'mw-fas',p:10000,m:from('11')},
  {id:'n_tra',cat:'f',sec:'Fundas',n:'Transparente anti-shock',img:'mw-tra',p:4000,m:ALL},
- {id:'n_tra17',cat:'f',sec:'Fundas',n:'Transparente anti-shock línea 17',ico:'📦',p:4500,nt:'Para iPhone 17, 17 Pro y 17 Pro Max.',m:L17},
- {id:'n_surt',cat:'f',sec:'Fundas',n:'Fundas surtidas en oferta',ico:'📦',p:4000,nt:'Modelos y diseños surtidos, ideal para liquidar a buen precio.',m:ALL},
+ {id:'n_tra17',cat:'f',sec:'Fundas',n:'Transparente anti-shock línea 17',img:'https://elbajoimportadora.com/wp-content/uploads/2025/12/D_NQ_NP_940201-MLA93198809463_092025-O_11zon-300x300.webp',p:4500,nt:'Para iPhone 17, 17 Pro y 17 Pro Max.',m:L17},
+ {id:'n_surt',cat:'f',sec:'Fundas',n:'Fundas surtidas en oferta',img:'https://elbajoimportadora.com/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-01-at-13.13.58-2_11zon-300x300.webp',p:4000,nt:'Modelos y diseños surtidos, ideal para liquidar a buen precio.',m:ALL},
  {id:'n_fap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona para AirPods',img:'mw-fap',p:7000},
  {id:'n_silap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona AirPods Pro 2 (en cajita)',img:'mw-silap',p:9000,nt:'Colores surtidos.'},
  {id:'n_ecoap',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods Pro 2',img:'mw-ecoap',p:9500},
- {id:'n_ecoap4',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods 4',ico:'📦',p:9500},
- {id:'n_fapa',cat:'u',sec:'Para tus AirPods',n:'Protector AirPods animado',ico:'📦',p:8000},
+ {id:'n_ecoap4',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods 4',img:'https://elbajoimportadora.com/wp-content/uploads/2026/05/Funda-Eco-Cuero-Negro_11zon-300x300.jpeg',p:9500},
+ {id:'n_fapa',cat:'u',sec:'Para tus AirPods',n:'Protector AirPods animado',img:'https://pub-0c65103897ac4781b8750a053ca248df.r2.dev/products/1788538921025-ChatGPT-Image-4-sept-2026_-13_19_00.webp',p:8000},
  {id:'n_app3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 3ra generación',img:'mw-app3',p:31000},
- {id:'n_app2s',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2 (sin funciones avanzadas)',ico:'📦',p:19000},
+ {id:'n_app2s',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2 (sin funciones avanzadas)',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-26-at-6.32.10-PM_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:19000},
  {id:'n_yx36',cat:'u',sec:'Auriculares inalámbricos',n:'Auricular Bluetooth YX36 gamer',img:'mw-yx36',p:20500,nt:'Estilo gamer con luces.'},
  {id:'n_epacr',cat:'u',sec:'Auriculares con cable',n:'EarPods ficha Lightning (caja acrílica)',img:'mw-epacr',p:7000},
  {id:'n_epp',cat:'u',sec:'Auriculares con cable',n:'EarPods con plug 3.5 mm',img:'mw-epp',p:6500},
  {id:'n_jack',cat:'u',sec:'Auriculares con cable',n:'Adaptador headphone jack (Tipo C a auxiliar)',img:'mw-jack',p:6500},
- {id:'n_neon',cat:'a',sec:'Templados',n:'Templado neón',ico:'📦',p:2500,nt:'Borde de color neón.'},
+ {id:'n_neon',cat:'a',sec:'Templados',n:'Templado neón',img:'https://elbajoimportadora.com/wp-content/uploads/2026/05/51Eh36eBzgL_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:2500,nt:'Borde de color neón.'},
  {id:'n_cl2m',cat:'a',sec:'Cables',n:'Cable USB a Lightning 2 metros',img:'mw-cl2m',p:6500},
  {id:'n_mujiedi',cat:'a',sec:'Cables',n:'Cable USB a C Mujiedi',img:'mw-mujiedi',p:5500,nt:'Carcasa transparente.'},
  {id:'n_cmcc',cat:'a',sec:'Cables',n:'Cable mallado pastel C a C 1m',img:'mw-cmcc',p:5500,nt:'Colores surtidos.'},
@@ -290,8 +290,8 @@ const P=[
  {id:'n_ad25',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C (ficha americana)',img:'mw-ad25',p:8500},
  {id:'n_ad35',cat:'a',sec:'Cargadores',n:'Cabezal 35W Tipo C Apple (ficha argentina)',img:'mw-ad35',p:9500},
  {id:'n_ad35r',cat:'a',sec:'Cargadores',n:'Cabezal Tipo C redondo',img:'mw-ad35r',p:8500},
- {id:'n_s45',cat:'a',sec:'Cargadores',n:'Cabezal Samsung 45W Super Fast',ico:'🔌',p:7500,nt:'Carga súper rápida para Samsung'},
- {id:'n_sol45',cat:'a',sec:'Cargadores',n:'Cabezal Solma 45W PD',ico:'🔌',p:6500},
+ {id:'n_s45',cat:'a',sec:'Cargadores',n:'Cabezal Samsung 45W Super Fast',img:'https://elbajoimportadora.com/wp-content/uploads/2026/12/aRTICULOS-OCTUBRE-2026-11-12T133557.825_11zon-300x300.webp',p:7500,nt:'Carga súper rápida para Samsung'},
+ {id:'n_sol45',cat:'a',sec:'Cargadores',n:'Cabezal Solma 45W PD',img:'https://elbajoimportadora.com/wp-content/uploads/2026/12/aRTICULOS-OCTUBRE-73_11zon-300x300.webp',p:6500},
  {id:'n_add',cat:'a',sec:'Cargadores',n:'Cabezal 35W Dual patas rectas',img:'mw-add',p:9500},
  {id:'n_cab5',cat:'a',sec:'Cargadores',n:'Cabezal 5W entrada USB',img:'mw-cab5',p:7500},
  {id:'n_cc20',cat:'a',sec:'Cargadores',n:'Cargador completo C a C 20W',img:'mw-cc20',p:10500},
@@ -299,7 +299,7 @@ const P=[
  {id:'n_cl35',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 35W (ficha argentina)',img:'mw-cl35',p:10500},
  {id:'n_ctc',cat:'a',sec:'Cargadores',n:'Cargador completo Tipo C (ficha argentina)',img:'mw-ctc',p:10500},
  {id:'n_c40',cat:'a',sec:'Cargadores',n:'Cargador completo 40W C a C',img:'mw-c40',p:10500},
- {id:'n_cl25a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 25W (ficha argentina)',ico:'📦',p:12500},
+ {id:'n_cl25a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 25W (ficha argentina)',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-6.11.21-PM_upscayl_4x_upscayl-standard-4x_11zon-300x300.webp',p:12500},
  {id:'n_ms3en1',cat:'a',sec:'Cargadores',n:'Cargador MagSafe 3 en 1',img:'mw-ms3en1',p:19000,nt:'Celular, reloj y auriculares.'},
  {id:'n_s25',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo 25W',img:'mw-s25',p:14500},
  {id:'n_s120',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo C a C 120W',img:'mw-s120',p:13500},
@@ -323,8 +323,8 @@ const P=[
  {id:'n_selfie',cat:'a',sec:'Para tu celu',n:'Mini luz selfie clip',img:'mw-selfie',p:7000},
  {id:'n_portac',cat:'a',sec:'Correas y sogas',n:'Porta celular con correa',img:'mw-portac',p:7000},
  {id:'n_corcorta',cat:'a',sec:'Correas y sogas',n:'Correa corta con brillos strass',img:'mw-corcorta',p:5500},
- {id:'n_corcor',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste corazón',ico:'📦',p:9000},
- {id:'n_cormet',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste metal',ico:'📦',p:8500},
+ {id:'n_corcor',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste corazón',img:'https://elbajoimportadora.com/wp-content/uploads/2026/07/correa-ajuste-corazon_upscayl_1x_upscayl-standard-4x-300x300.png',p:9000},
+ {id:'n_cormet',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste metal',img:'https://elbajoimportadora.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-15-at-5.03.05-PM_11zon-1-300x300.webp',p:8500},
  {id:'n_sco',cat:'a',sec:'Correas y sogas',n:'Soga de cordón',img:'mw-sco',p:5500},
  {id:'n_snc',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada corta',img:'mw-snc',p:5500},
  {id:'n_snl',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada larga',img:'mw-snl',p:9000},
@@ -334,10 +334,10 @@ const P=[
  {id:'n_sst',cat:'a',sec:'Correas y sogas',n:'Soga iPhone Strap reforzada',img:'mw-sst',p:15500},
  {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'mw-pca',p:7000},
  {id:'n_com',cat:'a',sec:'Protectores',n:'Protector de cable (animalitos)',img:'mw-com',p:4000},
- {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',ico:'📦',p:2500,nt:'Diseños surtidos.'},
- {id:'p_go4',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 4 Pro',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
- {id:'p_clip5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Clip 5',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
- {id:'p_go5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 5',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',img:'https://elbajoimportadora.com/wp-content/uploads/2026/08/mai-image-2.5-image-edit_a_puedes_agrandar_mej_upscayl_1x_realesrgan-x4plus-300x300.jpg',p:2500,nt:'Diseños surtidos.'},
+ {id:'p_go4',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 4 Pro',img:'https://elbajoimportadora.com/wp-content/uploads/2025/10/Parlante-Jbl-Go4-Pro-Portatil-1-300x300.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'p_clip5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Clip 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-30-at-6.11.59-PM_upscayl_1x_upscayl-standard-4x_11zon.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'p_go5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-30-at-16.24.18_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
  {id:'v_ignite2500',cat:'v',sec:'Vapers',n:"Ignite 2500",img:'vp-ignite2500',p:6500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_lostmarymo',cat:'v',sec:'Vapers',n:"Lost Mary MO5000",img:'vp-lostmarymo',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_elfbc5000',cat:'v',sec:'Vapers',n:"Elf Bar BC 5000",img:'vp-elfbc5000',p:11000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
@@ -379,7 +379,8 @@ const P=[
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
-const pic=(p,cls='')=>p.img?`<img class="${cls}" src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy">`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
+const src=i=>/^https?:/.test(i)?i:`img/${i}.jpg`;
+const pic=(p,cls='')=>p.img?`<img class="${cls}" src="${src(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
 const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Audio'],['s','Smartwatch'],['v','Vapers'],['a','Accesorios']];
 let tab='all',cart=[];
 try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
@@ -403,7 +404,7 @@ function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 function openP(id){
   const p=byId(id),n=p.units||1;
   let h=`<div class="hd"><h2 id="pt" style="font-size:22px">${esc(p.n)}</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${pic(p,'big')}`;
-  if(p.alt)h+=`<div class="collage" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">${p.alt.map(a=>`<img src="img/${a}.jpg" alt="" loading="lazy" style="grid-row:auto;aspect-ratio:1">`).join('')}</div>`;
+  if(p.alt)h+=`<div class="collage" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">${p.alt.map(a=>`<img src="${src(a)}" alt="" loading="lazy" style="grid-row:auto;aspect-ratio:1">`).join('')}</div>`;
   if(p.nt)h+=`<p style="color:var(--mut);margin:0 0 6px">${esc(p.nt)}</p>`;
   if(!p.p){
     h+=p.link?`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${p.link}" target="_blank" rel="noopener">Ver catálogo</a>`:'';
@@ -463,18 +464,18 @@ function afterAdd(p,mod){
 function close(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 
 function calc(){
-  let combos=0,loose=0;const lu={a:0,b:0,c:0};
+  let combos=0,loose=0,fa=0,faU=0;const lu={a:0,b:0,c:0};
   for(const c of cart){const p=byId(c.id);
     if(c.ln)lu[c.ln]+=c.q;
     else if(p.cat==='c')combos+=c.price*c.q;
-    else loose+=c.price*c.q;}
+    else{loose+=c.price*c.q;if(p.cat==='f'||p.cat==='a'){fa+=c.price*c.q;faU+=c.q}}}
   const lt={};let sil=0,silU=0;
   for(const k in lu){const u=lu[k],P3=LINES[k].p,r=u%3;lt[k]=Math.floor(u/3)*P3[2]+(r===2?P3[1]:r===1?P3[0]:0);sil+=lt[k];silU+=u}
-  const tier=[...TIERS].reverse().find(t=>loose>=t.min);
-  const off=tier?Math.round(loose*tier.off/100):0;
-  const next=TIERS.find(t=>loose<t.min);
+  const tier=[...TIERS].reverse().find(t=>faU>=t.min);
+  const off=tier?Math.round(fa*tier.off/100):0;
+  const next=TIERS.find(t=>faU<t.min);
   const full=cart.reduce((a,c)=>a+c.price*c.q,0);
-  return{lu,lt,silU,sil,combos,loose,off,tier,next,total:sil+combos+loose-off,full,count:cart.reduce((a,c)=>a+c.q*(byId(c.id).units||1),0)};
+  return{lu,lt,silU,sil,combos,loose,fa,faU,off,tier,next,total:sil+combos+loose-off,full,count:cart.reduce((a,c)=>a+c.q*(byId(c.id).units||1),0)};
 }
 function updCart(){
   const k=calc();
@@ -491,11 +492,11 @@ function openCart(){
   for(const l in k.lu)if(k.lu[l])h+=`<div><span>Fundas ${LINES[l].n} × ${k.lu[l]}${k.lu[l]>1?' (promo)':''}</span><span>${money(k.lt[l])}</span></div>`;
   if(k.combos)h+=`<div><span>Combos</span><span>${money(k.combos)}</span></div>`;
   if(k.loose)h+=`<div><span>Productos sueltos</span><span>${money(k.loose)}</span></div>`;
-  if(k.off)h+=`<div class="d"><span>Descuento ${k.tier.off}% por monto</span><span>−${money(k.off)}</span></div>`;
+  if(k.off)h+=`<div class="d"><span>Descuento ${k.tier.off}% por cantidad</span><span>−${money(k.off)}</span></div>`;
   if(k.full>k.total)h+=`<div class="d"><span>Estás ahorrando</span><span>${money(k.full-k.total)}</span></div>`;
   h+=`<div class="g"><span>Total</span><span>${money(k.total)}</span></div></div>`;
   for(const l in k.lu)if(k.lu[l]%3===2){const P3=LINES[l].p;h+=`<div class="meter">Sumá 1 funda más de ${LINES[l].n} y te llevás 3 por ${money(P3[2])} (pagás solo ${money(P3[2]-P3[1])} más).</div>`}
-  if(k.next){const pct=Math.min(100,k.loose/k.next.min*100);h+=`<div class="meter">Te faltan <b>${money(k.next.min-k.loose)}</b> en productos sueltos para tener <b>${k.next.off}% de descuento</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}
+  if(k.next){const pct=Math.min(100,k.faU/k.next.min*100);h+=`<div class="meter">Sumá <b>${k.next.min-k.faU}</b> ${k.next.min-k.faU>1?'productos':'producto'} más de fundas o accesorios y tenés <b>${k.next.off}% de descuento</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}
   h+=`<label for="cn">Tu nombre</label><input id="cn" autocomplete="name" placeholder="Nombre y apellido">
   <label>¿Cómo lo recibís?</label><div class="opts">
   <label><input type="radio" name="en" value="Uber Flash (Tucumán Capital)" checked><span><b>Uber Flash</b><br><small>Tucumán Capital, el envío lo pagás aparte</small></span></label>
