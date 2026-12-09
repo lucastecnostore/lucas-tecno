@@ -111,9 +111,9 @@ footer a{display:block;padding:4px 0}
 <main>
 <section class="wrap hero">
   <div>
-    <h1>Fundas, auriculares y accesorios para iPhone, al mejor precio de Tucumán</h1>
+    <h1>Fundas, accesorios, audio, smartwatch y más, al mejor precio de Tucumán</h1>
     <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. Cuanto más llevás, más ahorrás.</p>
-    <div class="promo"><strong>3 x $12.500</strong><span>Silicone Case y MagSafe transparente, del XR al 16 Pro Max. Mezclá modelos y colores. Línea 17: 3 x $14.000.</span></div>
+    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case y MagSafe transparente, del X al 16 Pro Max. Mezclá modelos y colores. Línea 17: 3 x $14.000.</span></div>
   </div>
   <div class="collage">
     <img src="img/silicone-premium.jpg" alt="Silicone Case de colores">
@@ -169,7 +169,7 @@ const WA='5493815600218';
 // Descuento por monto, sobre productos sueltos (no aplica a combos ni a la promo de Silicone Case)
 const TIERS=[]; // Ej: [{min:30000,off:5}] para volver a activar descuento por monto
 // Promos por línea: [1 unidad, 2 unidades, 3 unidades]. Se pueden mezclar Silicone y MagSafe transparente de la misma línea
-const LINES={a:{n:'XR al 16 Pro Max',p:[5500,10000,12500]},b:{n:'Línea 17',p:[6500,12000,14000]},c:{n:'Línea 18',p:[8500,15000,21000]}};
+const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17',p:[6500,12000,14000]},c:{n:'Línea 18',p:[8500,15000,21000]}};
 const L17=['17','17 Air','17 Pro','17 Pro Max'],L18=['18 Pro','18 Pro Max'];
 const lineOf=m=>L18.includes(m)?'c':L17.includes(m)?'b':'a';
 const ALL=['X / XS','XR','XS Max','11','11 Pro','11 Pro Max','12 / 12 Pro','12 Pro Max','13','13 Pro','13 Pro Max','14','14 Plus','14 Pro','14 Pro Max','15','15 Plus','15 Pro','15 Pro Max','16','16 Plus','16 Pro','16 Pro Max','17','17 Air','17 Pro','17 Pro Max'];
@@ -177,8 +177,8 @@ const from=m=>ALL.slice(ALL.indexOf(m));
 const range=(a,b)=>ALL.slice(ALL.indexOf(a),ALL.indexOf(b)+1);
 const P=[
  // cat: f=fundas, c=combos, a=accesorios. price 0 = consultar. models: null = no pide modelo
- {id:'sil',cat:'f',sec:'Silicone y MagSafe transparente',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.500',nt:'Todos los colores. Combinala con MagSafe transparente en la promo',m:[...range('XR','16 Pro Max'),...L17,...L18],line:1},
- {id:'msp',cat:'f',sec:'Silicone y MagSafe transparente',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.500',nt:'Con anillo magnético. Combinala con Silicone Case en la promo',m:[...range('XR','16 Pro Max'),...L17],line:1},
+ {id:'sil',cat:'f',sec:'Silicone y MagSafe transparente',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'Todos los colores. Combinala con MagSafe transparente en la promo',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
+ {id:'msp',cat:'f',sec:'Silicone y MagSafe transparente',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17],line:1},
  {id:'holo',cat:'f',sec:'Fundas',n:'Holográficas con brillo',img:'holografica',p:5500,old:8500,nt:'Nuevo ingreso',m:['12 Pro Max']},
  {id:'brr',cat:'f',sec:'Fundas',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,old:8500,nt:'Consultá modelos',m:from('11')},
  {id:'puf',cat:'f',sec:'Fundas',n:'Estilo puffer',img:'puffer',p:6500,old:8500,nt:'Consultá modelos disponibles',m:from('11')},
@@ -202,7 +202,7 @@ const P=[
  {id:'bor',cat:'f',sec:'Fundas',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0},
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
- {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12500,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17: 3 x $14.000',m:[...range('XR','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
+ {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17: 3 x $14.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
  {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
  {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
@@ -233,7 +233,7 @@ const P=[
  {id:'cap',cat:'u',sec:'Para tus AirPods',n:'Cubre AirPods con diseño',img:'au-cubre-airpods',p:9500},
  // ---------- ACCESORIOS ----------
  // sec = subtítulo donde aparece. p17 = precio distinto para la línea 17
- {id:'tem',cat:'a',sec:'Templados',n:'Templado 9D',img:'ac-templado-9d',p:3000,nt:'Clásico $3.000 · antiespía $4.000',m:[...ALL,...L18],v:[['Clásico',3000],['Antiespía',4000]]},
+ {id:'tem',cat:'a',sec:'Templados',n:'Templado 9D clásico o antiespía',img:'ac-templado-9d',p:3000,nt:'Clásico $3.000 · antiespía $4.000',m:[...ALL,...L18],v:[['Clásico',3000],['Antiespía',4000]]},
  {id:'cub',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras',img:'ac-lens-11-17',alt:['ac-lens-brillo','ac-lens-varios'],p:4000,old:5500,p17:4500,nt:'Con brillos y de colores, del 11 al 17 Pro Max. Línea 17: $4.500',m:from('11')},
  {id:'cubm',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras completo metalizado',ico:'Metalizado completo',p:7500,nt:'Línea 17',m:L17},
  {id:'cabc',cat:'a',sec:'Cables',n:'Cable clásico',img:'ac-cable-c-light',alt:['ac-cable-usb-light','ac-cable-cc'],p:5500,old:7500,v:[['USB-C a Lightning',5500],['USB a Lightning',5500],['USB-C a USB-C',5500]]},
@@ -243,16 +243,131 @@ const P=[
  {id:'czp',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha punto',img:'ac-cabezal-punto',p:8500,old:10500},
  {id:'czc',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha cruzada',img:'ac-cabezal-20w',p:9000,old:10500},
  {id:'car',cat:'a',sec:'Cargadores',n:'Cargador 25W + cable C a Lightning',img:'cargador-2en1',p:12000,old:18000,nt:'2 en 1, caja cerrada'},
- {id:'c35',cat:'a',sec:'Cargadores',n:'Cargador completo 35W C a C',img:'ac-cargador-35w',p:0},
+ {id:'c35',cat:'a',sec:'Cargadores',n:'Cargador completo 35W C a C',img:'ac-cargador-35w',p:10500},
  {id:'msc',cat:'a',sec:'Cargadores',n:'Cargador magnético MagSafe',img:'ac-magsafe-charger',p:14000,old:16200},
  {id:'bat',cat:'a',sec:'Cargadores',n:'Battery pack magnético 5.000 mAh',img:'ac-battery',p:19500,old:25000},
- {id:'awc',cat:'a',sec:'Cargadores',n:'Cargador magnético Apple Watch',img:'ac-watch-charger',p:0},
+ {id:'awc',cat:'a',sec:'Cargadores',n:'Cargador magnético Apple Watch',img:'ac-watch-charger',p:18000},
  {id:'corr',cat:'a',sec:'Para tu celu',n:'Strap luxury con strass',img:'ac-strap',p:5500},
  {id:'circ',cat:'a',sec:'Para tu celu',n:'Soporte MagSafe de silicona',img:'ac-soporte-magsafe',p:2500},
  {id:'vent',cat:'a',sec:'Para tu celu',n:'Ventosa para celular',img:'ac-ventosas',p:2500,old:3500},
  {id:'aro',cat:'a',sec:'Para tu celu',n:'Aro de luz para el celu',ico:'Aro de luz',p:7000,nt:'Se pega atrás del celular'},
- {id:'tar',cat:'a',sec:'Para tu celu',n:'Tarjetero MagSafe',img:'ac-tarjetero',p:0,nt:'Varios colores'},
- {id:'sw',cat:'a',sec:'Smartwatches',n:'Smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/catalogo-smartwatch/',nt:'Mirá todos los modelos en el catálogo'}
+ {id:'tar',cat:'a',sec:'Para tu celu',n:'Tarjetero MagSafe de cuero',img:'ac-tarjetero',p:11000,nt:'Varios colores'},
+ {id:'sw',cat:'a',sec:'Smartwatches',n:'Smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/catalogo-smartwatch/',nt:'Mirá todos los modelos en el catálogo'},
+ // ---------- NUEVOS (desde la web mayorista, precio sugerido) ----------
+ {id:'n_msop',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Opaca de colores',img:'mw-msop',p:7000,nt:'Acabado mate con anillo MagSafe y protector de cámara.',m:from('11')},
+ {id:'n_frosty',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Frosty',img:'mw-frosty',p:7000,nt:'Diseño escarchado con anillo MagSafe.',m:from('11')},
+ {id:'n_glow',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glow',img:'mw-glow',p:7000,nt:'Brillos con anillo MagSafe de color.',m:from('11')},
+ {id:'n_natbri',cat:'f',sec:'Fundas MagSafe',n:'MagSafe natural con brillos',img:'mw-natbri',p:7000,m:from('11')},
+ {id:'n_msdiam',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Diamante',img:'mw-msdiam',p:7000,nt:'Textura diamante, colores pastel.',m:from('11')},
+ {id:'n_glossy',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glossy en caja',img:'mw-glossy',p:7000,nt:'Viene en caja, ideal para reventa.',m:from('11')},
+ {id:'n_msmate',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Mate',img:'mw-msmate',p:7000,nt:'Traslúcida mate con anillo MagSafe.',m:from('11')},
+ {id:'n_mssoft',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Soft Ecocuero',ico:'📦',p:7000,nt:'Ecocuero suave con anillo MagSafe.',m:from('11')},
+ {id:'n_fulldiam',cat:'f',sec:'Fundas',n:'Full Diamante',img:'mw-fulldiam',p:7000,m:from('11')},
+ {id:'n_butter',cat:'f',sec:'Fundas',n:'Butterfly',img:'mw-butter',p:7000,nt:'Strass con mariposa.',m:from('11')},
+ {id:'n_leon',cat:'f',sec:'Fundas',n:'León Strass',img:'mw-leon',p:7000,nt:'Animal print con strass.',m:from('11')},
+ {id:'n_ecocuero',cat:'f',sec:'Fundas',n:'Ecocuero con tarjetero',img:'mw-ecocuero',p:7000,nt:'Con bolsillo para tarjetas.',m:from('11')},
+ {id:'n_bri',cat:'f',sec:'Fundas',n:'Con brillo y soporte',img:'mw-bri',p:10000,m:from('11')},
+ {id:'n_fas',cat:'f',sec:'Fundas',n:'Fashion Case Beautiful Completa',img:'mw-fas',p:10000,m:from('11')},
+ {id:'n_tra',cat:'f',sec:'Fundas',n:'Transparente anti-shock',img:'mw-tra',p:4000,m:ALL},
+ {id:'n_tra17',cat:'f',sec:'Fundas',n:'Transparente anti-shock línea 17',ico:'📦',p:4500,nt:'Para iPhone 17, 17 Pro y 17 Pro Max.',m:L17},
+ {id:'n_surt',cat:'f',sec:'Fundas',n:'Fundas surtidas en oferta',ico:'📦',p:4000,nt:'Modelos y diseños surtidos, ideal para liquidar a buen precio.',m:ALL},
+ {id:'n_fap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona para AirPods',img:'mw-fap',p:7000},
+ {id:'n_silap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona AirPods Pro 2 (en cajita)',img:'mw-silap',p:9000,nt:'Colores surtidos.'},
+ {id:'n_ecoap',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods Pro 2',img:'mw-ecoap',p:9500},
+ {id:'n_ecoap4',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods 4',ico:'📦',p:9500},
+ {id:'n_fapa',cat:'u',sec:'Para tus AirPods',n:'Protector AirPods animado',ico:'📦',p:8000},
+ {id:'n_app3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 3ra generación',img:'mw-app3',p:31000},
+ {id:'n_app2s',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2 (sin funciones avanzadas)',ico:'📦',p:19000},
+ {id:'n_yx36',cat:'u',sec:'Auriculares inalámbricos',n:'Auricular Bluetooth YX36 gamer',img:'mw-yx36',p:20500,nt:'Estilo gamer con luces.'},
+ {id:'n_epacr',cat:'u',sec:'Auriculares con cable',n:'EarPods ficha Lightning (caja acrílica)',img:'mw-epacr',p:7000},
+ {id:'n_epp',cat:'u',sec:'Auriculares con cable',n:'EarPods con plug 3.5 mm',img:'mw-epp',p:6500},
+ {id:'n_jack',cat:'u',sec:'Auriculares con cable',n:'Adaptador headphone jack (Tipo C a auxiliar)',img:'mw-jack',p:6500},
+ {id:'n_neon',cat:'a',sec:'Templados',n:'Templado neón',ico:'📦',p:2500,nt:'Borde de color neón.'},
+ {id:'n_cl2m',cat:'a',sec:'Cables',n:'Cable USB a Lightning 2 metros',img:'mw-cl2m',p:6500},
+ {id:'n_mujiedi',cat:'a',sec:'Cables',n:'Cable USB a C Mujiedi',img:'mw-mujiedi',p:5500,nt:'Carcasa transparente.'},
+ {id:'n_cmcc',cat:'a',sec:'Cables',n:'Cable mallado pastel C a C 1m',img:'mw-cmcc',p:5500,nt:'Colores surtidos.'},
+ {id:'n_css',cat:'a',sec:'Cables',n:'Cable C a C Samsung carga rápida',img:'mw-css',p:7000},
+ {id:'n_ad25',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C (ficha americana)',img:'mw-ad25',p:8500},
+ {id:'n_ad35',cat:'a',sec:'Cargadores',n:'Cabezal 35W Tipo C Apple (ficha argentina)',img:'mw-ad35',p:9500},
+ {id:'n_ad35r',cat:'a',sec:'Cargadores',n:'Cabezal Tipo C redondo',img:'mw-ad35r',p:8500},
+ {id:'n_add',cat:'a',sec:'Cargadores',n:'Cabezal 35W Dual patas rectas',img:'mw-add',p:9500},
+ {id:'n_cab5',cat:'a',sec:'Cargadores',n:'Cabezal 5W entrada USB',img:'mw-cab5',p:7500},
+ {id:'n_cc20',cat:'a',sec:'Cargadores',n:'Cargador completo C a C 20W',img:'mw-cc20',p:10500},
+ {id:'n_cl20',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 20W',img:'mw-cl20',p:10500},
+ {id:'n_cl35',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 35W (ficha argentina)',img:'mw-cl35',p:10500},
+ {id:'n_ctc',cat:'a',sec:'Cargadores',n:'Cargador completo Tipo C (ficha argentina)',img:'mw-ctc',p:10500},
+ {id:'n_c40',cat:'a',sec:'Cargadores',n:'Cargador completo 40W C a C',img:'mw-c40',p:10500},
+ {id:'n_cl25a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 25W (ficha argentina)',ico:'📦',p:12500},
+ {id:'n_ms3en1',cat:'a',sec:'Cargadores',n:'Cargador MagSafe 3 en 1',img:'mw-ms3en1',p:19000,nt:'Celular, reloj y auriculares.'},
+ {id:'n_s25',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo 25W',img:'mw-s25',p:14500},
+ {id:'n_s120',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo C a C 120W',img:'mw-s120',p:13500},
+ {id:'n_bp10',cat:'a',sec:'Cargadores',n:'Battery Pack 10.000 mAh',img:'mw-bp10',p:22500},
+ {id:'n_bp20',cat:'a',sec:'Cargadores',n:'Battery Pack 20.000 mAh',img:'mw-bp20',p:29000},
+ {id:'n_turbo',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Motorola TurboPower 25',img:'mw-turbo',p:7000,nt:'Entrada USB, cable V8.'},
+ {id:'n_au20',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto USB-C Apple 20W',img:'mw-au20',p:13500},
+ {id:'n_au45',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Tipo C Samsung 45W',img:'mw-au45',p:14500},
+ {id:'n_popcor',cat:'a',sec:'Para tu celu',n:'Popsocket corazón',img:'mw-popcor',p:4000,nt:'Colores surtidos.'},
+ {id:'n_popbri',cat:'a',sec:'Para tu celu',n:'Popsocket corazón con brillo',img:'mw-popbri',p:4000},
+ {id:'n_pol',cat:'a',sec:'Para tu celu',n:'Popsocket soporte liso',img:'mw-pol',p:4000},
+ {id:'n_pod',cat:'a',sec:'Para tu celu',n:'Popsocket soporte diamante',img:'mw-pod',p:4000},
+ {id:'n_poc',cat:'a',sec:'Para tu celu',n:'Popsocket piedra corazón',img:'mw-poc',p:4000},
+ {id:'n_pegat',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa doble círculo',img:'mw-pegat',p:3000},
+ {id:'n_sopapa',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa rectangular con adhesivo',img:'mw-sopapa',p:3500},
+ {id:'n_venc',cat:'a',sec:'Para tu celu',n:'Ventosas corazón',img:'mw-venc',p:2500},
+ {id:'n_s806',cat:'a',sec:'Soportes',n:'Soporte de mesa plegable S806',img:'mw-s806',p:5000,nt:'Plegable.'},
+ {id:'n_rt918',cat:'a',sec:'Soportes',n:'Soporte magnético para auto RT918',img:'mw-rt918',p:7000},
+ {id:'n_standw',cat:'a',sec:'Soportes',n:'Soporte stand para smartwatch',img:'mw-standw',p:4000},
+ {id:'n_sot',cat:'a',sec:'Soportes',n:'Soporte metálico para tablet',img:'mw-sot',p:40000},
+ {id:'n_selfie',cat:'a',sec:'Para tu celu',n:'Mini luz selfie clip',img:'mw-selfie',p:7000},
+ {id:'n_portac',cat:'a',sec:'Correas y sogas',n:'Porta celular con correa',img:'mw-portac',p:7000},
+ {id:'n_corcorta',cat:'a',sec:'Correas y sogas',n:'Correa corta con brillos strass',img:'mw-corcorta',p:5500},
+ {id:'n_corcor',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste corazón',ico:'📦',p:9000},
+ {id:'n_cormet',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste metal',ico:'📦',p:8500},
+ {id:'n_sco',cat:'a',sec:'Correas y sogas',n:'Soga de cordón',img:'mw-sco',p:5500},
+ {id:'n_snc',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada corta',img:'mw-snc',p:5500},
+ {id:'n_snl',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada larga',img:'mw-snl',p:9000},
+ {id:'n_snco',cat:'a',sec:'Correas y sogas',n:'Nice cordón largo',img:'mw-snco',p:9000},
+ {id:'n_sca',cat:'a',sec:'Correas y sogas',n:'Soga correa ajustable para funda',img:'mw-sca',p:7500},
+ {id:'n_scs',cat:'a',sec:'Correas y sogas',n:'Soga correa larga con strass',img:'mw-scs',p:9000},
+ {id:'n_sst',cat:'a',sec:'Correas y sogas',n:'Soga iPhone Strap reforzada',img:'mw-sst',p:15500},
+ {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'mw-pca',p:7000},
+ {id:'n_com',cat:'a',sec:'Protectores',n:'Protector de cable (animalitos)',img:'mw-com',p:4000},
+ {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',ico:'📦',p:2500,nt:'Diseños surtidos.'},
+ {id:'p_go4',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 4 Pro',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'p_clip5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Clip 5',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'p_go5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 5',ico:'🔊',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
+ {id:'v_ignite2500',cat:'v',sec:'Vapers',n:"Ignite 2500",img:'vp-ignite2500',p:6500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_lostmarymo',cat:'v',sec:'Vapers',n:"Lost Mary MO5000",img:'vp-lostmarymo',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_elfbc5000',cat:'v',sec:'Vapers',n:"Elf Bar BC 5000",img:'vp-elfbc5000',p:11000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_funky',cat:'v',sec:'Vapers',n:"Funky Lands",img:'vp-funky',p:11500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_orion',cat:'v',sec:'Vapers',n:"Lost Vape Orion Bar",img:'vp-orion',p:12500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_liquido',cat:'v',sec:'Vapers',n:"Líquido Ignite 100 ml",img:'vp-liquido',p:13000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_lenox15',cat:'v',sec:'Vapers',n:"Lenox Kit 15K",img:'vp-lenox15',p:16000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_flavorbeast',cat:'v',sec:'Vapers',n:"Flavor Beast 50K",img:'vp-flavorbeast',p:24900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_ebcreate',cat:'v',sec:'Vapers',n:"EBCreate BC Pro 40K",img:'vp-ebcreate',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_reign_b',cat:'v',sec:'Vapers',n:"Reign Bar 50K",img:'vp-reign_b',p:26000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_palette_b',cat:'v',sec:'Vapers',n:"Reign Bar Palette 50K",img:'vp-palette_b',p:26000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_lenox60',cat:'v',sec:'Vapers',n:"Lenox Kit 60K",img:'vp-lenox60',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_elf30k',cat:'v',sec:'Vapers',n:"Elf Bar 30K",img:'vp-elf30k',p:28900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_smok',cat:'v',sec:'Vapers',n:"Combo Smok Pen V2 Kit",img:'vp-smok',p:30000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_elf40ktrio',cat:'v',sec:'Vapers',n:"Elf Bar 40K Trio",img:'vp-elf40ktrio',p:31000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_ignitevsweet',cat:'v',sec:'Vapers',n:"Ignite V-Sweet 40K",img:'vp-ignitevsweet',p:31900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_iceking',cat:'v',sec:'Vapers',n:"Elfbar Ice King 40K",img:'vp-iceking',p:33000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_ignitemix',cat:'v',sec:'Vapers',n:"Ignite Mix 40K",img:'vp-ignitemix',p:33500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_v400',cat:'v',sec:'Vapers',n:"Ignite Boost V400 40K",img:'vp-v400',p:34900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_rabbeats',cat:'v',sec:'Vapers',n:"RabBeats RC 50K",img:'vp-rabbeats',p:34900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'w_i8',cat:'s',sec:'Smartwatches',n:"i8 Pro Max",img:'sw-i8',p:16500,nt:"El más pedido. Consultá colores"},
+ {id:'w_t500',cat:'s',sec:'Smartwatches',n:"T500",img:'sw-t500',p:11500,nt:"Consultá colores"},
+ {id:'w_s9',cat:'s',sec:'Smartwatches',n:"S9 Ultra blanco",img:'sw-s9',p:13000,nt:"Estilo Ultra, malla blanca"},
+ {id:'w_gt5',cat:'s',sec:'Smartwatches',n:"GT5",img:'sw-gt5',p:30000,nt:"Consultá colores"},
+ {id:'w_ultra3',cat:'s',sec:'Smartwatches',n:"Ultra 3 con 7 mallas",ico:'⌚',p:27900,nt:"Viene con 7 mallas para combinar"},
+ {id:'w_xmax',cat:'s',sec:'Smartwatches',n:"Watch X Max con 7 mallas",ico:'⌚',p:27900,nt:"Viene con 7 mallas para combinar"},
+ {id:'w_s7u',cat:'s',sec:'Smartwatches',n:"S7 Ultra naranja",ico:'⌚',p:15000,nt:"Estilo Ultra, malla naranja"},
+ {id:'w_gw',cat:'s',sec:'Smartwatches',n:"G-Watch estilo Ultra",ico:'⌚',p:18000,nt:"Estilo Ultra"},
+ {id:'w_lax',cat:'s',sec:'Smartwatches',n:"Laxasfit pantalla curva",ico:'⌚',p:20000,nt:"Pantalla curva"},
+ {id:'w_t900',cat:'s',sec:'Smartwatches',n:"T900 negro",ico:'⌚',p:14000,nt:"Malla negra"},
+ {id:'w_sbr',cat:'s',sec:'Smartwatches',n:"Smart Bracelet",ico:'⌚',p:9000,nt:"Pulsera inteligente. Negro o blanco"},
+ {id:'w_sbh',cat:'s',sec:'Smartwatches',n:"Smart Bracelet Your Health Steward",ico:'⌚',p:9500,nt:"Pulsera inteligente en caja. Negro o blanco"}
 ];
 /* ===================================================================== */
 </script>
@@ -263,7 +378,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const pic=(p,cls='')=>p.img?`<img class="${cls}" src="img/${p.img}.jpg" alt="${esc(p.n)}" loading="lazy">`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
-const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Auriculares'],['a','Accesorios']];
+const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Audio'],['s','Smartwatch'],['v','Vapers'],['a','Accesorios']];
 let tab='all',cart=[];
 try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
 const save=()=>{try{localStorage.setItem('lt-cart',JSON.stringify(cart))}catch(e){}};
