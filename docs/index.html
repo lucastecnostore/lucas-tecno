@@ -203,6 +203,10 @@ const P=[
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
  {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17 y 18: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
+ {id:'kb1',cat:'c',sec:'Combos de protección',n:'Combo protección básica',img:'mw-tra',p:7500,tag:'Básico',nt:'Funda transparente anti-shock + templado clásico',m:ALL},
+ {id:'kb2',cat:'c',sec:'Combos de protección',n:'Combo básico mejorado',img:'mw-tra',p:10000,old:11000,p17:11000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado clásico + cubre cámara. Línea 17: $11.000',m:ALL},
+ {id:'kb3',cat:'c',sec:'Combos de protección',n:'Combo privacidad',img:'mw-tra',p:11000,old:12000,p17:12000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado antiespía + cubre cámara. Línea 17: $12.000',m:ALL},
+ {id:'kb4',cat:'c',sec:'Combos de protección',n:'Combo Silicone completo',img:'silicone-premium',p:11500,old:12500,p17:12500,tag:'Ahorrás $1.000',nt:'Silicone Case + templado clásico + cubre cámara. Línea 17 y 18: $12.500',m:[...ALL,...L18]},
  {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
  {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
@@ -398,7 +402,7 @@ function render(){
   $('#grid').innerHTML=list.length?secs.map(sc=>{const it=list.filter(p=>p.sec===sc);return`<h2 class="sh">${esc(sc)}<small>${it.length} ${it.length>1?'productos':'producto'}</small></h2>`+it.map(card).join('')}).join(''):'<div class="empty">No encontré productos con ese filtro. Escribime y lo consulto.</div>';
 }
 
-function priceOf(p,vi,mod,ex){let v=vi>=0?p.v[vi][1]:(p.p17&&L17.includes(mod)?p.p17:p.p);if(p.add17&&L17.includes(mod))v+=p.add17;if(ex&&p.ex)v+=p.ex[1];return v}
+function priceOf(p,vi,mod,ex){const n17=L17.includes(mod)||L18.includes(mod);let v=vi>=0?p.v[vi][1]:(p.p17&&n17?p.p17:p.p);if(p.add17&&L17.includes(mod))v+=p.add17;if(ex&&p.ex)v+=p.ex[1];return v}
 function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
 
 function openP(id){
