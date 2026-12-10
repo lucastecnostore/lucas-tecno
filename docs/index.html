@@ -100,6 +100,8 @@ footer a{display:block;padding:4px 0}
 @media(max-width:800px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hero{grid-template-columns:1fr}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}footer .cols{grid-template-columns:1fr}.wa span{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.cq{display:inline-flex;align-items:center;gap:6px;margin:6px 10px 0 0}.cq button{width:34px;height:34px;min-height:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700}.cq output{min-width:20px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -172,12 +174,13 @@ const TIERS=[{min:3,off:5},{min:6,off:8},{min:10,off:10}]; // Descuento por CANT
 const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17 y 18',p:[6500,12000,16000]}};
 const L17=['17','17 Air','17 Pro','17 Pro Max'],L18=['18 Pro','18 Pro Max'];
 const lineOf=m=>(L18.includes(m)||L17.includes(m))?'b':'a';
+const SILC=['Negro','Blanco','Rosa','Lila','Celeste','Azul','Verde','Rojo','Amarillo','Sorprendeme'];
 const ALL=['X / XS','XR','XS Max','11','11 Pro','11 Pro Max','12 / 12 Pro','12 Pro Max','13','13 Pro','13 Pro Max','14','14 Plus','14 Pro','14 Pro Max','15','15 Plus','15 Pro','15 Pro Max','16','16 Plus','16 Pro','16 Pro Max','17','17 Air','17 Pro','17 Pro Max'];
 const from=m=>ALL.slice(ALL.indexOf(m));
 const range=(a,b)=>ALL.slice(ALL.indexOf(a),ALL.indexOf(b)+1);
 const P=[
  // cat: f=fundas, c=combos, a=accesorios. price 0 = consultar. models: null = no pide modelo
- {id:'sil',cat:'f',sec:'Silicone Case y MagSafe · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
+ {id:'sil',cat:'f',co:SILC,sec:'Silicone Case y MagSafe · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
  {id:'msp',cat:'f',sec:'Silicone Case y MagSafe · promo',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
  {id:'holo',cat:'f',sec:'Fundas',n:'Holográficas con brillo',img:'holografica',p:5500,old:8500,nt:'Nuevo ingreso',m:['12 Pro Max']},
  {id:'brr',cat:'f',sec:'Fundas',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,old:8500,nt:'Consultá modelos',m:from('11')},
@@ -202,11 +205,11 @@ const P=[
  {id:'bor',cat:'f',sec:'Fundas',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0},
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
- {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17 y 18: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
+ {id:'k3',cat:'c',co:SILC,sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17 y 18: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
  {id:'kb1',cat:'c',sec:'Combos de protección',n:'Combo protección básica',img:'mw-tra',p:7500,tag:'Básico',nt:'Funda transparente anti-shock + templado clásico',m:ALL},
  {id:'kb2',cat:'c',sec:'Combos de protección',n:'Combo básico mejorado',img:'mw-tra',p:10000,old:11000,p17:11000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado clásico + cubre cámara. Línea 17: $11.000',m:ALL},
  {id:'kb3',cat:'c',sec:'Combos de protección',n:'Combo privacidad',img:'mw-tra',p:11000,old:12000,p17:12000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado antiespía + cubre cámara. Línea 17: $12.000',m:ALL},
- {id:'kb4',cat:'c',sec:'Combos de protección',n:'Combo Silicone completo',img:'silicone-premium',p:11500,old:12500,p17:12500,tag:'Ahorrás $1.000',nt:'Silicone Case + templado clásico + cubre cámara. Línea 17 y 18: $12.500',m:[...ALL,...L18]},
+ {id:'kb4',cat:'c',co:SILC,sec:'Combos de protección',n:'Combo Silicone completo',img:'silicone-premium',p:11500,old:12500,p17:12500,tag:'Ahorrás $1.000',nt:'Silicone Case + templado clásico + cubre cámara. Línea 17 y 18: $12.500',m:[...ALL,...L18]},
  {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
  {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
@@ -219,7 +222,7 @@ const P=[
  {id:'pro2',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2',img:'au-pro2',p:25000,old:35000,nt:'Calidad premium'},
  {id:'ap4',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods 4ta generación',img:'au-airpods4',p:27900},
  {id:'ap3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods 3ra generación',img:'au-airpods3',p:19000,old:21000},
- {id:'bull',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth Bulltec',img:'au-bulltec',p:13000,nt:'Colores rosa y azul'},
+ {id:'bull',cat:'u',co:['Rosa','Azul'],sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth Bulltec',img:'au-bulltec',p:13000,nt:'Colores rosa y azul'},
  {id:'a9s',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth A9S Pro',img:'au-a9s',p:12000},
  {id:'gam',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares gaming',img:'au-gaming',p:12000,old:17000},
  {id:'f9',cat:'u',sec:'Auriculares inalámbricos',n:'Bulltec F9 Pro Hi-Res',img:'au-f9pro',p:0},
@@ -388,6 +391,7 @@ const pic=(p,cls='')=>p.img?`<img class="${cls}" src="${src(p.img)}" alt="${esc(
 const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Audio'],['s','Smartwatch'],['v','Vapers'],['a','Accesorios']];
 let tab='all',cart=[];
 try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
+let lastMod='';try{lastMod=localStorage.getItem('lt-mod')||''}catch(e){}
 const save=()=>{try{localStorage.setItem('lt-cart',JSON.stringify(cart))}catch(e){}};
 const byId=id=>P.find(p=>p.id===id);
 
@@ -419,7 +423,9 @@ function openP(id){
     if(p.line)h+=`<div class="meter" id="pli">${Object.values(LINES).map(l=>`<b>${l.n}:</b> ${money(l.p[0])} c/u · 2 x ${money(l.p[1])} · 3 x ${money(l.p[2])}`).join('<br>')}</div>`;
     for(let i=0;i<n;i++){
       if(p.m)h+=`<label for="pm${i}">Modelo de iPhone${n>1?' (funda '+(i+1)+')':''}</label><select id="pm${i}"><option value="">Elegí tu modelo</option>${p.m.map(m=>`<option>iPhone ${m}</option>`).join('')}</select>`;
-      h+=`<label for="pc${i}">Color o diseño${n>1?' (funda '+(i+1)+')':''} <span style="font-weight:400;color:var(--mut)">opcional</span></label><input id="pc${i}" placeholder="Ej: rosa, negro, el que tengas">`;
+      h+=`<label for="pc${i}">Color o diseño${n>1?' (funda '+(i+1)+')':''} <span style="font-weight:400;color:var(--mut)">${p.co?'tocá uno':'opcional'}</span></label>`;
+      if(p.co)h+=`<div class="chips" data-for="pc${i}">${p.co.map(c=>`<button type="button" class="chip" data-co="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+      h+=`<input id="pc${i}" placeholder="${p.co?'O escribí otro color o diseño':'Ej: rosa, negro, el que tengas'}">`;
     }
     if(n===1)h+=`<label>Cantidad</label><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="pq">1</output><button type="button" data-q="1" aria-label="Más">+</button></div>`;
     if(p.ex)h+=`<label style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);font-weight:500;margin-top:14px"><input type="checkbox" id="pex" style="width:22px;height:22px;min-height:0"><span>${esc(p.ex[0])} por <b>${money(p.ex[1])}</b> más <s style="color:var(--mut)">${money(p.ex[2])}</s></span></label>`;
@@ -427,15 +433,18 @@ function openP(id){
     h+=`<p id="perr" style="color:var(--acc);margin:8px 0 0;min-height:1em;font-size:14px"></p><button class="main" type="button" id="padd">Agregar al pedido</button>`;
   }
   $('#ppane').innerHTML=h;$('#psheet').classList.add('on');
+  if(lastMod)for(let i=0;i<n;i++){const s=$('#pm'+i);if(s&&[...s.options].some(o=>o.value==='iPhone '+lastMod))s.value='iPhone '+lastMod}
   const pv=$('#pv');
   if(!p.line&&p.p){const upd=()=>{const s=$('#pm0'),e=$('#pex');$('#pp').textContent=money(priceOf(p,pv?+pv.value:-1,s?s.value.replace('iPhone ',''):'',e&&e.checked))};
     [pv,$('#pm0'),$('#pex')].forEach(el=>{if(el)el.addEventListener('change',upd)})}
   if(p.line&&n===1){const s=$('#pm0');s.onchange=()=>{if(s.value)$('#pp').textContent=money(LINES[lineOf(s.value.replace('iPhone ',''))].p[0])}}
+  const s0=$('#pm0');if(s0&&s0.value)s0.dispatchEvent(new Event('change'));
   const add=$('#padd');if(add)add.onclick=()=>{
     const items=[],mods=[];
     for(let i=0;i<n;i++){
       const m=p.m?$('#pm'+i).value:'';
       if(p.m&&!m){$('#perr').textContent='Elegí el modelo de iPhone'+(n>1?' de cada funda':'');return}
+      if(m){lastMod=m.replace('iPhone ','');try{localStorage.setItem('lt-mod',lastMod)}catch(e){}}
       mods.push(m.replace('iPhone ',''));
       items.push([m,$('#pc'+i).value.trim()].filter(Boolean).join(' · '));
     }
@@ -491,7 +500,7 @@ function openCart(){
   const k=calc();
   if(!cart.length){close();return}
   let h=`<div class="hd"><h2 id="ctt" style="font-size:22px">Mi pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>`;
-  h+=cart.map((c,i)=>{const p=byId(c.id);return`<div class="line">${pic(p)}<div><b>${c.q>1?c.q+' × ':''}${esc(p.n)}</b><small>${esc([c.opt,c.det].filter(Boolean).join(' · '))}</small><button class="rm" type="button" data-rm="${i}">Quitar</button></div><b>${c.ln?'':money(c.price*c.q)}</b></div>`}).join('');
+  h+=cart.map((c,i)=>{const p=byId(c.id);return`<div class="line">${pic(p)}<div><b>${c.q>1?c.q+' × ':''}${esc(p.n)}</b><small>${esc([c.opt,c.det].filter(Boolean).join(' · '))}</small><span class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="Uno menos">−</button><output>${c.q}</output><button type="button" data-cq="${i}" data-d="1" aria-label="Uno más">+</button></span><button class="rm" type="button" data-rm="${i}">Quitar</button></div><b>${c.ln?'':money(c.price*c.q)}</b></div>`}).join('');
   h+='<div class="tot">';
   for(const l in k.lu)if(k.lu[l])h+=`<div><span>Fundas ${LINES[l].n} × ${k.lu[l]}${k.lu[l]>1?' (promo)':''}</span><span>${money(k.lt[l])}</span></div>`;
   if(k.combos)h+=`<div><span>Combos</span><span>${money(k.combos)}</span></div>`;
@@ -516,7 +525,7 @@ function openCart(){
     const nm=$('#cn').value.trim(),en=document.querySelector('input[name=en]:checked').value,dir=$('#cd').value.trim();
     if(!nm){e.preventDefault();$('#cerr').textContent='Poné tu nombre así sé quién sos';return}
     if(!en.startsWith('Retiro')&&!dir){e.preventDefault();$('#cerr').textContent='Poné tu dirección o ciudad para el envío';return}
-    let t=`Hola Lucas! Soy ${nm}, quiero hacer este pedido:\n\n`;
+    let t=`Hola Lucas! Soy ${nm} 👋 Te hago este pedido desde la web:\n\n`;
     t+=cart.map(c=>{const p=byId(c.id);return`• ${c.q>1?c.q+' x ':''}${p.n}${c.opt?' ('+c.opt+')':''}${c.det?'\n   '+c.det:''}`}).join('\n');
     t+='\n\n';
     for(const l in k.lu)if(k.lu[l])t+=`Fundas ${LINES[l].n} x${k.lu[l]}: ${money(k.lt[l])}\n`;
@@ -538,6 +547,8 @@ document.addEventListener('click',e=>{
   const cd=t.closest('.card');if(cd){openP(cd.dataset.id);return}
   if(t.closest('[data-close]')||t.classList.contains('sheet')){close();return}
   const qb=t.closest('[data-q]');if(qb){const o=$('#pq');o.value=o.textContent=Math.max(1,+o.textContent+ +qb.dataset.q);return}
+  const ch=t.closest('[data-co]');if(ch){const box=ch.parentElement,inp=$('#'+box.dataset.for);box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===ch));inp.value=ch.dataset.co;return}
+  const cq=t.closest('[data-cq]');if(cq){const c=cart[+cq.dataset.cq];c.q+=+cq.dataset.d;if(c.q<1)cart.splice(+cq.dataset.cq,1);save();updCart();if(cart.length)openCart();return}
   const rm=t.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);save();updCart();if(cart.length)openCart();return}
   if(t.closest('#cartbtn'))openCart();
 });
