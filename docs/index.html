@@ -113,7 +113,7 @@ footer a{display:block;padding:4px 0}
   <div>
     <h1>Fundas, accesorios, audio, smartwatch y más, al mejor precio de Tucumán</h1>
     <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. <b>Fundas y accesorios: 3 o más 5% OFF · 6 o más 8% OFF · 10 o más 10% OFF.</b></p>
-    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case del X al 16 Pro Max: $5.500 c/u · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 c/u · 2 x $12.000 · 3 x $16.000. Mezclá modelos y colores.</span></div>
+    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case y MagSafe transparente del X al 16 Pro Max: $5.500 c/u · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 c/u · 2 x $12.000 · 3 x $16.000. Mezclá modelos y colores.</span></div>
   </div>
   <div class="collage">
     <img src="img/silicone-premium.jpg" alt="Silicone Case de colores">
@@ -177,8 +177,8 @@ const from=m=>ALL.slice(ALL.indexOf(m));
 const range=(a,b)=>ALL.slice(ALL.indexOf(a),ALL.indexOf(b)+1);
 const P=[
  // cat: f=fundas, c=combos, a=accesorios. price 0 = consultar. models: null = no pide modelo
- {id:'sil',cat:'f',sec:'Silicone Case · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
- {id:'msp',cat:'f',sec:'Silicone Case · promo',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17],line:1},
+ {id:'sil',cat:'f',sec:'Silicone Case y MagSafe · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
+ {id:'msp',cat:'f',sec:'Silicone Case y MagSafe · promo',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
  {id:'holo',cat:'f',sec:'Fundas',n:'Holográficas con brillo',img:'holografica',p:5500,old:8500,nt:'Nuevo ingreso',m:['12 Pro Max']},
  {id:'brr',cat:'f',sec:'Fundas',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,old:8500,nt:'Consultá modelos',m:from('11')},
  {id:'puf',cat:'f',sec:'Fundas',n:'Estilo puffer',img:'puffer',p:6500,old:8500,nt:'Consultá modelos disponibles',m:from('11')},
@@ -412,7 +412,7 @@ function openP(id){
   }else{
     h+=`<div class="pr" style="margin:6px 0"><b style="font-size:26px" id="pp">${money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}</div>`;
     if(p.v)h+=`<label for="pv">Opción</label><select id="pv">${p.v.map((v,i)=>`<option value="${i}">${esc(v[0])} · ${money(v[1])}</option>`).join('')}</select>`;
-    if(p.line)h+=`<div class="meter" id="pli">${Object.values(LINES).filter(l=>p.id!=='msp'||l!==LINES.c).map(l=>`<b>${l.n}:</b> ${money(l.p[0])} c/u · 2 x ${money(l.p[1])} · 3 x ${money(l.p[2])}`).join('<br>')}</div>`;
+    if(p.line)h+=`<div class="meter" id="pli">${Object.values(LINES).map(l=>`<b>${l.n}:</b> ${money(l.p[0])} c/u · 2 x ${money(l.p[1])} · 3 x ${money(l.p[2])}`).join('<br>')}</div>`;
     for(let i=0;i<n;i++){
       if(p.m)h+=`<label for="pm${i}">Modelo de iPhone${n>1?' (funda '+(i+1)+')':''}</label><select id="pm${i}"><option value="">Elegí tu modelo</option>${p.m.map(m=>`<option>iPhone ${m}</option>`).join('')}</select>`;
       h+=`<label for="pc${i}">Color o diseño${n>1?' (funda '+(i+1)+')':''} <span style="font-weight:400;color:var(--mut)">opcional</span></label><input id="pc${i}" placeholder="Ej: rosa, negro, el que tengas">`;
