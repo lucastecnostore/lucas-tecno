@@ -113,7 +113,7 @@ footer a{display:block;padding:4px 0}
   <div>
     <h1>Fundas, accesorios, audio, smartwatch y más, al mejor precio de Tucumán</h1>
     <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. <b>Fundas y accesorios: 3 o más 5% OFF · 6 o más 8% OFF · 10 o más 10% OFF.</b></p>
-    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case y MagSafe transparente, del X al 16 Pro Max. Mezclá modelos y colores. Línea 17: 3 x $14.000.</span></div>
+    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case del X al 16 Pro Max: $5.500 c/u · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 c/u · 2 x $12.000 · 3 x $16.000. Mezclá modelos y colores.</span></div>
   </div>
   <div class="collage">
     <img src="img/silicone-premium.jpg" alt="Silicone Case de colores">
@@ -169,16 +169,16 @@ const WA='5493815600218';
 // Promo por cantidad en fundas y accesorios
 const TIERS=[{min:3,off:5},{min:6,off:8},{min:10,off:10}]; // Descuento por CANTIDAD de fundas y accesorios sueltos (no aplica a combos, promo Silicone, audio, smartwatch ni vapers)
 // Promos por línea: [1 unidad, 2 unidades, 3 unidades]. Se pueden mezclar Silicone y MagSafe transparente de la misma línea
-const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17',p:[6500,12000,14000]},c:{n:'Línea 18',p:[8500,15000,21000]}};
+const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17 y 18',p:[6500,12000,16000]}};
 const L17=['17','17 Air','17 Pro','17 Pro Max'],L18=['18 Pro','18 Pro Max'];
-const lineOf=m=>L18.includes(m)?'c':L17.includes(m)?'b':'a';
+const lineOf=m=>(L18.includes(m)||L17.includes(m))?'b':'a';
 const ALL=['X / XS','XR','XS Max','11','11 Pro','11 Pro Max','12 / 12 Pro','12 Pro Max','13','13 Pro','13 Pro Max','14','14 Plus','14 Pro','14 Pro Max','15','15 Plus','15 Pro','15 Pro Max','16','16 Plus','16 Pro','16 Pro Max','17','17 Air','17 Pro','17 Pro Max'];
 const from=m=>ALL.slice(ALL.indexOf(m));
 const range=(a,b)=>ALL.slice(ALL.indexOf(a),ALL.indexOf(b)+1);
 const P=[
  // cat: f=fundas, c=combos, a=accesorios. price 0 = consultar. models: null = no pide modelo
- {id:'sil',cat:'f',sec:'Silicone y MagSafe transparente',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'Todos los colores. Combinala con MagSafe transparente en la promo',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
- {id:'msp',cat:'f',sec:'Silicone y MagSafe transparente',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17],line:1},
+ {id:'sil',cat:'f',sec:'Silicone Case · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
+ {id:'msp',cat:'f',sec:'Silicone Case · promo',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17],line:1},
  {id:'holo',cat:'f',sec:'Fundas',n:'Holográficas con brillo',img:'holografica',p:5500,old:8500,nt:'Nuevo ingreso',m:['12 Pro Max']},
  {id:'brr',cat:'f',sec:'Fundas',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,old:8500,nt:'Consultá modelos',m:from('11')},
  {id:'puf',cat:'f',sec:'Fundas',n:'Estilo puffer',img:'puffer',p:6500,old:8500,nt:'Consultá modelos disponibles',m:from('11')},
@@ -202,7 +202,7 @@ const P=[
  {id:'bor',cat:'f',sec:'Fundas',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0},
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
- {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17: 3 x $14.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
+ {id:'k3',cat:'c',sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17 y 18: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
  {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
  {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
@@ -464,7 +464,7 @@ function afterAdd(p,mod){
 function close(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
 
 function calc(){
-  let combos=0,loose=0,fa=0,faU=0;const lu={a:0,b:0,c:0};
+  let combos=0,loose=0,fa=0,faU=0;const lu={a:0,b:0};
   for(const c of cart){const p=byId(c.id);
     if(c.ln)lu[c.ln]+=c.q;
     else if(p.cat==='c')combos+=c.price*c.q;
