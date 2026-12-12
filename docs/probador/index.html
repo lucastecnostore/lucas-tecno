@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probador de fundas · Lucas Tecno Store</title>
+<meta name="claude:search" content="Probador virtual de fundas para iPhone: elegís tu modelo y color de celular, probás fundas de silicona, MagSafe, Frosty, con brillos o transparentes, y le sumás cubre cámaras, popsocket, tarjetero, strap y templado. Un dibujo grande del celular cambia al instante, con precios y pedido por WhatsApp. Estilo tienda online, rosa fuerte sobre blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121214,#f3f3f5);--mut:light-dark(#62626c,#a3a3ad);--line:light-dark(#e7e7ec,#2a2a31);--card:light-dark(#f6f6f8,#18181d);--acc:#d6195f;--acc2:light-dark(#fde7ef,#2a1220);--wa:#12a150}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1240px;margin:auto;padding:14px 16px}
+.brand span{font-weight:500;color:var(--mut)}@media(max-width:420px){.brand span{display:none}}
+.brand{font-family:Archivo,sans-serif;font-weight:600;font-size:17px}.brand b{font-weight:800;color:var(--acc)}
+header a{color:var(--mut);font-size:14px;text-decoration:none;border:1px solid var(--line);padding:8px 12px;border-radius:99px}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;margin:auto;padding:0 16px 40px}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px}}
+</style>
+<header><div class="brand">Lucas <b>Tecno</b> Store <span>· Probador de fundas</span></div><a href="../">Ver tienda</a></header>
+<main>
+<style>
+.sw-wrap{position:sticky;top:0;z-index:3;background:var(--bg);padding-bottom:8px}
+@media(min-width:900px){.sw-wrap{top:16px;align-self:start;padding:0}}
+.stage{position:relative;background:radial-gradient(circle at 50% 45%,light-dark(#fff,#3a1828) 0,var(--acc2) 62%);border-radius:24px;height:clamp(300px,44vh,640px);overflow:hidden;perspective:1100px}
+@media(min-width:900px){.stage{height:min(78vh,700px)}}
+#ph{width:100%;height:100%;display:block;transition:transform .5s ease;transform-origin:50% 50%}
+#ph.side{transform:rotateY(-56deg) scale(.92)}
+.vw{position:absolute;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.vw button{min-height:40px;padding:0 14px;border-radius:99px;border:0;background:light-dark(#fff,#1d1d22);font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 1px 4px #0002}
+.vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.real{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:light-dark(#fff,#1d1d22);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 1px 6px #0002;max-width:calc(100% - 24px)}
+.real img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.real small{display:block;color:var(--mut);font-size:13px;line-height:1.2}.real b{font-size:14px;line-height:1.2;display:block}
+.hint{position:absolute;left:16px;top:16px;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(20px,3vw,30px);max-width:9em;line-height:1.05}
+.hint span{display:block;font:500 14px/1.3 Inter,sans-serif;color:var(--mut);margin-top:6px}
+@media(max-width:600px){.hint{display:none}}
+</style>
+<div class="sw-wrap">
+  <div class="stage">
+        <svg id="ph" viewBox="0 0 300 640" role="img" aria-label="Vista previa del celular con la funda elegida"></svg>
+    <div class="vw"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" id="sideb" aria-pressed="false" hidden>De costado</button></div>
+    <div class="real" id="real" hidden></div>
+  </div>
+</div>
+
+<style>
+.ctl section{padding:18px 0;border-bottom:1px solid var(--line)}
+.ctl h2{font-size:22px;margin-bottom:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ctl h2 small{font:500 14px Inter,sans-serif;color:var(--mut)}
+.ctl h3{font-size:16px;margin:16px 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid var(--bg);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--acc)}
+.sw.g{background:radial-gradient(circle at 30% 30%,#fff 0 8%,transparent 9%),radial-gradient(circle at 70% 60%,#fff 0 7%,transparent 8%),var(--c)}
+.cn{font-size:14px;color:var(--mut);margin-top:6px;min-height:21px}
+.cards{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px}
+.cd{flex:none;width:136px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 0 10px;cursor:pointer;overflow:hidden}
+.cd img,.cd .ni{width:100%;height:96px;object-fit:cover;display:block;background:light-dark(#ececf0,#24242a)}
+.cd .ni{display:grid;place-items:center;color:var(--mut);font-size:13px}
+.cd b{display:block;font-size:14px;line-height:1.2;padding:8px 10px 2px}
+.cd span{display:block;font-size:14px;color:var(--acc);font-weight:600;padding:0 10px}
+.cd.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.cd:disabled{opacity:.4;cursor:not-allowed}
+.cd:disabled span{color:var(--mut);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip em{font-style:normal;opacity:.7;margin-left:4px}
+.tg{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600}
+.tg input{appearance:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .2s}
+.tg input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px #0003}
+.tg input:checked{background:var(--acc)}.tg input:checked::after{transform:translateX(20px)}
+.pr{color:var(--mut);font-weight:500;font-size:14px;font-family:Inter,sans-serif}
+</style>
+<div class="ctl">
+  <section>
+    <h2>Tu iPhone</h2>
+    <select id="model" aria-label="Modelo de iPhone"></select>
+    <div class="sws" id="pcs"></div><div class="cn" id="pcn"></div>
+  </section>
+  <section>
+    <h2>Funda <small id="cprice"></small></h2>
+    <div class="cards" id="cases"></div>
+    <div id="ccs"></div><div class="cn" id="ccn"></div>
+  </section>
+  <section>
+    <h2>Sumale algo</h2>
+    <h3><label class="tg"><input type="checkbox" id="lens"> Cubre cámaras</label><span class="pr" id="lensp"></span></h3>
+    <div id="lensx"></div>
+    <h3>En el centro de la funda</h3>
+    <div class="chips" id="mids"></div><div id="midx"></div>
+    <h3><label class="tg"><input type="checkbox" id="strap"> Strap con strass</label><span class="pr">$5.500</span></h3>
+    <div id="strapx"></div>
+    <h3>Templado de pantalla</h3>
+    <div class="chips" id="tems"></div>
+    <div class="cn" id="temn"></div>
+  </section>
+
+<style>
+.sum{margin-top:18px;background:var(--card);border-radius:20px;padding:18px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}
+.sum li span:last-child{white-space:nowrap;font-weight:600}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.tot b{font-family:Archivo,sans-serif;font-size:30px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border-radius:14px;border:0;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;margin-top:12px}
+.b1{background:var(--ink);color:var(--bg)}.b2{background:var(--wa);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.ped{margin-top:22px}
+.ped h2{font-size:22px;margin-bottom:6px}
+.it{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.it p{margin:0;font-size:14px;color:var(--mut)}.it b{font-size:15px}
+.it button{flex:none;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px}
+.empty{color:var(--mut);font-size:15px;margin:6px 0 0}
+</style>
+  <div class="sum">
+    <ul id="lines"></ul>
+    <div class="tot"><span>Este diseño</span><b id="sub">$0</b></div>
+    <button type="button" class="btn b1" id="add">Agregar al pedido</button>
+    <p class="note">Silicone Case y MagSafe transparente: 2 x $10.000 · 3 x $12.000 (línea 17 y 18: 2 x $12.000 · 3 x $16.000). La promo se aplica sola en el pedido.</p>
+  </div>
+  <div class="ped">
+    <h2>Tu pedido</h2>
+    <div id="items"></div>
+    <div class="tot" id="ptot" hidden><span>Total</span><b id="total">$0</b></div>
+    <a class="btn b2" id="wa" href="https://wa.me/5493815600218">Pedir por WhatsApp</a>
+    <p class="note">Te respondo por WhatsApp para confirmar stock y envío. Uber Flash en Tucumán Capital, Andreani o Vía Cargo a todo el país. Los colores del dibujo son aproximados.</p>
+  </div>
+</div>
+</main>
+
+<script>
+{
+const WA='5493815600218';
+const $=s=>document.querySelector(s);
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const C={
+x:[['Gris espacial','#3b3b3f'],['Plata','#e3e4e6'],['Oro','#f3dfc8']],
+xr:[['Negro','#1f2020'],['Blanco','#f4f4f2'],['Azul','#5aa6d6'],['Amarillo','#f5d046'],['Coral','#f47c62'],['Rojo','#c8102e']],
+c11:[['Negro','#1f2020'],['Blanco','#f4f4f2'],['Verde','#b9e1c9'],['Amarillo','#f8e27a'],['Lila','#c9bfe0'],['Rojo','#c8102e']],
+c11p:[['Gris espacial','#4a4a4d'],['Plata','#ebebe6'],['Oro','#f2dfc8'],['Verde noche','#4d5a4c']],
+c12:[['Negro','#232426'],['Blanco','#f4f4f2'],['Azul','#1f4f7c'],['Verde','#d4ecd3'],['Lila','#b8afe6'],['Rojo','#c8102e'],['Grafito','#535150'],['Azul Pacífico','#2f4a5c'],['Oro','#f3e5cf']],
+c12p:[['Grafito','#535150'],['Plata','#e3e4e0'],['Oro','#f3e5cf'],['Azul Pacífico','#2f4a5c']],
+c13:[['Medianoche','#1e2228'],['Blanco estelar','#f7f1e8'],['Azul','#295a7c'],['Rosa','#f8dcd8'],['Verde','#394c38'],['Rojo','#c8102e']],
+c13p:[['Grafito','#54524f'],['Plata','#e4e5e0'],['Oro','#f5e3c8'],['Azul Sierra','#9bb5ce'],['Verde alpino','#576856']],
+c14:[['Medianoche','#222930'],['Blanco estelar','#f5f0e9'],['Azul','#a0b4c7'],['Lila','#e2d9ec'],['Amarillo','#f9e479'],['Rojo','#c8102e']],
+c14p:[['Negro espacial','#403e3d'],['Plata','#f0f2f2'],['Oro','#f4e8ce'],['Morado oscuro','#594f63']],
+c15:[['Negro','#35393b'],['Azul','#d5dde0'],['Verde','#cad4c5'],['Amarillo','#f2ebc2'],['Rosa','#f2d6d8']],
+c15p:[['Titanio negro','#3c3c3d'],['Titanio blanco','#f2f1ed'],['Titanio azul','#3f4755'],['Titanio natural','#bab4a9']],
+c16:[['Negro','#2c2c2e'],['Blanco','#f5f5f5'],['Rosa','#f2adda'],['Verde azulado','#b0d4d2'],['Ultramarino','#9aadf6']],
+c16p:[['Titanio negro','#3c3c3d'],['Titanio blanco','#f2f1ed'],['Titanio natural','#c2bcb2'],['Titanio desierto','#bfa48f']],
+c17:[['Negro','#2b2b2d'],['Blanco','#f4f4f2'],['Lavanda','#d9cfe8'],['Azul neblina','#a9bfd6'],['Salvia','#b5c4a6']],
+c17a:[['Negro espacial','#2a2a2c'],['Blanco nube','#f4f4f2'],['Dorado claro','#ede0c8'],['Celeste cielo','#cfe1ee']],
+c17p:[['Plata','#e4e4e2'],['Naranja cósmico','#e5733b'],['Azul profundo','#2e3d57']]
+};
+// [nombre, cámara, colores, frente]
+const MODELS=[['X / XS','v2','x','n'],['XR','one','xr','n'],['XS Max','v2','x','n'],['11','sq2','c11','n'],['11 Pro','sq3','c11p','n'],['11 Pro Max','sq3','c11p','n'],['12 / 12 Pro','sq2','c12','n'],['12 Pro Max','sq3','c12p','n'],['13','diag','c13','n'],['13 Pro','sq3','c13p','n'],['13 Pro Max','sq3','c13p','n'],['14','diag','c14','n'],['14 Plus','diag','c14','n'],['14 Pro','sq3','c14p','i'],['14 Pro Max','sq3','c14p','i'],['15','diag','c15','i'],['15 Plus','diag','c15','i'],['15 Pro','sq3','c15p','i'],['15 Pro Max','sq3','c15p','i'],['16','pill','c16','i'],['16 Plus','pill','c16','i'],['16 Pro','sq3','c16p','i'],['16 Pro Max','sq3','c16p','i'],['17','pill','c17','i'],['17 Air','air','c17a','i'],['17 Pro','plat','c17p','i'],['17 Pro Max','plat','c17p','i'],['18 Pro','plat','c17p','i'],['18 Pro Max','plat','c17p','i']];
+const isNew=m=>/^1[78]/.test(m), is18=m=>/^18/.test(m), idx=m=>MODELS.findIndex(x=>x[0]===m);
+const SIL=[['Negro','#1d1d1f'],['Blanco','#f2f2ef'],['Rosa','#f4b6c2'],['Lila','#c4b5e3'],['Celeste','#a7d3ec'],['Azul','#2c4f8c'],['Verde','#6fae7d'],['Rojo','#c8203a'],['Amarillo','#f6d65a']];
+const FRO=[['Negro','#2a2a2e'],['Blanco','#f4f4f4'],['Rosa','#f4a7c0'],['Lila','#b9a6e8'],['Azul','#5d86c9'],['Verde','#7cc39a']];
+const GLI=[['Plateado','#d9d9e0'],['Dorado','#e7c36a'],['Rosa','#f39bc0'],['Lila','#b99ae6'],['Celeste','#8fd0f0']];
+const LINE={a:[5500,10000,12000],b:[6500,12000,16000]};
+const CASES=[
+{id:'sil',n:'Silicone Case',img:'silicone-premium',mode:'op',cols:SIL,pr:l=>l?6500:5500,promo:1,all:1},
+{id:'msp',n:'MagSafe transparente',img:'magsafe-premium',mode:'clear',ring:1,pr:l=>l?6500:5500,promo:1,all:1},
+{id:'msc',n:'MagSafe de color',img:'mw-msop',mode:'op',ring:1,cols:SIL,pr:()=>7000},
+{id:'fro',n:'MagSafe Frosty',img:'mw-frosty',mode:'frost',ring:1,cols:FRO,pr:()=>7000},
+{id:'bri',n:'Con brillos reforzada',img:'brillos-reforzadas',mode:'glit',cols:GLI,pr:()=>5500},
+{id:'tra',n:'Transparente anti-shock',img:'mw-tra',mode:'clear',bump:1,pr:l=>l?4500:4000},
+{id:'none',n:'Sin funda',pr:()=>0,all:1}];
+const LENS=[['Negro','#18181a'],['Plateado','#c9ccd1'],['Dorado','#d6b25e'],['Rosa','#f19ac0'],['Con brillo','#eadcf2',1]];
+const MIDS=[
+{id:'',n:'Nada'},
+{id:'sop',n:'Soporte MagSafe',img:'ac-soporte-magsafe',p:2500,cols:[['Negro','#232326'],['Blanco','#f2f2f0'],['Rosa','#f4b6c2'],['Lila','#c4b5e3'],['Celeste','#a7d3ec'],['Verde','#6fae7d']]},
+{id:'pop',n:'Popsocket corazón',img:'mw-popcor',p:4000,cols:[['Rosa','#f39bc0'],['Rojo','#d0213f'],['Blanco','#f4f4f4'],['Lila','#b99ae6']]},
+{id:'tar',n:'Tarjetero MagSafe',img:'ac-tarjetero',p:11000,cols:[['Negro','#232326'],['Marrón','#7a4a2a'],['Rosa','#e9a3b8'],['Beige','#d9c3a3']]}];
+const STRAP=[['Plateado','#d4d6dc'],['Rosa','#f19ac0'],['Negro','#2a2a2e']];
+const TEMS=[['','Sin templado',0],['cla','Clásico 9D',3000],['spy','Antiespía',4000]];
+
+let S={m:'15 Pro',pc:0,c:'sil',cc:3,lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back',side:false};
+let ped=[];
+try{const s=JSON.parse(localStorage.getItem('lts-sim')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back',side:false});ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
+const save=()=>{try{localStorage.setItem('lts-sim',JSON.stringify(S));localStorage.setItem('lts-ped',JSON.stringify(ped))}catch(e){}};
+
+const M=()=>MODELS[idx(S.m)]||MODELS[17];
+const caseO=()=>CASES.find(c=>c.id===S.c)||CASES[0];
+const avail=(c,m)=>c.all||(idx(m)>=3&&!is18(m));
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(h,t)=>{const c=hex(h),k=t<0?0:255,a=Math.abs(t);return'#'+c.map(v=>Math.round(v+(k-v)*a).toString(16).padStart(2,'0')).join('')};
+const lum=h=>{const[r,g,b]=hex(h);return(r*.3+g*.59+b*.11)/255};
+
+// geometría de cámara
+function cam(t){
+ const G={
+ v2:{m:[62,44,46,104,23],l:[[85,68,15],[85,124,15]],f:[85,96,5]},
+ one:{m:[62,44,60,60,16],l:[[92,74,18]],f:[134,58,5]},
+ sq2:{m:[60,42,96,96,26],l:[[85,67,17],[85,113,17]],f:[131,67,6]},
+ diag:{m:[60,42,96,96,26],l:[[84,66,17],[132,114,17]],f:[132,66,6]},
+ sq3:{m:[58,40,112,112,30],l:[[86,68,20],[86,124,20],[140,96,20]],f:[140,58,6]},
+ pill:{m:[64,44,52,112,26],l:[[90,70,17],[90,130,17]],f:[132,62,6]},
+ air:{m:[50,40,200,62,31],l:[[86,71,18]],f:[214,71,6]},
+ plat:{m:[48,34,204,132,26],l:[[88,68,20],[88,130,20],[136,99,20]],f:[214,64,6]}};
+ return G[t];
+}
+let spk='';{let s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<22;i++)spk+=`<circle cx="${(r()*24).toFixed(1)}" cy="${(r()*24).toFixed(1)}" r="${(.5+r()*1.3).toFixed(2)}" fill="#fff" opacity="${(.45+r()*.55).toFixed(2)}"/>`}
+const defs=pc=>`<defs>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<radialGradient id="lg" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#6a7ca0"/><stop offset=".35" stop-color="#1b2233"/><stop offset="1" stop-color="#05060a"/></radialGradient>
+<radialGradient id="soft" cx=".3" cy=".18" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></radialGradient>
+<linearGradient id="wp" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="${mix(pc,.15)}"/><stop offset=".55" stop-color="${mix(pc,-.35)}"/><stop offset="1" stop-color="#d6195f"/></linearGradient>
+<pattern id="gp" width="24" height="24" patternUnits="userSpaceOnUse">${spk}</pattern>
+<filter id="ds" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-opacity=".22"/></filter>
+</defs>`;
+const R=(a,ex)=>`x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${a[4]}"${ex?' '+ex:''}`;
+const PH=[46,26,208,444,40], CS=[38,18,224,460,48];
+
+function back(){
+ const m=M(),pc=C[m[2]][S.pc][1],c=caseO(),cc=c.cols?c.cols[Math.min(S.cc,c.cols.length-1)][1]:'#ffffff',g=cam(m[1]);
+ const md=g.m,cut=[md[0]-6,md[1]-6,md[2]+12,md[3]+12,md[4]+6];
+ let s=defs(pc)+`<g filter="url(#ds)"><rect ${R(c.id==='none'?PH:CS)} fill="${c.id==='none'?pc:(c.mode==='op'?cc:pc)}"/></g>`;
+ s+=`<rect ${R(PH)} fill="${pc}"/><rect ${R(PH)} fill="url(#sh)"/>`;
+ s+=`<rect ${R(md)} fill="${mix(pc,m[1]==='plat'?.06:-.08)}" stroke="${mix(pc,-.22)}" stroke-width="1.5"/>`;
+ const ring=lum(pc)>.6?mix(pc,-.35):mix(pc,.25);
+ s+=g.l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+3}" fill="${ring}"/><circle cx="${x}" cy="${y}" r="${r}" fill="#101217"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="url(#lg)"/><circle cx="${x-r*.25}" cy="${y-r*.28}" r="${r*.14}" fill="#fff" opacity=".55"/>`).join('');
+ s+=`<circle cx="${g.f[0]}" cy="${g.f[1]}" r="${g.f[2]}" fill="#f4efe0" stroke="${mix(pc,-.25)}"/>`;
+ if(c.id!=='none'){
+  const edge=c.mode==='clear'?'rgba(255,255,255,.85)':mix(cc,-.22);
+  let fill='';
+  if(c.mode==='op')fill=`<rect ${R(CS)} fill="${cc}"/><rect ${R(CS)} fill="url(#soft)"/>`;
+  if(c.mode==='clear')fill=`<rect ${R(CS)} fill="#fff" opacity=".13"/><path d="M38 330 L262 120 L262 175 L38 385Z" fill="#fff" opacity=".16"/>`;
+  if(c.mode==='frost')fill=`<rect ${R(CS)} fill="${cc}" opacity=".66"/><rect ${R(CS)} fill="#fff" opacity=".12"/><rect ${R(CS)} fill="url(#soft)"/>`;
+  if(c.mode==='glit')fill=`<rect ${R(CS)} fill="${cc}" opacity=".55"/><rect ${R(CS)} fill="url(#gp)"/><rect ${R(CS)} fill="url(#soft)"/>`;
+  s+=`<mask id="cm"><rect x="0" y="0" width="300" height="640" fill="#fff"/><rect ${R(cut)} fill="#000"/></mask><g mask="url(#cm)">${fill}</g>`;
+  s+=`<rect ${R(CS)} fill="none" stroke="${edge}" stroke-width="2.5"/><rect ${R(cut)} fill="none" stroke="${edge}" stroke-width="3"/>`;
+  if(c.bump)s+=`<g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="9" stroke-linecap="round"><path d="M42 100 Q42 22 120 22" transform="translate(0 0)"/><path d="M180 22 Q258 22 258 100"/><path d="M42 396 Q42 474 120 474"/><path d="M180 474 Q258 474 258 396"/></g>`;
+  if(c.ring){const rc=c.mode==='clear'?'#f6f6f6':mix(cc,lum(cc)>.6?-.12:.18);s+=`<g opacity="${c.mode==='clear'?.95:.8}"><circle cx="150" cy="290" r="58" fill="none" stroke="${rc}" stroke-width="7"/><rect x="146" y="356" width="8" height="18" rx="3" fill="${rc}"/></g>`}
+ }
+ if(S.lens){const l=LENS[S.lc];s+=g.l.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+3.5}" fill="none" stroke="${l[1]}" stroke-width="6"/>${l[2]?`<circle cx="${x}" cy="${y}" r="${r+3.5}" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="0.1 4.2" stroke-linecap="round"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="#9fc3ff" opacity=".1"/>`).join('')}
+ const mi=MIDS.find(x=>x.id===S.mid);
+ if(mi&&mi.id){const col=mi.cols[Math.min(S.mc,mi.cols.length-1)][1],d=mix(col,-.2);
+  if(mi.id==='sop')s+=`<g filter="url(#ds)"><circle cx="150" cy="290" r="48" fill="${col}"/></g><circle cx="150" cy="290" r="32" fill="none" stroke="${d}" stroke-width="3"/><circle cx="150" cy="290" r="48" fill="url(#soft)"/><rect x="140" y="236" width="20" height="10" rx="5" fill="${d}"/>`;
+  if(mi.id==='pop')s+=`<g filter="url(#ds)"><path d="M150 336 C88 296 98 240 132 243 C144 244 150 254 150 260 C150 254 156 244 168 243 C202 240 212 296 150 336Z" fill="${col}"/></g><path d="M150 320 C104 290 112 252 134 256 C142 257 147 264 150 270 C153 264 158 257 166 256 C188 252 196 290 150 320Z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>`;
+  if(mi.id==='tar')s+=`<rect x="106" y="226" width="88" height="40" rx="5" fill="#eceef2"/><rect x="106" y="226" width="88" height="10" fill="#c9d4e6"/><g filter="url(#ds)"><rect x="92" y="236" width="116" height="104" rx="14" fill="${col}"/></g><rect x="99" y="243" width="102" height="90" rx="9" fill="none" stroke="${mix(col,.3)}" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="92" y="236" width="116" height="104" rx="14" fill="url(#soft)"/>`;
+ }
+ if(S.strap){const st=STRAP[S.sc][1];s+=`<rect x="70" y="466" width="18" height="16" rx="5" fill="${mix(st,-.25)}"/><rect x="212" y="466" width="18" height="16" rx="5" fill="${mix(st,-.25)}"/><path d="M79 480 C72 610 228 610 221 480" fill="none" stroke="${st}" stroke-width="8" stroke-linecap="round"/><path d="M79 480 C72 610 228 610 221 480" fill="none" stroke="#fff" stroke-width="4.5" stroke-dasharray="0.1 9" stroke-linecap="round"/>`}
+ return s;
+}
+function front(){
+ const m=M(),pc=C[m[2]][S.pc][1],c=caseO(),cc=c.cols?c.cols[Math.min(S.cc,c.cols.length-1)][1]:'#ffffff';
+ let s=defs(pc);
+ if(c.id!=='none')s+=`<g filter="url(#ds)"><rect ${R(CS)} fill="${c.mode==='clear'?'rgba(255,255,255,.55)':cc}" ${c.mode==='frost'||c.mode==='glit'?'opacity=".8"':''} stroke="${c.mode==='clear'?'#cfd3da':mix(cc,-.22)}" stroke-width="2"/></g>`;
+ else s+=`<g filter="url(#ds)"><rect ${R(PH)} fill="${pc}"/></g>`;
+ s+=`<rect ${R(PH)} fill="${pc}"/><rect x="50" y="30" width="200" height="436" rx="37" fill="#0a0a0b"/><rect x="56" y="36" width="188" height="424" rx="32" fill="url(#wp)"/>`;
+ s+=`<circle cx="230" cy="380" r="110" fill="#fff" opacity=".08"/><circle cx="70" cy="200" r="70" fill="#fff" opacity=".06"/>`;
+ const d=new Date(),ds=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+ s+=`<text x="150" y="104" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="12" font-weight="500" opacity=".9">${ds}</text><text x="150" y="156" text-anchor="middle" fill="#fff" font-family="Archivo,sans-serif" font-size="54" font-weight="800">9:41</text>`;
+ s+=m[3]==='n'?`<path d="M104 36 h92 v8 a14 14 0 0 1 -14 14 h-64 a14 14 0 0 1 -14 -14Z" fill="#0a0a0b"/>`:`<rect x="113" y="46" width="74" height="22" rx="11" fill="#0a0a0b"/>`;
+ s+=`<rect x="120" y="446" width="60" height="4" rx="2" fill="#fff" opacity=".8"/>`;
+ if(S.tem){s+=`<clipPath id="sc"><rect x="50" y="30" width="200" height="436" rx="37"/></clipPath><g clip-path="url(#sc)"><path d="M40 300 L270 60 L270 120 L40 360Z" fill="#fff" opacity=".14"/><path d="M40 420 L270 180 L270 196 L40 436Z" fill="#fff" opacity=".1"/>${S.tem==='spy'?'<rect x="50" y="30" width="200" height="436" fill="#000" opacity=".1"/>':''}${S.side&&S.tem==='spy'?'<rect x="50" y="30" width="200" height="436" fill="#050506" opacity=".94"/>':''}</g><rect x="51.5" y="31.5" width="197" height="433" rx="36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>`}
+ return s;
+}
+function draw(){const sv=$('#ph');sv.innerHTML=S.view==='back'?back():front();sv.classList.toggle('side',S.view==='front'&&S.side)}
+
+const swRow=(cols,sel,k)=>`<div class="sws">${cols.map((c,i)=>`<button type="button" class="sw${c[2]?' g':''}${i===sel?' on':''}" style="--c:${c[1]}" data-k="${k}" data-i="${i}" aria-label="${c[0]}" aria-pressed="${i===sel}" title="${c[0]}"></button>`).join('')}</div><div class="cn">${cols[sel]?cols[sel][0]:''}</div>`;
+
+function parts(){
+ const m=S.m,l=isNew(m),c=caseO(),p=[];
+ if(c.id!=='none')p.push({n:c.n+(c.cols?' '+c.cols[Math.min(S.cc,c.cols.length-1)][0].toLowerCase():''),p:c.pr(l),promo:c.promo?(l?'b':'a'):''});
+ if(S.lens)p.push({n:'Cubre cámaras '+LENS[S.lc][0].toLowerCase(),p:l?4500:4000});
+ const mi=MIDS.find(x=>x.id===S.mid);if(mi&&mi.id)p.push({n:mi.n+' '+mi.cols[Math.min(S.mc,mi.cols.length-1)][0].toLowerCase(),p:mi.p});
+ if(S.strap)p.push({n:'Strap con strass '+STRAP[S.sc][0].toLowerCase(),p:5500});
+ const t=TEMS.find(x=>x[0]===S.tem);if(t&&t[0])p.push({n:'Templado '+t[1].toLowerCase(),p:t[2]});
+ return p;
+}
+function pedTotal(){
+ let t=0;const cnt={a:0,b:0};
+ ped.forEach(it=>it.parts.forEach(x=>{if(x.promo)cnt[x.promo]++;else t+=x.p}));
+ for(const k of['a','b']){const n=cnt[k],P=LINE[k];t+=Math.floor(n/3)*P[2]+(n%3?P[n%3-1]:0)}
+ return t;
+}
+const pname=()=>{const m=M();return`iPhone ${m[0]} ${C[m[2]][S.pc][0].toLowerCase()}`};
+
+function render(){
+ const m=M();
+ $('#model').value=S.m;
+ const pcs=C[m[2]];if(S.pc>=pcs.length)S.pc=0;
+ $('#pcs').outerHTML=`<div id="pcs">${swRow(pcs,S.pc,'pc')}</div>`;$('#pcn').textContent='';
+ if(!avail(caseO(),S.m))S.c='sil';
+ const l=isNew(S.m);
+ $('#cases').innerHTML=CASES.map(c=>{const ok=avail(c,S.m);return`<button type="button" class="cd${c.id===S.c?' on':''}" data-case="${c.id}" aria-pressed="${c.id===S.c}" ${ok?'':'disabled'}>${c.img?`<img src="../img/${c.img}.jpg" alt="" loading="lazy">`:'<div class="ni">Solo el celu</div>'}<b>${c.n}</b><span>${ok?(c.id==='none'?'—':money(c.pr(l))):'No para tu modelo'}</span></button>`}).join('');
+ const c=caseO();
+ if(c.cols&&S.cc>=c.cols.length)S.cc=0;
+ $('#ccs').innerHTML=c.cols?swRow(c.cols,S.cc,'cc'):'';$('#ccn').textContent=c.mode==='clear'?'Se ve el color original de tu iPhone':'';
+ $('#cprice').textContent=c.id==='none'?'':money(c.pr(l));
+ $('#lens').checked=S.lens;$('#lensp').textContent=money(l?4500:4000);
+ $('#lensx').innerHTML=S.lens?swRow(LENS,S.lc,'lc'):'';
+ $('#mids').innerHTML=MIDS.map(x=>`<button type="button" class="chip${x.id===S.mid?' on':''}" data-mid="${x.id}" aria-pressed="${x.id===S.mid}">${x.n}${x.p?`<em>${money(x.p)}</em>`:''}</button>`).join('');
+ const mi=MIDS.find(x=>x.id===S.mid);
+ if(mi&&mi.cols&&S.mc>=mi.cols.length)S.mc=0;
+ $('#midx').innerHTML=mi&&mi.cols?swRow(mi.cols,S.mc,'mc'):'';
+ $('#strap').checked=S.strap;$('#strapx').innerHTML=S.strap?swRow(STRAP,S.sc,'sc'):'';
+ $('#tems').innerHTML=TEMS.map(t=>`<button type="button" class="chip${t[0]===S.tem?' on':''}" data-tem="${t[0]}" aria-pressed="${t[0]===S.tem}">${t[1]}${t[2]?`<em>${money(t[2])}</em>`:''}</button>`).join('');
+ $('#temn').textContent=S.tem==='spy'?'Mirá el frente y tocá "De costado": el antiespía oscurece la pantalla para el que está al lado.':S.tem?'El 9D cubre toda la pantalla, de borde a borde.':'';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+ const sb=$('#sideb');sb.hidden=S.view!=='front';sb.setAttribute('aria-pressed',S.side);
+ // foto real
+ const ri=S.view==='front'&&S.tem?{img:'ac-templado-9d',n:'Templado '+(S.tem==='spy'?'antiespía':'9D')}:(c.img?{img:c.img,n:c.n}:null);
+ const rl=$('#real');rl.hidden=!ri;if(ri)rl.innerHTML=`<img src="../img/${ri.img}.jpg" alt=""><div><small>Foto real</small><b>${ri.n}</b></div>`;
+ // resumen
+ const p=parts();
+ $('#lines').innerHTML=`<li><span><b>${pname()}</b></span><span></span></li>`+(p.length?p.map(x=>`<li><span>${x.n}</span><span>${money(x.p)}</span></li>`).join(''):'<li><span>Elegí una funda o un accesorio</span><span></span></li>');
+ $('#sub').textContent=money(p.reduce((a,x)=>a+x.p,0));
+ $('#add').disabled=!p.length;
+ $('#items').innerHTML=ped.length?ped.map((it,i)=>`<div class="it"><div><b>${it.t}</b><p>${it.parts.map(x=>x.n).join(' + ')}</p></div><button type="button" data-del="${i}" aria-label="Quitar del pedido">Quitar</button></div>`).join(''):'<p class="empty">Todavía no agregaste nada. Armá tu diseño y tocá "Agregar al pedido".</p>';
+ $('#ptot').hidden=!ped.length;$('#total').textContent=money(pedTotal());
+ const list=ped.length?ped:[{t:pname(),parts:p}];
+ const tot=ped.length?pedTotal():p.reduce((a,x)=>a+x.p,0);
+ const msg=`¡Hola Lucas! Armé esto en el probador de fundas:\n${list.map(it=>`• ${it.t}: ${it.parts.map(x=>x.n).join(' + ')||'consultar'}`).join('\n')}\nTotal: ${money(tot)}\n¿Tenés stock?`;
+ $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ draw();save();
+}
+
+$('#model').innerHTML=MODELS.map(m=>`<option value="${m[0]}">iPhone ${m[0]}</option>`).join('');
+$('#model').addEventListener('change',e=>{S.m=e.target.value;S.pc=0;render()});
+$('#lens').addEventListener('change',e=>{S.lens=e.target.checked;S.view='back';render()});
+$('#strap').addEventListener('change',e=>{S.strap=e.target.checked;S.view='back';render()});
+$('#sideb').addEventListener('click',()=>{S.side=!S.side;render()});
+$('#add').addEventListener('click',()=>{const p=parts();if(!p.length)return;ped.push({t:pname(),parts:p});render();$('.ped').scrollIntoView({behavior:'smooth',block:'start'})});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.k){S[d.k]=+d.i;if(d.k!=='pc'&&d.k!=='cc')S.view='back';render()}
+ else if(d.case!==undefined){S.c=d.case;S.cc=Math.min(S.cc,(caseO().cols||[1]).length-1);render()}
+ else if(d.mid!==undefined){S.mid=d.mid;S.mc=0;S.view='back';render()}
+ else if(d.tem!==undefined){S.tem=d.tem;S.view='front';S.side=false;render()}
+ else if(d.view){S.view=d.view;if(S.view==='back')S.side=false;render()}
+ else if(d.del!==undefined){ped.splice(+d.del,1);render()}
+});
+render();
+}
+</script>
+</body>
+</html>
