@@ -128,7 +128,7 @@ function list(){
   L.sort((a,b)=>(a.s==1)-(b.s==1)||(sort=='pa'?a[k]-b[k]:sort=='pd'?b[k]-a[k]:sort=='az'?a.n.localeCompare(b.n):(!img(a))-(!img(b))||['Originales','Estándar','Réplica'].indexOf(a.cat)-['Originales','Estándar','Réplica'].indexOf(b.cat)||a[k]-b[k]));
   $('#grid').innerHTML=L.length?L.map(card).join(''):'<p class="mut">No encontramos ese perfume. Consultanos por WhatsApp.</p>';
   const T=I.filter(i=>i.cat=='Tubitos').sort((a,b)=>(a.s==1)-(b.s==1)||a[k]-b[k]);
-  $('#tgrid').innerHTML=T.length?T.map(card).join(''):'<p class="mut">Estamos cargando los tubitos. Mientras tanto, consultá modelos y precios por WhatsApp.</p>';
+  $('#tgrid').innerHTML=T.length?T.map(card).join(''):'<p class="mut" style="grid-column:1/-1">Estamos cargando los tubitos. Mientras tanto, consultá modelos y precios por WhatsApp.</p>';
   $('#cnt').textContent=L.length+' perfumes'+(mode=='may'?' · precios mayoristas surtidos':'')}
 function filters(){
   const C=['Todos'];
