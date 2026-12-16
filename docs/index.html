@@ -41,8 +41,8 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .trust div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px}
 .trust b{display:block;font-size:15px}
 .bar{position:sticky;top:62px;z-index:15;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-weight:600;font-size:14px;min-height:40px}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .filters{display:flex;gap:8px;margin-top:8px}
 .filters input,.filters select{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px}
@@ -149,7 +149,7 @@ footer a{display:block;padding:4px 0}
 <footer><div class="wrap cols">
   <div><h3>Lucas Tecno Store</h3>Atiendo yo, Lucas, de Tucumán Capital. Ventas por menor y por mayor.<br>Instagram: @lucas_tecno_store<br>WhatsApp: +54 9 381 560-0218</div>
   <div><h3>Más catálogos</h3>
-    <a href="https://lucastecnostore.github.io/catalogo-smartwatch/" target="_blank" rel="noopener">Smartwatches</a>
+    <a href="https://lucastecnostore.github.io/lucas-tecno/smartwatch/" target="_blank" rel="noopener">Smartwatches</a>
     <a href="https://lucastecnostore.github.io/pagina-web-perfumes/" target="_blank" rel="noopener">Perfumes árabes</a>
     <a href="https://lucastecnostore.github.io/fundas-y-accesorios-mayor/" target="_blank" rel="noopener">Fundas y accesorios por mayor</a></div>
   <div><h3>Cómo comprar</h3>1. Agregá productos al carrito.<br>2. Elegí cómo lo recibís.<br>3. Enviá el pedido por WhatsApp y te confirmo stock y total.</div>
@@ -261,7 +261,7 @@ const P=[
  {id:'vent',cat:'a',sec:'Para tu celu',n:'Ventosa para celular',img:'ac-ventosas',p:2500,old:3500},
  {id:'aro',cat:'a',sec:'Para tu celu',n:'Aro de luz para el celu',ico:'Aro de luz',p:7000,nt:'Se pega atrás del celular'},
  {id:'tar',cat:'a',sec:'Para tu celu',n:'Tarjetero MagSafe de cuero',img:'ac-tarjetero',p:11000,nt:'Varios colores'},
- {id:'sw',cat:'a',sec:'Smartwatches',n:'Smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/catalogo-smartwatch/',nt:'Mirá todos los modelos en el catálogo'},
+ {id:'sw',cat:'s',sec:'Smartwatches',n:'Catálogo completo de smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/lucas-tecno/smartwatch/',nt:'Mirá todos los modelos en el catálogo'},
  // ---------- NUEVOS (desde la web mayorista, precio sugerido) ----------
  {id:'n_msop',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Opaca de colores',img:'mw-msop',p:7000,nt:'Acabado mate con anillo MagSafe y protector de cámara.',m:from('11')},
  {id:'n_frosty',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Frosty',img:'mw-frosty',p:7000,nt:'Diseño escarchado con anillo MagSafe.',m:from('11')},
@@ -344,6 +344,15 @@ const P=[
  {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'mw-pca',p:7000},
  {id:'n_com',cat:'a',sec:'Protectores',n:'Protector de cable (animalitos)',img:'mw-com',p:4000},
  {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',img:'https://elbajoimportadora.com/wp-content/uploads/2026/08/mai-image-2.5-image-edit_a_puedes_agrandar_mej_upscayl_1x_realesrgan-x4plus-300x300.jpg',p:2500,nt:'Diseños surtidos.'},
+ {id:'n_ad25r',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C pata redonda',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-08-at-12.15.37-PM_upscayl_4x_upscayl-standard-4x-300x300.png',p:8500},
+ {id:'n_cl20a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 20W (ficha argentina)',ico:'🔌',p:13000},
+ {id:'n_au20b',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto 20W Bulltec carga rápida',ico:'🚗',p:8500},
+ {id:'n_p9pm',cat:'u',sec:'Auriculares de vincha',n:'Auricular vincha Bluetooth P9 Plus Max',ico:'🎧',p:14000,nt:'Nuevo ingreso'},
+ {id:'n_jbl760',cat:'u',sec:'Auriculares de vincha',n:'JBL Tune 760',ico:'🎧',p:24000,nt:'Vincha Bluetooth. Nuevo ingreso'},
+ {id:'n_inpods',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth Inpods 12',ico:'🎧',p:12000,nt:'Colores surtidos. Nuevo ingreso'},
+ {id:'n_macap4',cat:'u',sec:'Para tus AirPods',n:'Funda Macaron AirPods 4',ico:'🎧',p:9500,nt:'Colores pastel. Nuevo ingreso'},
+ {id:'n_msco',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Colors',ico:'📱',p:7000,nt:'Con anillo MagSafe, colores.',m:from('11')},
+ {id:'n_gucci',cat:'f',sec:'Fundas',n:'Funda Gucci',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/gucci_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:7000,m:from('11')},
  {id:'p_go4',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 4 Pro',img:'https://elbajoimportadora.com/wp-content/uploads/2025/10/Parlante-Jbl-Go4-Pro-Portatil-1-300x300.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
  {id:'p_clip5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Clip 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-30-at-6.11.59-PM_upscayl_1x_upscayl-standard-4x_11zon.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
  {id:'p_go5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-30-at-16.24.18_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
@@ -390,7 +399,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const src=i=>/^https?:/.test(i)?i:`img/${i}.jpg`;
 const pic=(p,cls='')=>p.img?`<img class="${cls}" src="${src(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
-const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Audio'],['s','Smartwatch'],['v','Vapers'],['a','Accesorios']];
+const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Auriculares y parlantes'],['carga','Cargadores y battery'],['cab','Cables'],['tem','Templados y cubre cámaras'],['s','Smartwatch'],['a','Accesorios'],['v','Vapers']];
+const SEC_CARGA=['Cargadores','Cargadores para auto'],SEC_CAB=['Cables'],SEC_TEM=['Templados','Cubre cámaras'];
+const inTab=p=>tab==='all'?true:tab==='carga'?SEC_CARGA.includes(p.sec):tab==='cab'?SEC_CAB.includes(p.sec):tab==='tem'?SEC_TEM.includes(p.sec):tab==='a'?(p.cat==='a'&&![...SEC_CARGA,...SEC_CAB,...SEC_TEM].includes(p.sec)):p.cat===tab;
 let tab='all',cart=[];
 try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
 let lastMod='';try{lastMod=localStorage.getItem('lt-mod')||''}catch(e){}
@@ -402,7 +413,7 @@ $('#mf').innerHTML='<option value="">Todos los modelos</option>'+ALL.map(m=>`<op
 
 function render(){
   const q=$('#q').value.trim().toLowerCase(),mf=$('#mf').value.replace('iPhone ','');
-  const list=P.filter(p=>(tab==='all'||p.cat===tab)&&(!q||(p.n+' '+(p.nt||'')).toLowerCase().includes(q))&&(!mf||!p.m||p.m.includes(mf)));
+  const list=P.filter(p=>inTab(p)&&(!q||(p.n+' '+(p.nt||'')).toLowerCase().includes(q))&&(!mf||!p.m||p.m.includes(mf)));
   const secs=[...new Set(list.map(p=>p.sec))];
   const card=p=>`<button type="button" class="card" data-id="${p.id}"><div class="ph">${pic(p)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div><div class="bd"><h3>${esc(p.n)}</h3>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}<div class="pr">${p.p?`<b>${money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}`:`<span class="cs">Consultar precio</span>`}</div></div></button>`;
   $('#grid').innerHTML=list.length?secs.map(sc=>{const it=list.filter(p=>p.sec===sc);return`<h2 class="sh">${esc(sc)}<small>${it.length} ${it.length>1?'productos':'producto'}</small></h2>`+it.map(card).join('')}).join(''):'<div class="empty">No encontré productos con ese filtro. Escribime y lo consulto.</div>';
