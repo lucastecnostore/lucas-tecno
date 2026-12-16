@@ -137,6 +137,7 @@ footer a{display:block;padding:4px 0}
 
 <div class="bar"><div class="wrap">
   <div class="tabs" id="tabs"></div>
+  <div class="meter" style="margin:10px 0 0">🎁 <b>Templado de regalo</b> comprando desde $15.000 · <b>2 templados</b> desde $30.000</div>
   <div class="filters">
     <input id="q" type="search" placeholder="Buscar: brillos, MagSafe, combo…" aria-label="Buscar productos">
     <select id="mf" aria-label="Filtrar por modelo"></select>
@@ -217,6 +218,11 @@ const P=[
  {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
  {id:'kpre',cat:'c',sec:'Combos',n:'Combo premium: cable C a C 60W + MagSafe color',img:'magsafe-full-color',p:12500,nt:'Cable mallado de 60W',m:range('15','17 Pro Max')},
  {id:'kcz',cat:'c',sec:'Combos',n:'Silicona + cabezal 20W',img:'silicona-cabezal',p:14500,m:ALL},
+ {id:'kcub',cat:'c',sec:'Combos',n:'Funda + cubre cámaras',img:'combo-silicona-cubre',p:8500,old:9500,p17:10000,tag:'Ahorrás $1.000',nt:'Silicona o MagSafe transparente + cubre cámaras con brillo o de color. Línea 17: $10.000',m:from('11')},
+ {id:'kftc',cat:'c',sec:'Combos',n:'Funda + templado + cubre cámaras',img:'combo-accesorios',p:11000,old:12500,p17:12500,tag:'Ahorrás $1.500',nt:'Protección completa: funda de silicona o MagSafe transparente, templado y cubre cámaras. Línea 17: $12.500',m:from('11')},
+ {id:'kcar',cat:'c',sec:'Combos',n:'Cargador completo 20W + funda de silicona',img:'cargador-2en1',p:16000,old:17500,tag:'Ahorrás $1.500',nt:'Cabezal + cable + funda',m:ALL,v:[['Cable C a Lightning',16000],['Cable C a C (iPhone 15 en adelante)',16000]]},
+ {id:'kpar',cat:'c',sec:'Combos',n:'Parlante JBL + auriculares P9',ico:'🔊',p:33500,old:36900,tag:'Ahorrás $3.400',nt:'Ideal para regalar',v:[['JBL Go 4 Pro + P9',33500],['JBL Clip 5 + P9',33500],['JBL Go 5 + P9',33500]]},
+ {id:'ksw',cat:'c',sec:'Combos',n:'Smartwatch i8 Pro Max + auriculares Inpods 12',img:'sw-i8',p:26000,old:28500,tag:'Ahorrás $2.500',nt:'El combo más pedido para regalar'},
  {id:'kaur',cat:'c',sec:'Combos',n:'Auriculares con cable + funda',img:'au-cable-iphone',p:15000,nt:'Ficha Lightning o C + silicona o MagSafe transparente',m:ALL,v:[['Ficha Lightning',15000],['Ficha C',15000]]},
  {id:'kbri',cat:'c',sec:'Combos',n:'Combo brillos protección total',img:'combo-brillos',p:18000,nt:'Funda con brillos + nice cord + templado',m:from('11')},
  {id:'k2c',cat:'c',sec:'Combos',n:'Promo amigos: 2 cargadores completos',img:'cable-cargador',p:23000,nt:'Cabezal + cable, x2'},
@@ -357,21 +363,24 @@ const P=[
  {id:'p_clip5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Clip 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/11/WhatsApp-Image-2026-10-30-at-6.11.59-PM_upscayl_1x_upscayl-standard-4x_11zon.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
  {id:'p_go5',cat:'u',sec:'Parlantes JBL',n:'Parlante JBL Go 5',img:'https://elbajoimportadora.com/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-30-at-16.24.18_upscayl_1x_upscayl-standard-4x_11zon-300x300.webp',p:23900,nt:'Bluetooth portátil. Consultá colores disponibles'},
  {id:'v_ignite2500',cat:'v',sec:'Vapers',n:"Ignite 2500",img:'vp-ignite2500',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
+ {id:'v_ebdesign',cat:'v',sec:'Vapers',n:"EB Design TE6000",ico:'💨',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_lostmary5000',cat:'v',sec:'Vapers',n:"Lost Mary 5000",ico:'💨',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_blacksheep',cat:'v',sec:'Vapers',n:"The Black Sheep 25K",ico:'💨',p:28000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_lostmarymo',cat:'v',sec:'Vapers',n:"Lost Mary MO5000",img:'vp-lostmarymo',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_elfbc5000',cat:'v',sec:'Vapers',n:"Elf Bar BC 5000",img:'vp-elfbc5000',p:11000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_funky',cat:'v',sec:'Vapers',n:"Funky Lands",img:'vp-funky',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
- {id:'v_orion',cat:'v',sec:'Vapers',n:"Lost Vape Orion Bar",img:'vp-orion',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
+ {id:'v_funky',cat:'v',sec:'Vapers',n:"Funky Lands",img:'vp-funky',p:11000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
+ {id:'v_orion',cat:'v',sec:'Vapers',n:"Lost Vape Orion Bar",img:'vp-orion',p:12500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_liquido',cat:'v',sec:'Vapers',n:"Líquido Ignite 100 ml",img:'vp-liquido',p:13000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_lenox15',cat:'v',sec:'Vapers',n:"Lenox Kit 15K",img:'vp-lenox15',p:16000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_flavorbeast',cat:'v',sec:'Vapers',n:"Flavor Beast 50K",img:'vp-flavorbeast',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
+ {id:'v_flavorbeast',cat:'v',sec:'Vapers',n:"Flavor Beast 50K",img:'vp-flavorbeast',p:24500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_ebcreate',cat:'v',sec:'Vapers',n:"EBCreate BC Pro 40K",img:'vp-ebcreate',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_reign_b',cat:'v',sec:'Vapers',n:"Reign Bar 50K",img:'vp-reign_b',p:26000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_palette_b',cat:'v',sec:'Vapers',n:"Reign Bar Palette 50K",img:'vp-palette_b',p:26000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_lenox60',cat:'v',sec:'Vapers',n:"Lenox Kit 60K",img:'vp-lenox60',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_elf30k',cat:'v',sec:'Vapers',n:"Elf Bar 30K",img:'vp-elf30k',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
+ {id:'v_elf30k',cat:'v',sec:'Vapers',n:"Elf Bar 30K",img:'vp-elf30k',p:0,nt:'Consultá precio, stock y sabores por WhatsApp'},
  {id:'v_smok',cat:'v',sec:'Vapers',n:"Combo Smok Pen V2 Kit",img:'vp-smok',p:30000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_elf40ktrio',cat:'v',sec:'Vapers',n:"Elf Bar 40K Trio",img:'vp-elf40ktrio',p:36000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_ignitevsweet',cat:'v',sec:'Vapers',n:"Ignite V-Sweet 40K",img:'vp-ignitevsweet',p:0,nt:'Sin stock por ahora. Consultá por WhatsApp'},
+ {id:'v_ignitevsweet',cat:'v',sec:'Vapers',n:"Ignite V-Sweet 40K",img:'vp-ignitevsweet',p:0,nt:'Consultá precio, stock y sabores por WhatsApp'},
  {id:'v_iceking',cat:'v',sec:'Vapers',n:"Elfbar Ice King 40K",img:'vp-iceking',p:33000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_ignitemix',cat:'v',sec:'Vapers',n:"Ignite Mix 40K",img:'vp-ignitemix',p:34900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
  {id:'v_v400',cat:'v',sec:'Vapers',n:"Ignite Boost V400 40K",img:'vp-v400',p:34900,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
@@ -399,9 +408,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const src=i=>/^https?:/.test(i)?i:`img/${i}.jpg`;
 const pic=(p,cls='')=>p.img?`<img class="${cls}" src="${src(p.img)}" alt="${esc(p.n)}" loading="lazy">`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
-const TABS=[['all','Todo'],['f','Fundas'],['c','Combos'],['u','Auriculares y parlantes'],['carga','Cargadores y battery'],['cab','Cables'],['tem','Templados y cubre cámaras'],['s','Smartwatch'],['a','Accesorios'],['v','Vapers']];
-const SEC_CARGA=['Cargadores','Cargadores para auto'],SEC_CAB=['Cables'],SEC_TEM=['Templados','Cubre cámaras'];
-const inTab=p=>tab==='all'?true:tab==='carga'?SEC_CARGA.includes(p.sec):tab==='cab'?SEC_CAB.includes(p.sec):tab==='tem'?SEC_TEM.includes(p.sec):tab==='a'?(p.cat==='a'&&![...SEC_CARGA,...SEC_CAB,...SEC_TEM].includes(p.sec)):p.cat===tab;
+const TABS=[['all','Todo'],['f','Fundas'],['cmb','Combos'],['carga','Cargadores'],['s','Smartwatch'],['par','Parlantes'],['mas','Más productos']];
+const SEC_CARGA=['Cargadores','Cargadores para auto'],SEC_PAR=['Parlantes JBL'];
+const inTab=p=>tab==='all'?true:tab==='cmb'?p.cat==='c':tab==='carga'?SEC_CARGA.includes(p.sec):tab==='par'?SEC_PAR.includes(p.sec):tab==='mas'?(['u','a','v'].includes(p.cat)&&!SEC_CARGA.includes(p.sec)&&!SEC_PAR.includes(p.sec)):p.cat===tab;
+// Templado de regalo según el total (sin contar templados): [desde $, cantidad]
+const GIFTS=[[15000,1],[30000,2]];
+const giftOf=k=>{const base=k.total-cart.filter(c=>byId(c.id).sec==='Templados').reduce((a,c)=>a+c.price*c.q,0);const g=[...GIFTS].reverse().find(x=>base>=x[0]);const nx=GIFTS.find(x=>base<x[0]);return{n:g?g[1]:0,base,nx}};
 let tab='all',cart=[];
 try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
 let lastMod='';try{lastMod=localStorage.getItem('lt-mod')||''}catch(e){}
@@ -520,7 +532,9 @@ function openCart(){
   if(k.loose)h+=`<div><span>Productos sueltos</span><span>${money(k.loose)}</span></div>`;
   if(k.off)h+=`<div class="d"><span>Descuento ${k.tier.off}% por cantidad</span><span>−${money(k.off)}</span></div>`;
   if(k.full>k.total)h+=`<div class="d"><span>Estás ahorrando</span><span>${money(k.full-k.total)}</span></div>`;
+  const G=giftOf(k);if(G.n)h+=`<div class="d"><span>🎁 ${G.n} templado${G.n>1?'s':''} de regalo</span><span>$0</span></div>`;
   h+=`<div class="g"><span>Total</span><span>${money(k.total)}</span></div></div>`;
+  if(G.nx){const pct=Math.min(100,G.base/G.nx[0]*100);h+=`<div class="meter">🎁 Sumá <b>${money(G.nx[0]-G.base)}</b> más y te llevás <b>${G.nx[1]>1?G.nx[1]+' templados':'un templado'} de regalo</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}else h+=`<div class="meter">🎁 ¡Ganaste ${G.n} templados de regalo! Decime el modelo de iPhone en el comentario.</div>`;
   for(const l in k.lu)if(k.lu[l]%3===2){const P3=LINES[l].p;h+=`<div class="meter">Sumá 1 funda más de ${LINES[l].n} y te llevás 3 por ${money(P3[2])} (pagás solo ${money(P3[2]-P3[1])} más).</div>`}
   if(k.next){const pct=Math.min(100,k.faU/k.next.min*100);h+=`<div class="meter">Sumá <b>${k.next.min-k.faU}</b> ${k.next.min-k.faU>1?'productos':'producto'} más de fundas o accesorios y tenés <b>${k.next.off}% de descuento</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}
   h+=`<label for="cn">Tu nombre</label><input id="cn" autocomplete="name" placeholder="Nombre y apellido">
@@ -545,6 +559,7 @@ function openCart(){
     if(k.combos)t+=`Combos: ${money(k.combos)}\n`;
     if(k.loose)t+=`Productos sueltos: ${money(k.loose)}\n`;
     if(k.off)t+=`Descuento ${k.tier.off}%: -${money(k.off)}\n`;
+    {const G=giftOf(k);if(G.n)t+=`🎁 Regalo: ${G.n} templado${G.n>1?'s':''} (te paso el modelo)\n`;}
     t+=`*TOTAL: ${money(k.total)}*\n\nEntrega: ${en}${dir?'\nDirección: '+dir:''}`;
     const co=$('#co').value.trim();if(co)t+=`\nComentario: ${co}`;
     e.currentTarget.href=waLink(t);
