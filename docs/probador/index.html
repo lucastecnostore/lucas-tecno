@@ -50,7 +50,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 .tagn{font:800 18px/1.15 Archivo,sans-serif}
 .hint{position:absolute;right:10px;bottom:12px;pointer-events:none;font-size:13px;color:var(--mut);background:light-dark(#ffffffcc,#1d1d22cc);padding:6px 10px;border-radius:99px;z-index:2;transition:opacity .6s}
 #bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:8px}.seg[hidden]{display:none}.seg button{min-height:38px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14px;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.nm{padding:9px 2px 4px!important}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:8px}.seg[hidden]{display:none}.seg button{min-height:38px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14px;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.nm{padding:9px 2px 4px!important}
+.looks{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}.looks button{flex:none;width:148px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:0 0 10px;cursor:pointer;text-align:left;overflow:hidden;font-size:14px;line-height:1.25;color:var(--ink)}.looks .pic{display:grid;grid-template-columns:2fr 1fr;grid-auto-rows:1fr;gap:2px;height:148px;margin-bottom:8px}.looks .pic img{width:100%;height:100%;object-fit:cover;min-height:0}.looks .pic img:first-child{grid-row:1/4}.looks b,.looks span{display:block;padding:0 10px}.looks span{color:var(--acc);font-weight:600}
+.magic{margin-top:0}.acg{margin-top:16px}.acg h3{margin:0 0 2px}.acg .vars{padding-top:8px}.acg .vars img,.acg .vars i{width:76px;height:76px}.acg .vars i{display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;font-style:normal;margin-bottom:4px;color:var(--mut);font-size:12px;padding:4px}.acg .vars .on i{border-color:var(--acc)}.acg .vars small{display:block;color:var(--mut);font-weight:400}
+.gift{margin-top:16px;border-radius:14px;background:var(--acc2);padding:12px 14px;font-size:14px;line-height:1.35}.gift div{height:8px;border-radius:9px;background:var(--bg);margin-top:8px;overflow:hidden}.gift u{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
 .vw.low{top:auto;bottom:10px;z-index:3}.vw{z-index:3!important}.vw[hidden]{display:none}.cap{margin:0;padding:0 2px 8px;font-size:13px;line-height:1.3;color:var(--mut)}
 .vars{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}.vars button{flex:none;width:76px;border:0;background:none;padding:0;cursor:pointer;font-size:12px;line-height:1.2;color:var(--ink);text-align:center}.vars img{width:76px;height:84px;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px;border:2px solid var(--line)}.vars .on img{border-color:var(--acc)}.vars .on{font-weight:600}
 .pho{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain}.pbg{object-fit:cover;filter:blur(22px);transform:scale(1.15)}.pho[hidden]{display:none}
@@ -77,12 +80,13 @@ dialog{border:0;border-radius:20px;padding:0;max-width:min(92vw,560px);backgroun
     <canvas id="bg" aria-hidden="true"></canvas>
     <div class="load" id="load">Cargando el probador 3D…</div>
     <canvas id="gl" aria-label="Vista 3D del celular con la funda elegida. Arrastrá para girarlo."></canvas>
+    <canvas class="pho" id="cmbc" aria-label="Foto de tu combo" hidden></canvas>
     <img class="pho pbg" id="pbg" alt="" aria-hidden="true" hidden>
     <img class="pho" id="pho" alt="Foto real de los diseños" hidden>
     <div class="vw low" id="views"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">Costado</button></div>
     
   </div>
-  <div class="seg" id="mode"><button type="button" data-mode="foto" aria-pressed="true">Foto real</button><button type="button" data-mode="3d" aria-pressed="false">En tu iPhone (3D)</button></div>
+  <div class="seg" id="mode"><button type="button" data-mode="foto" aria-pressed="true">Foto real</button><button type="button" data-mode="3d" aria-pressed="false">En 3D</button><button type="button" data-mode="combo" aria-pressed="false">Mi combo</button></div>
   <div class="nm"><span class="tagn" id="tagn"></span><b id="cprice"></b></div>
   <p class="cap" id="capt"></p>
 </div>
@@ -144,13 +148,23 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
     <p class="note">Tu foto se usa solo en tu celular, no se sube a ningún lado.</p>
   </section>
   <section>
-    <h2>Sumale algo</h2>
+    <h2>Looks listos <small>tocá y miralo armado</small></h2>
+    <div class="looks" id="looks"></div>
+  </section>
+  <section id="acs">
+    <h2>Armá tu combo <small id="acp"></small></h2>
+    <button type="button" class="btn b1 magic" id="magic">Combinámelo solo</button>
+    <p class="cap" id="magt" style="padding-top:8px">Elige accesorios que van con el color de tu funda. Tocalo varias veces para ver otras ideas.</p>
+    <div id="acl"></div>
+    <div class="gift" id="gift"></div>
+  </section>
+  <section>
+    <h2>Probalos en el 3D</h2>
     <h3><label class="tg"><input type="checkbox" id="lens"> Cubre cámaras</label><span class="pr" id="lensp"></span></h3>
     <div id="lensx"></div>
     <h3>En el centro de la funda</h3>
     <div class="chips" id="mids"></div><div id="midx"></div>
-    <h3><label class="tg"><input type="checkbox" id="strap"> Strap con strass</label><span class="pr">$5.500</span></h3>
-    <div id="strapx"></div>
+    <input type="checkbox" id="strap" hidden><div id="strapx"></div>
     <h3>Templado de pantalla</h3>
     <div class="chips" id="tems"></div>
     <div class="cn" id="temn"></div>
@@ -251,7 +265,7 @@ const CASES=[
 {id:'bor',t:'mag',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0,m:F11,b:'clear',cam:'frame',edge:'frame',ring:'dark',cols:[['Grafito','#4a4c52'],['Plateado','#b9bec6'],['Negro','#1d1d20']]},
 {id:'m15',t:'mag',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0,m:rng('13','15 Pro Max'),b:'smoke',cam:'lens',lens:'c',ring:'white',cols:[['Bordó','#8a3a52'],['Lila','#b5a2ea'],['Verde','#9ed9b8']]},
 {id:'n_fas',t:'mag',n:'Fashion Case Beautiful Completa',img:'mw-fas',p:10000,m:F11,b:'clear',cam:'lens',lens:'chrome',edge:'chrome',ring:'chrome',cols:[['Azul','#3d7fd8'],['Plateado','#c5cad2'],['Dorado','#d9b465'],['Rosa','#e99bb4'],['Negro','#2a2a2e']]},
-{id:'n_mssoft',t:'mag',n:'MagSafe Soft Ecocuero',p:7000,m:F11,b:'leather',cam:'lens',lens:'c',ring:'tone',cols:[['Negro','#2a2a2d'],['Marrón','#7a4a2c'],['Beige','#d7c2a3'],['Rosa','#e3a7b2']]},
+{id:'n_mssoft',t:'mag',n:'MagSafe Soft Ecocuero',p:8500,m:F11,b:'leather',cam:'lens',lens:'c',ring:'tone',cols:[['Negro','#2a2a2d'],['Marrón','#7a4a2c'],['Beige','#d7c2a3'],['Rosa','#e3a7b2']]},
 {id:'n_msdiam',t:'mag',n:'MagSafe Diamante',img:'mw-msdiam',p:7000,m:F11,b:'diam',cam:'lens',lens:'chrome',ring:'tone',cols:[['Azul','#56658f'],['Lila','#c7b6ea'],['Rosa','#efc2cf'],['Verde agua','#bfe3d6'],['Celeste','#b8d4ef']]},
 {id:'brr',t:'bri',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,m:F11,b:'glit',tr:1,cam:'cut',cols:[['Lila','#c9b8ea'],['Blanco','#eef0f4'],['Rosa','#f6c3cf'],['Celeste','#bfe0f2']]},
 {id:'bms',t:'bri',n:'Con brillo y MagSafe',img:'brillo-magsafe',p:8500,m:F11,b:'glit',cam:'lens',lens:'chrome',edge:'chrome',ring:'chrome',cols:[['Negro','#232327'],['Plateado','#c9ccd2'],['Rosa','#e7a2ad']]},
@@ -277,7 +291,7 @@ const CASES=[
 {id:'jug',t:'dis',n:'Jugadores de fútbol',img:'jugadores',p:8500,m:['13','14','14 Pro'],b:'smoke',cam:'cut',only:1},
 {id:'n_surt',t:'dis',n:'Fundas surtidas en oferta',img:'',p:4000,b:'none',photo:1},
 {id:'none',t:'',n:'Sin funda',p:0,b:'none'}];
-const VIEWS={"sil":[["Rojo","#c4203a"],["Negro","#36373a"],["Azul noche","#33434f"],["Fucsia","#b01a62"],["Rosa","#e08a8e"],["Lila","#8a80c4"],["Turquesa","#5cbdb8"],["Celeste","#84a9dd"],["Bordó","#8e1a2c"],["Beige","#c4b5a3"],["Gris","#5f5f5e"],["Rosa chicle","#d8737f"],["Verde","#5f8f3f"]],"msp":[["En un iPhone azul","#6f9fd0"],["En un 17 Pro azul","#3a4a72"],["Sola, en la mano","#e6e9ec"]],"holo":[["Hojas","#5ab8d8"],["Mandala","#d9825e"]],"brr":[["Lila","#b6a3c8"],["Blanco","#c9d3dc"],["Rosa","#e3a5ae"]],"puf":[["Azul","#2f4a78"],["Violeta","#3b3552"],["Rosa","#c89a8c"],["Blanco","#c5d2d2"]],"mse":[["Rojo","#cc3a34"],["Gris azulado","#6e7a86"],["Bordó","#7d5560"],["Gris","#75777a"]],"msfc":[["Azul","#34456f"],["Naranja","#f0a13a"],["Nude","#dcb9a4"],["Verde","#83b588"],["Negro","#36363a"]],"tven":[["Blanco","#eeeeee"],["Negro","#1f1f22"],["Naranja","#ee5a26"]],"clr":[["En su caja","#dfe2ea"],["Para 13 Pro","#e4e0dc"]],"met":[["Verde","#5b8273"]],"cor":[["Negro","#33353a"]],"sop":[["Azul","#0f1a9c"],["Bordó","#6d1f44"],["Coral","#ee5a50"],["Verde agua","#3f6d6c"]],"brc":[["Plateado","#b9bab8"]],"g9d":[["Azul a verde","#7f9fb8"],["Verde","#4a5a3c"]],"mag":[["Violeta","#5a3cc0"]],"bms":[["Plateado","#b4b2ae"],["Negro","#38383a"],["Rosa","#c98f92"]],"imp":[["Gatito","#d9d3c4"]],"jug":[["Jugador 10","#5a5a60"]],"sel":[["Celeste y blanco","#8dbbe0"]],"msr":[["Lila","#8a4fb0"],["Negro","#2a2a2e"]],"ven":[["Rosa","#e3b6c0"]],"rfc":[["Verde","#2d5a4e"],["Lila","#8f86d8"],["Rosa","#e6bdb8"],["Negro","#2a2a2c"]],"bor":[["Gris","#6c6c6c"],["Negro","#1d1d20"]],"i17":[["Celeste","#6f95b8"]],"m15":[["Lila","#a9a0cc"],["Verde","#93bfa0"],["Bordó","#8a5563"]],"n_msop":[["Naranja","#f0801e"]],"n_frosty":[["Celeste","#7fb0dc"]],"n_glow":[["Rosa","#d9c4d8"],["Plateado","#c9c9c9"],["Negro","#38364a"],["Dorado","#c9a24a"],["Celeste","#6aa7bd"]],"n_natbri":[["Celeste","#86a9c9"],["Plateado","#b3b39f"],["Rosa","#c79aa3"],["Negro","#2a2a2c"]],"n_msdiam":[["Los 8 colores","#b9b3dc"]],"n_glossy":[["Azul","#0a0ac8"],["Bordó","#5c2446"],["Crema","#d6cc9c"],["Gris","#6d8084"],["Beige","#a88c68"],["Negro","#1c2424"],["Rosa","#d8737a"]],"n_msmate":[["Rosa","#f4a9a4"],["Violeta","#6a3f6e"],["Negro","#77706c"],["Verde","#a9dba6"],["Azul","#1f4a86"]],"n_mssoft":[["Azul","#1d2a5e"],["Rosa","#e6bccb"],["Marrón","#a3592a"],["Violeta, verde, negro y azul","#5f8488"],["Crema, rosa y marrón","#c9c4b2"]],"n_fulldiam":[["Rosa gold","#b89a86"]],"n_butter":[["Rosa","#e693a4"],["Negro","#1a1a1c"],["Dorado","#c79c3c"],["Violeta","#3f2a5c"],["Verde","#1f4a3c"],["Marrón","#a8602c"],["Gris","#4c4c4e"]],"n_leon":[["Blanco","#e9e9e9"],["Rosa y dorado","#c79a9c"],["Leopardo negro","#c08a54"],["Leopardo rosa","#d8a0a8"]],"n_ecocuero":[["Beige","#cbb38c"],["Verde oliva","#6c6a56"],["Coral","#dd7f78"],["Negro","#1f2124"]],"n_bri":[["Violeta","#4a2272"]],"n_fas":[["Azul","#4a6fb8"]],"n_tra":[["Transparente","#dfe3e6"]],"n_msco":[["Aro negro","#2a2a30"],["Los 5 colores","#d98a3a"]]};
+const VIEWS={"sil":[["Rojo","#c4203a"],["Negro","#36373a"],["Azul noche","#33434f"],["Fucsia","#b01a62"],["Rosa","#e08a8e"],["Lila","#8a80c4"],["Turquesa","#5cbdb8"],["Celeste","#84a9dd"],["Bordó","#8e1a2c"],["Beige","#c4b5a3"],["Gris","#5f5f5e"],["Rosa chicle","#d8737f"],["Verde","#5f8f3f"]],"msp":[["En un iPhone azul","#6f9fd0"],["En un 17 Pro azul","#3a4a72"],["Sola, en la mano","#e6e9ec"]],"holo":[["Hojas","#5ab8d8"],["Mandala","#d9825e"]],"brr":[["Lila","#b6a3c8"],["Blanco","#c9d3dc"],["Rosa","#e3a5ae"]],"puf":[["Azul","#2f4a78"],["Violeta","#3b3552"],["Rosa","#c89a8c"],["Blanco","#c5d2d2"]],"mse":[["Rojo","#cc3a34"],["Gris azulado","#6e7a86"],["Bordó","#7d5560"],["Gris","#75777a"]],"msfc":[["Azul","#34456f"],["Naranja","#f0a13a"],["Nude","#dcb9a4"],["Verde","#83b588"],["Negro","#36363a"]],"tven":[["Blanco","#eeeeee"],["Negro","#1f1f22"],["Naranja","#ee5a26"]],"clr":[["En su caja","#dfe2ea"],["Para 13 Pro","#e4e0dc"]],"met":[["Verde","#5b8273"]],"cor":[["Negro","#33353a"]],"sop":[["Azul","#0f1a9c"],["Bordó","#6d1f44"],["Coral","#ee5a50"],["Verde agua","#3f6d6c"]],"brc":[["Plateado","#b9bab8"]],"g9d":[["Azul a verde","#7f9fb8"],["Verde","#4a5a3c"]],"mag":[["Violeta","#5a3cc0"]],"bms":[["Plateado","#b4b2ae"],["Negro","#38383a"],["Rosa","#c98f92"]],"imp":[["Gatito","#d9d3c4"]],"jug":[["Jugador 10","#5a5a60"]],"sel":[["Celeste y blanco","#8dbbe0"]],"msr":[["Lila","#8a4fb0"],["Negro","#2a2a2e"]],"ven":[["Rosa","#e3b6c0"]],"rfc":[["Verde","#2d5a4e"],["Lila","#8f86d8"],["Rosa","#e6bdb8"],["Negro","#2a2a2c"]],"bor":[["Gris","#6c6c6c"],["Negro","#1d1d20"]],"i17":[["Celeste","#6f95b8"]],"m15":[["Lila","#a9a0cc"],["Verde","#93bfa0"],["Bordó","#8a5563"]],"n_msop":[["Naranja","#f0801e"]],"n_frosty":[["Celeste","#7fb0dc"]],"n_glow":[["Rosa","#d9c4d8"],["Plateado","#c9c9c9"],["Negro","#38364a"],["Dorado","#c9a24a"],["Celeste","#6aa7bd"]],"n_natbri":[["Celeste","#86a9c9"],["Plateado","#b3b39f"],["Rosa","#c79aa3"],["Negro","#2a2a2c"]],"n_msdiam":[["Los 8 colores","#b9b3dc"]],"n_glossy":[["Azul","#0a0ac8"],["Bordó","#5c2446"],["Crema","#d6cc9c"],["Gris","#6d8084"],["Beige","#a88c68"],["Negro","#1c2424"],["Rosa","#d8737a"]],"n_msmate":[["Rosa","#f4a9a4"],["Violeta","#6a3f6e"],["Negro","#77706c"],["Verde","#a9dba6"],["Azul","#1f4a86"]],"n_mssoft":[["Azul","#1d2a5e"],["Rosa","#e6bccb"],["Marrón","#a3592a"],["Violeta, verde, negro y azul","#5f8488"],["Crema, rosa y marrón","#c9c4b2"]],"n_fulldiam":[["Rosa gold","#b89a86"]],"n_butter":[["Rosa","#e693a4"],["Negro","#1a1a1c"],["Dorado","#c79c3c"],["Violeta","#3f2a5c"],["Verde","#1f4a3c"],["Marrón","#a8602c"],["Gris","#4c4c4e"]],"n_leon":[["Blanco","#e9e9e9"],["Rosa y dorado","#c79a9c"],["Leopardo negro","#c08a54"],["Leopardo rosa","#d8a0a8"]],"n_ecocuero":[["Beige","#cbb38c"],["Verde oliva","#6c6a56"],["Coral","#dd7f78"],["Negro","#1f2124"]],"n_bri":[["Violeta","#4a2272"]],"n_fas":[["Azul","#4a6fb8"]],"n_tra":[["En el celu", "#e4e6e9"], ["Línea 17", "#eceef0"], ["Como viene", "#d5d9de"]],"n_msco":[["Aro negro","#2a2a30"],["Los 5 colores","#d98a3a"]]};
 for(const c of CASES)if(VIEWS[c.id])c.cols=VIEWS[c.id];
 /* modelos que hoy ofrece El Bajo para cada funda (27/12/2026) */
 const SUP={n_glossy:['14 Pro','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','18 Pro'],n_msco:['12 / 12 Pro','13','14','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max'],n_leon:['11','12 / 12 Pro','15','15 Pro','15 Pro Max','16','16 Pro'],n_butter:['11','13','15','15 Pro','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max'],n_frosty:['11','15','15 Pro','15 Pro Max','16','17','17 Pro','17 Pro Max'],n_glow:['11','13','15','16','16 Pro','16 Pro Max','17'],n_ecocuero:['15','16','16 Pro','17','17 Pro','18 Pro','17 Pro Max','18 Pro Max'],n_fulldiam:['11','15','15 Pro Max','16','16 Pro'],n_mssoft:['13','13 Pro','13 Pro Max','14','14 Pro','14 Pro Max','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max']};
@@ -293,9 +307,14 @@ const MIDS=[
 const STRAP=[['Plateado','#d4d6dc'],['Rosa','#f19ac0'],['Negro','#2a2a2e']];
 const TEMS=[['','Sin templado',0],['cla','Clásico 9D',3000],['spy','Antiespía',4000]];
 
-let S={m:'15 Pro',pc:0,c:'sil',cc:0,cv:0,f:'',lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back',mode:'foto'};
+const NC=['n_tra','msp','clr'];const ACG=[['v','Ventosas','Se pegan atrás y sostienen el celu en el espejo o la heladera'],['c','Correas con brillo','Para llevarlo colgado de la mano'],['n','Correas largas de color','Con corazón, para llevarlo cruzado'],['k','Cable mallado de color','']];
+const ACC={"v":[["Negra","#17171a","vent"],["Fucsia","#c4206a","vent"],["Turquesa","#2fb39a","vent"],["Celeste","#29a3c4","vent"],["Azul","#1f5ca8","vent"],["Naranja","#ef5a1f","vent"],["Verde lima","#7cc02c","vent"],["Amarilla","#e0a91c","vent"],["Violeta","#5a2470","vent"],["Marrón","#8a5228","vent"],["Roja","#d42a2a","vent"],["Rosa redonda","#ff8cc0","n_pegat"],["Negra redonda","#17171c","n_pegat"],["Verde redonda","#5fd35f","n_pegat"],["Azul redonda","#4f93ea","n_pegat"],["Naranja redonda","#ff7a2a","n_pegat"],["Blanca redonda","#f4f4f4","n_pegat"],["Roja redonda","#dd1c2c","n_pegat"],["Amarilla redonda","#efdc1e","n_pegat"]],"c":[["Rosa gold","#d9a391","corr"],["Negra","#1c1c1e","corr"],["Bordó","#8f4a58","corr"],["Dorada","#a98a6a","corr"],["Rosa claro","#d8b8ae","corr"],["Strass dorada","#d8b98a","n_corcorta"],["Strass multicolor","#8a7f8c","n_corcorta"],["Larga con strass rosa","#c9628a","n_scs"]],"n":[["Rosa","#efa9cc","n_corcor"],["Fucsia","#f0127a","n_corcor"],["Naranja","#f57a14","n_corcor"],["Violeta","#8a55d8","n_corcor"],["Azul","#1c2f8c","n_corcor"],["Verde","#79b79a","n_corcor"],["Beige","#cfc2ae","n_corcor"],["Bordó","#4a1c30","n_corcor"],["Negra","#1b1b1d","n_corcor"]],"k":[["Celeste","#8fbce8","cabm"]]};
+ACC.k.push(['Otro color','#c9c9cf','cabm','x']);
+const APR={vent:2500,n_pegat:3000,corr:5500,n_corcorta:5500,n_scs:9500,n_corcor:9000,cabm:5500};
+const LOOKS=[['Todo rosa','n_butter','Rosa',{c:0,v:11}],['Cuero y strass','n_mssoft','Marrón',{c:5,v:5}],['Total black','sil','Negro',{c:1,v:12}],['Azul y naranja','msfc','Azul',{n:2,v:4}],['Glam dorado','n_glow','Dorado',{c:5,v:18}],['Celeste cielo','n_natbri','Celeste',{k:0,v:14}],['Animal print','n_leon','Leopardo negro',{c:3,v:12}],['Violeta total','n_msmate','Violeta',{n:3,v:8}],['Transparente con onda','n_tra','En el celu',{v:11,n:1,k:0}]];
+let S={ac:{},m:'15 Pro',pc:0,c:'sil',cc:0,cv:0,f:'',lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back',mode:'foto'};
 let ped=[];
-try{const s=JSON.parse(localStorage.getItem('lts-sim3')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back',mode:'foto'});ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('lts-sim3')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back',mode:'foto',strap:false});if(!S.ac||typeof S.ac!=='object')S.ac={};ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
 const Q=new URLSearchParams(location.search);const FROM=(Q.get('de')||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,12);
 if(Q.get('m')&&idx(Q.get('m'))>=0){S.m=Q.get('m');const ci=k=>Math.max(0,parseInt(Q.get(k))||0);S.pc=ci('p');if(CASES.some(c=>c.id===Q.get('f')))S.c=Q.get('f');S.cc=ci('k');S.cv=ci('v');S.mode='foto';S.mid='';S.strap=false;S.lens=false;S.tem=''}
 const link=()=>location.origin+location.pathname+'?'+new URLSearchParams({m:S.m,p:S.pc,f:S.c,k:S.cc,...(S.cv?{v:S.cv}:{}),de:FROM||'amigo'});
@@ -308,7 +327,10 @@ const cprice=(c,m)=>{const n=isNew(m);if(c.line)return LINE[n?'b':'a'][0];if(c.v
 
 /* ================= COLOR ================= */
 const hasV=c=>!!VIEWS[c.id];const vsrc=(c,i,t)=>`f/${t?'t-':''}${c.id}-${Math.min(i,VIEWS[c.id].length-1)}.jpg`;
-const isFoto=()=>{const c=caseO();return c.id!=='none'&&(c.only||c.photo||(S.mode==='foto'&&hasV(c)))};
+const aimg=(g,i,t)=>`f/${t?'t-':''}a-${g}${i}.jpg`;const acs=()=>ACG.map(a=>a[0]).filter(g=>Number.isInteger(S.ac[g])&&ACC[g][S.ac[g]]).map(g=>({g,i:S.ac[g],a:ACC[g][S.ac[g]]}));
+const isCombo=()=>S.mode==='combo'&&acs().length>0&&(VIEWS[S.c]!==undefined);
+const aname=x=>({v:'Ventosa',c:'Correa',n:'Correa larga',k:'Cable mallado'})[x.g]+' '+x.a[0].toLowerCase()+(x.g==='k'?` (${S.m==='17 Air'||/^1[5-8]/.test(S.m)?'ficha C':'ficha Lightning'})`:'');
+const isFoto=()=>{const c=caseO();return c.id!=='none'&&(c.only||c.photo||(S.mode!=='3d'&&hasV(c)))};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(h,t)=>{const c=hex(h),k=t<0?0:255,a=Math.abs(t);return'#'+c.map(v=>Math.round(v+(k-v)*a).toString(16).padStart(2,'0')).join('')};
 const lum=h=>{const[r,g,b]=hex(h);return(r*.3+g*.59+b*.11)/255};
@@ -588,10 +610,11 @@ const swRow=(cols,sel,k)=>`<div class="sws">${cols.map((c,i)=>`<button type="but
 let showAll=false;
 function parts(){
  const m=S.m,l=isNew(m),c=caseO(),p=[];
- if(c.id!=='none'){const pr=cprice(c,m);p.push({n:c.n+(c.cols&&c.cols.length>1?' '+c.cols[Math.min(S.cc,c.cols.length-1)][0].toLowerCase():'')+(c.v?' ('+c.v[Math.min(S.cv,c.v.length-1)][0].toLowerCase()+')':''),p:pr,promo:c.line?(l?'b':'a'):''})}
+ if(c.id!=='none'){const pr=cprice(c,m);p.push({n:c.n+(c.cols&&c.cols.length>1&&!NC.includes(c.id)?' '+c.cols[Math.min(S.cc,c.cols.length-1)][0].toLowerCase():'')+(c.v?' ('+c.v[Math.min(S.cv,c.v.length-1)][0].toLowerCase()+')':''),p:pr,promo:c.line?(l?'b':'a'):''})}
  if(S.lens)p.push({n:'Cubre cámaras '+LENS[S.lc][0].toLowerCase(),p:l?4500:4000});
  const mi=MIDS.find(x=>x.id===S.mid);if(mi&&mi.id)p.push({n:mi.n+' '+mi.cols[Math.min(S.mc,mi.cols.length-1)][0].toLowerCase(),p:mi.p});
  if(S.strap)p.push({n:'Strap con strass '+STRAP[S.sc][0].toLowerCase(),p:5500});
+ acs().forEach(x=>p.push({n:aname(x),p:APR[x.a[2]]}));
  const t=TEMS.find(x=>x[0]===S.tem);if(t&&t[0])p.push({n:'Templado '+t[1].toLowerCase(),p:t[2]});
  return p;
 }
@@ -606,7 +629,7 @@ function render(){
  $('#pcs').innerHTML=swRow(pcs,S.pc,'pc');
  if(!avail(caseO(),S.m)||caseO().off)S.c='sil';
  $('#flt').innerHTML=FILT.map(f=>`<button type="button" class="chip${f[0]===S.f?' on':''}" data-f="${f[0]}" aria-pressed="${f[0]===S.f}">${f[1]}</button>`).join('');
- let list=shown().filter(c=>!S.f||c.t===S.f||c.id==='none');
+ let list=shown().filter(c=>!S.f||c.t===S.f||(S.f==='tra'&&['msp','clr','n_msco'].includes(c.id))||c.id==='none');
  list.sort((a,b)=>avail(b,S.m)-avail(a,S.m));
  const lim=window.innerWidth<600&&!showAll&&!S.f?9:99,cut=list.length>lim;
  if(cut){const sel=list.find(c=>c.id===S.c);list=list.slice(0,lim);if(sel&&!list.includes(sel))list[lim-1]=sel}
@@ -628,10 +651,10 @@ function render(){
  $('#tems').innerHTML=TEMS.map(t=>`<button type="button" class="chip${t[0]===S.tem?' on':''}" data-tem="${t[0]}" aria-pressed="${t[0]===S.tem}">${t[1]}${t[2]?`<em>${money(t[2])}</em>`:''}</button>`).join('');
  $('#temn').textContent=S.tem==='spy'?'Girá el celu de costado: el antiespía oscurece la pantalla para el que está al lado.':S.tem?'El 9D cubre toda la pantalla, de borde a borde.':'';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
- const fo=isFoto(),ph=$('#pho');ph.hidden=!fo;if(fo){const u=hasV(c)?vsrc(c,S.cc):src(c.img);if(ph.getAttribute('src')!==u){ph.onerror=()=>{ph.hidden=true};ph.src=u;$('#pbg').src=u}}
- $('#pbg').hidden=!fo;
- $('#mode').hidden=!!(c.only||c.photo||c.id==='none');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode==='foto')===fo));$('#views').hidden=fo;$('#bgsec').hidden=fo;
- $('#capt').textContent=c.id==='none'?'Giralo con el dedo.':fo?(hasV(c)?VIEWS[c.id][S.cc][0]+'. ':'')+'El corte de la cámara cambia según tu modelo.':'Vista 3D de guía. Giralo con el dedo.';
+ const cb=isCombo(),fo=isFoto(),ph=$('#pho');ph.hidden=!fo||cb;$('#cmbc').hidden=!cb;if(cb)paintCombo();if(fo){const u=hasV(c)?vsrc(c,S.cc):src(c.img);if(ph.getAttribute('src')!==u){ph.onerror=()=>{ph.hidden=true};ph.src=u;$('#pbg').src=u}}
+ $('#pbg').hidden=!fo||cb;rAcc();if(cb){$('#tagn').textContent='Mi combo';$('#cprice').textContent=money(parts().reduce((a,x)=>a+x.p,0))}
+ $('#mode').hidden=!!(c.only||c.photo||c.id==='none');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===(cb?'combo':fo?'foto':'3d')));$('#views').hidden=fo;$('#bgsec').hidden=fo;
+ $('#capt').textContent=cb?'Tu combo con las fotos reales de cada producto.':c.id==='n_mssoft'&&fo?VIEWS[c.id][S.cc][0]+'. Tengo para ciertos modelos: consultame por el tuyo.':c.id==='none'?'Giralo con el dedo.':fo?(hasV(c)?VIEWS[c.id][S.cc][0]+'. ':'')+'El corte de la cámara cambia según tu modelo.':'Vista 3D de guía. Giralo con el dedo.';
  const p=parts(),sub=p.reduce((a,x)=>a+x.p,0);
  $('#lines').innerHTML=`<li><span><b>${pname()}</b></span><span></span></li>`+(p.length?p.map(x=>`<li><span>${x.n}</span><span>${x.p?money(x.p):'Consultar'}</span></li>`).join(''):'<li><span>Elegí una funda o un accesorio</span><span></span></li>');
  $('#sub').textContent=money(sub)+(consult(p)?' + consultar':'');
@@ -646,13 +669,38 @@ function render(){
  if(k3!==last3d){last3d=k3;build()}
  save();
 }
+/* ================= COMBO ================= */
+const IC=new Map();function im(u){let i=IC.get(u);if(!i){i=new Image();i.onload=()=>{if(isCombo())paintCombo()};i.src=u;IC.set(u,i)}return i}
+function rcard(x,i,X,Y,w,h,r,price,k){x.save();x.translate(X+w/2,Y+h/2);x.rotate(r);x.shadowColor='rgba(30,12,22,.3)';x.shadowBlur=26*k;x.shadowOffsetY=10*k;x.fillStyle='#fff';x.beginPath();x.roundRect(-w/2,-h/2,w,h,26*k);x.fill();x.shadowColor='transparent';const b=8*k;x.save();x.beginPath();x.roundRect(-w/2+b,-h/2+b,w-2*b,h-2*b,20*k);x.clip();if(i&&i.complete&&i.naturalWidth)cover(x,i,-w/2+b,-h/2+b,w-2*b,h-2*b);x.restore();
+ if(price){x.font=`800 ${30*k}px Archivo,sans-serif`;const tw=x.measureText(price).width+30*k;x.fillStyle='#fff';x.beginPath();x.roundRect(w/2-tw-14*k,h/2-60*k,tw,46*k,23*k);x.fill();x.fillStyle='#121214';x.textAlign='center';x.fillText(price,w/2-14*k-tw/2,h/2-27*k)}x.restore()}
+function drawCombo(x,w,h){const c=caseO(),v=VIEWS[c.id][S.cc],L=acs(),k=w/1080*1.05,h0=hsl(v[1]),col=h0[1]<.12&&h0[2]>.6?'#e58bb0':v[1];const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,mix(col,.86));g.addColorStop(1,mix(col,.52));x.fillStyle=g;x.fillRect(0,0,w,h);
+ const r=rand(7);x.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<26;i++){const X=r()*w,Y=r()*h,R=(4+r()*12)*k;x.beginPath();x.moveTo(X,Y-R);x.quadraticCurveTo(X,Y,X+R,Y);x.quadraticCurveTo(X,Y,X,Y+R);x.quadraticCurveTo(X,Y,X-R,Y);x.quadraticCurveTo(X,Y,X,Y-R);x.fill()}
+ const n=L.length,ch=Math.min(h*.9,w*.575/.72),cw=ch*.72,gap=h*.025,sz=Math.min(w*.335,(h*.92-gap*(n-1))/n),pc=cprice(c,S.m);
+ const tot=cw+w*.035+sz,X0=(w-tot)/2;rcard(x,im(vsrc(c,S.cc)),X0,(h-ch)/2,cw,ch,-.03,pc?money(pc):'',k);
+ const H=sz*n+gap*(n-1);L.forEach((a,i)=>{const X=X0+cw+w*.035,Y=(h-H)/2+i*(sz+gap);if(a.a[3]){rcard(x,null,X,Y,sz,sz,i%2?-.035:.04,money(APR[a.a[2]]),k);x.fillStyle='#62626c';x.textAlign='center';x.font=`600 ${30*k}px Inter,sans-serif`;x.fillText('Cable de',X+sz/2,Y+sz*.42);x.fillText('otro color',X+sz/2,Y+sz*.42+36*k)}else rcard(x,im(aimg(a.g,a.i)),X,Y,sz,sz,i%2?-.035:.04,money(APR[a.a[2]]),k)})}
+function paintCombo(){const c=$('#cmbc'),b=c.parentElement.getBoundingClientRect(),k=Math.min(devicePixelRatio,2);const W=Math.round(b.width*k),H=Math.round(b.height*k);if(c.width!==W||c.height!==H){c.width=W;c.height=H}drawCombo(c.getContext('2d'),W,H)}
+async function shareCombo(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;await Promise.all([vsrc(caseO(),S.cc),...acs().filter(a=>!a.a[3]).map(a=>aimg(a.g,a.i))].map(u=>loadI(u).then(i=>IC.set(u,i))));const x=cv.getContext('2d');drawCombo(x,1080,1610);const p=parts(),t=p.reduce((a,q)=>a+q.p,0);foot(x,'Mi combo: '+money(t)+(consult(p)?' + consultar':''),'Funda + '+acs().length+(acs().length>1?' accesorios':' accesorio')+' · iPhone '+S.m);return cv}
+function rAcc(){
+ $('#looks').innerHTML=LOOKS.map((l,i)=>{const c=CASES.find(q=>q.id===l[1]);if(!c||c.off||!avail(c,S.m))return'';const n=Math.max(0,VIEWS[l[1]].findIndex(v=>v[0]===l[2])),t=cprice(c,S.m)+Object.entries(l[3]).reduce((a,[g,j])=>a+APR[ACC[g][j][2]],0);return`<button type="button" data-look="${i}"><div class="pic"><img src="f/t-${l[1]}-${n}.jpg" alt="" loading="lazy">${Object.entries(l[3]).map(([g,j])=>`<img src="${aimg(g,j,1)}" alt="" loading="lazy">`).join('')}</div><b>${l[0]}</b><span>${money(t)}</span></button>`}).join('');
+ const L=acs();$('#acp').textContent=L.length?money(L.reduce((a,x)=>a+APR[x.a[2]],0)):'';
+ const box=$('#acl'),sc=[...box.querySelectorAll('.vars')].map(e=>e.scrollLeft);
+ box.innerHTML=ACG.map(([g,t,d])=>`<div class="acg"><h3>${t}</h3><div class="cap" style="padding:0">${g==='k'?'Con '+(/^1[5-8]/.test(S.m)?'ficha C':'ficha Lightning')+' para tu iPhone '+S.m:d}</div><div class="vars">${ACC[g].map((a,i)=>`<button type="button" class="${S.ac[g]===i?'on':''}" data-ag="${g}" data-ai="${i}" aria-pressed="${S.ac[g]===i}">${a[3]?'<i>Consultame colores</i>':`<img src="${aimg(g,i,1)}" alt="" loading="lazy">`}${a[0]}<small>${money(APR[a[2]])}</small></button>`).join('')}</div></div>`).join('');
+ [...box.querySelectorAll('.vars')].forEach((e,i)=>{if(sc[i])e.scrollLeft=sc[i]});
+ const T=(ped.length?pedTotal():0)+parts().reduce((a,x)=>a+x.p,0),nx=T<15000?15000:30000;$('#gift').innerHTML=T>=30000?'<b>Te ganaste 2 templados de regalo.</b><div><u style="width:100%"></u></div>':T>=15000?`<b>Te ganaste un templado de regalo.</b> Con ${money(nx-T)} más, son 2.<div><u style="width:${T/nx*100}%"></u></div>`:`Te faltan <b>${money(nx-T)}</b> para llevarte un templado de regalo.<div><u style="width:${T/nx*100}%"></u></div>`}
+/* combina por color: mismo tono, contraste o brillo */
+const hsl=c=>{const[r,g,b]=hex(c).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d?d/(1-Math.abs(2*l-1)):0,l]};
+let mg=0;function magic(){const c=caseO(),cc=VIEWS[c.id]?VIEWS[c.id][S.cc][1]:'#d6195f',A=hsl(cc),st=mg++%3;
+ const sco=(a,o)=>{const B=hsl(a[1]),dh=Math.abs(((B[0]-A[0]+540)%360)-180);if(A[1]<.14)return o===0?B[1]*2+Math.abs(B[2]-A[2]):-B[1]+Math.abs(B[2]-A[2])*.3;return o===0?dh/60+Math.abs(B[2]-A[2])+(B[1]<.14?1.5:0):Math.abs(dh-180)/60+(B[1]<.2?1.5:0)};
+ const best=(g,o,f)=>ACC[g].map((a,i)=>[a,i]).filter(q=>!q[0][3]&&(!f||f(q[0]))).sort((p,q)=>sco(p[0],o)-sco(q[0],o))[0][1];
+ S.ac=st===0?{v:best('v',0),n:best('n',0)}:st===1?{v:best('v',1),n:best('n',1)}:{c:best('c',0),v:best('v',0,a=>a[2]==='n_pegat')};
+ $('#magt').textContent=['Idea 1: todo en el mismo tono.','Idea 2: colores que contrastan.','Idea 3: con brillo.'][st]+' Tocalo de nuevo para otra idea.'}
 function setView(v){S.view=v;if(renderer)view(v);render()}
 
 $('#model').innerHTML=MODELS.map(m=>`<option value="${m[0]}">iPhone ${m[0]}</option>`).join('');
 $('#model').addEventListener('change',e=>{S.m=e.target.value;S.pc=0;render()});
 $('#lens').addEventListener('change',e=>{S.lens=e.target.checked;if(S.lens)S.mode='3d';render();if(S.view!=='back')setView('back')});
 $('#strap').addEventListener('change',e=>{S.strap=e.target.checked;if(S.strap)S.mode='3d';render();if(S.view!=='back')setView('back')});
-$('#add').addEventListener('click',()=>{const p=parts();if(!p.length)return;ped.push({t:pname(),parts:p});render();$('.ped').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#add').addEventListener('click',()=>{const p=parts();if(!p.length)return;ped.push({t:pname(),parts:p});render();toast('Agregado al pedido');$('.ped').scrollIntoView({behavior:'smooth',block:'start'})});
 /* ================= FONDOS, COMPARAR Y COMPARTIR ================= */
 const BGS=[['rosa','Rosa'],['blanco','Blanco'],['noche','Noche'],['madera','Mesa de madera'],['marmol','Mármol'],['foto','Mi foto']];
 let bgi='rosa',myPic=null,cmp=[];
@@ -674,7 +722,7 @@ function snap(w,h){const c=document.createElement('canvas');c.width=w;c.height=h
  const pr=renderer.getPixelRatio(),pos=cam.position.clone();renderer.setPixelRatio(1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d0=fitD;fit();
  cam.position.setFromSphericalCoords(fitD*.8,Math.PI/2-.16,Math.PI-.42).add(controls.target);cam.lookAt(controls.target);renderer.render(scene,cam);c.getContext('2d').drawImage(canvas,0,0,w,h);
  renderer.setPixelRatio(pr);cam.position.copy(pos);resize();cam.position.copy(pos);cam.lookAt(controls.target);dirty=true;return c}
-const cname=()=>{const c=caseO();return c.n+(c.cols&&c.cols.length>1?' '+c.cols[S.cc][0].toLowerCase():'')};
+const cname=()=>{const c=caseO();return c.n+(c.cols&&c.cols.length>1&&!NC.includes(c.id)?' '+c.cols[S.cc][0].toLowerCase():'')};
 const loadI=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
 const cover=(x,i,X,Y,w,h)=>{const iw=i.naturalWidth||i.width,ih=i.naturalHeight||i.height,k=Math.max(w/iw,h/ih),W=w/k,H=h/k;x.drawImage(i,(iw-W)/2,(ih-H)/2,W,H,X,Y,w,h)};
 function fitText(x,t,max,size,f){do{x.font=f.replace('$',size);size-=2}while(x.measureText(t).width>max&&size>20)}
@@ -694,12 +742,15 @@ $('#cmp').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)r
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.bg){if(d.bg==='foto'&&(!myPic||bgi==='foto'))$('#bgf').click();else{bgi=d.bg;paintBg()}return}
- if(d.mode){S.mode=d.mode;render();return}
+ if(d.mode){if(d.mode==='combo'&&!acs().length){toast('Elegí un accesorio y te armo la foto del combo');$('#acs').scrollIntoView({behavior:'smooth'});return}S.mode=d.mode;render();return}
+ if(d.ag){const i=+d.ai;if(S.ac[d.ag]===i)delete S.ac[d.ag];else S.ac[d.ag]=i;S.mode=acs().length&&hasV(caseO())?'combo':'foto';render();return}
+ if(d.look!==undefined){const l=LOOKS[+d.look];S.c=l[1];S.cc=Math.max(0,VIEWS[l[1]].findIndex(v=>v[0]===l[2]));S.cv=0;S.ac={...l[3]};S.mode='combo';render();return}
+ if(b.id==='magic'){if(!hasV(caseO())){toast('Elegí una funda primero');return}magic();S.mode='combo';render();return}
  if(b.id==='rnd'){const L=shown().filter(c=>c.b!=='none'&&avail(c,S.m)&&c.id!==S.c&&c.p),c=L[Math.floor(Math.random()*L.length)];S.c=c.id;S.cv=0;S.cc=c.cols?Math.floor(Math.random()*c.cols.length):0;render();if(S.view!=='back')setView('back');return}
  if(b.id==='cmpadd'){const c=caseO();if(c.photo||c.id==='none'){toast('Elegí una funda para comparar');return}if(cmp.length>=4){toast('Ya tenés 4. Quitá una para sumar otra.');return}
   const cv=document.createElement('canvas');cv.width=760;cv.height=840;const x=cv.getContext('2d');if(isFoto())cover(x,await loadI($('#pho').src),0,0,760,840);else{drawBg(x,760,840);x.drawImage(snap(760,840),0,0)}
   const t=document.createElement('canvas');t.width=300;t.height=332;t.getContext('2d').drawImage(cv,0,0,300,332);cmp.push({cv,u:t.toDataURL('image/jpeg',.85),n:cname(),p:cprice(c,S.m),s:{mode:S.mode,m:S.m,pc:S.pc,c:S.c,cc:S.cc,cv:S.cv,lens:S.lens,lc:S.lc,mid:S.mid,mc:S.mc,strap:S.strap,sc:S.sc}});rCmp();toast(cmp.length<2?'Guardada. Elegí otra para comparar.':'Guardada. Abajo ves las '+cmp.length+'.');return}
- if(b.id==='share'){if(caseO().photo||(!renderer&&!isFoto())){const u=link();if(navigator.share)navigator.share({url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copiado'));return}shareOne().then(c=>send(c,'Mirá esta funda para mi iPhone')).catch(()=>toast('No pude armar la imagen. Probá de nuevo.'));return}
+ if(b.id==='share'){if(isCombo()){shareCombo().then(c=>send(c,'Mirá el combo que armé')).catch(()=>toast('No pude armar la imagen. Probá de nuevo.'));return}if(caseO().photo||(!renderer&&!isFoto())){const u=link();if(navigator.share)navigator.share({url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copiado'));return}shareOne().then(c=>send(c,'Mirá esta funda para mi iPhone')).catch(()=>toast('No pude armar la imagen. Probá de nuevo.'));return}
  if(b.id==='cmpshare'){send(shareCmp(),'¿Cuál me compro?');return}
  if(d.cx!==undefined){cmp.splice(+d.cx,1);rCmp();return}
  if(b.id==='more'){showAll=true;render();return}
@@ -712,9 +763,9 @@ document.addEventListener('click',async e=>{
  else if(d.view){setView(d.view)}
  else if(d.del!==undefined){ped.splice(+d.del,1);render()}
 });
-render();paintBg();new ResizeObserver(paintBg).observe($('.stage'));
+render();paintBg();new ResizeObserver(()=>{if(isCombo())paintCombo()}).observe($('.stage'));new ResizeObserver(paintBg).observe($('.stage'));
 if(renderer){resize();view('back',true);loop();new ResizeObserver(resize).observe(canvas.parentElement)}
-window.__lt={S,render,setView,shareOne,shareCmp,snap,spin:(az,pol=Math.PI/2-.16,k=1)=>{tween=null;cam.position.setFromSphericalCoords(fitD*k,pol,az).add(controls.target);cam.lookAt(controls.target);dirty=true;renderer.render(scene,cam)},get dirty(){return dirty}};
+window.__lt={S,render,setView,shareOne,shareCmp,shareCombo,snap,spin:(az,pol=Math.PI/2-.16,k=1)=>{tween=null;cam.position.setFromSphericalCoords(fitD*k,pol,az).add(controls.target);cam.lookAt(controls.target);dirty=true;renderer.render(scene,cam)},get dirty(){return dirty}};
 
 /* sincroniza precios, nombres, modelos y stock con la tienda */
 (async()=>{try{
@@ -728,6 +779,7 @@ window.__lt={S,render,setView,shareOne,shareCmp,snap,spin:(az,pol=Math.PI/2-.16,
   if(!sp){c.off=1;continue}
   c.off=0;c.n=sp.n||c.n;if(sp.img)c.img=sp.img;if(typeof sp.p==='number')c.p=sp.p;if(sp.v)c.v=sp.v;if(Array.isArray(sp.m)&&sp.m.length)c.m=SUP[c.id]?sp.m.filter(m=>SUP[c.id].includes(m)):sp.m;
   if(c.id==='n_tra'&&t17)c.p17=t17.p}
+ for(const k in APR){const q=P.find(x=>x.id===k);if(q&&typeof q.p==='number'&&q.p)APR[k]=q.p}
  render();
 }catch(e){}})();
 </script>
