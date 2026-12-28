@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Probador de fundas · Lucas Tecno Store</title>
 <meta name="claude:search" content="Probador 3D de fundas para iPhone: elegís tu modelo y color de celular y probás cada funda de la tienda en 3D con luz y reflejos reales (silicona, MagSafe, Frosty, glitter, strass, puffer, ecocuero, transparentes con ventosa), girándola con el dedo. Suma cubre cámaras, popsocket, tarjetero, strap y templado, con precios y pedido por WhatsApp. Estilo tienda online, rosa fuerte sobre blanco.">
-<meta name="description" content="Elegí tu iPhone, probá fundas en 3D y mirá cómo quedan antes de comprar. Gratis.">
+<meta name="description" content="Elegí tu iPhone, mirá las fundas reales y probalas en 3D antes de comprar. Gratis.">
 <meta property="og:title" content="Probá tu funda en tu iPhone, gratis"><meta property="og:description" content="Elegí modelo y color, giralo en 3D y compartí tu diseño.">
 <meta property="og:image" content="https://lucastecnostore.github.io/lucas-tecno/probador/portada.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 .tagn{font:800 18px/1.15 Archivo,sans-serif}
 .hint{position:absolute;right:10px;bottom:12px;pointer-events:none;font-size:13px;color:var(--mut);background:light-dark(#ffffffcc,#1d1d22cc);padding:6px 10px;border-radius:99px;z-index:2;transition:opacity .6s}
 #bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.pho{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover}.pho[hidden]{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin-top:8px}.seg[hidden]{display:none}.seg button{min-height:38px;border:0;border-radius:9px;background:none;font-weight:600;font-size:14px;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}.nm{padding:9px 2px 4px!important}
+.vw.low{top:auto;bottom:10px;z-index:3}.vw{z-index:3!important}.vw[hidden]{display:none}.cap{margin:0;padding:0 2px 8px;font-size:13px;line-height:1.3;color:var(--mut)}
+.vars{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin}.vars button{flex:none;width:76px;border:0;background:none;padding:0;cursor:pointer;font-size:12px;line-height:1.2;color:var(--ink);text-align:center}.vars img{width:76px;height:84px;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px;border:2px solid var(--line)}.vars .on img{border-color:var(--acc)}.vars .on{font-weight:600}
+.pho{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:contain}.pbg{object-fit:cover;filter:blur(22px);transform:scale(1.15)}.pho[hidden]{display:none}
 .nm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px 8px}.nm b{font:800 18px/1 Archivo,sans-serif;white-space:nowrap}
 .acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .acts button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;padding:0 6px}
@@ -74,12 +77,14 @@ dialog{border:0;border-radius:20px;padding:0;max-width:min(92vw,560px);backgroun
     <canvas id="bg" aria-hidden="true"></canvas>
     <div class="load" id="load">Cargando el probador 3D…</div>
     <canvas id="gl" aria-label="Vista 3D del celular con la funda elegida. Arrastrá para girarlo."></canvas>
+    <img class="pho pbg" id="pbg" alt="" aria-hidden="true" hidden>
     <img class="pho" id="pho" alt="Foto real de los diseños" hidden>
-    <div class="vw"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">Costado</button></div>
-    <button type="button" class="real" id="real" hidden></button>
-    <div class="hint" id="hint">Giralo con el dedo</div>
+    <div class="vw low" id="views"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">Costado</button></div>
+    
   </div>
+  <div class="seg" id="mode"><button type="button" data-mode="foto" aria-pressed="true">Foto real</button><button type="button" data-mode="3d" aria-pressed="false">En tu iPhone (3D)</button></div>
   <div class="nm"><span class="tagn" id="tagn"></span><b id="cprice"></b></div>
+  <p class="cap" id="capt"></p>
 </div>
 
 <style>
@@ -133,8 +138,8 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
     <div class="cmp" id="cmp"></div>
     <button type="button" class="btn b1" id="cmpshare">Preguntales a tus amigos</button>
   </section>
-  <section>
-    <h2>Fondo</h2>
+  <section id="bgsec">
+    <h2>Fondo del 3D</h2>
     <div class="bgs" id="bgs"></div><input type="file" id="bgf" accept="image/*" hidden>
     <p class="note">Tu foto se usa solo en tu celular, no se sube a ningún lado.</p>
   </section>
@@ -180,7 +185,7 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
     <div id="items"></div>
     <div class="tot" id="ptot" hidden><span>Total</span><b id="total">$0</b></div>
     <a class="btn b2" id="wa" href="https://wa.me/5493815600218">Pedir por WhatsApp</a>
-    <p class="note">Te respondo por WhatsApp para confirmar stock y envío. Uber Flash en Tucumán Capital, Andreani o Vía Cargo a todo el país. La vista 3D es una guía: mirá la foto real de cada funda.</p>
+    <p class="note">Te respondo por WhatsApp para confirmar stock y envío. Uber Flash en Tucumán Capital, Andreani o Vía Cargo a todo el país. Las fotos son de los productos reales; el 3D es una guía.</p>
   </div>
 </div>
 </main>
@@ -268,10 +273,15 @@ const CASES=[
 {id:'tven',t:'tra',n:'Transparente + ventosa',img:'transparente-ventosa',p:7000,m:rng('11','16 Pro Max'),b:'clear',cam:'cut',edge:'clr',x:'suction',cols:[['Celeste','#45b9e8'],['Naranja','#f2662a'],['Negro','#1f1f22'],['Blanco','#f4f4f4'],['Verde','#6ad04a'],['Rosa','#f29ac6']]},
 {id:'n_tra',t:'tra',n:'Transparente anti-shock',img:'mw-tra',p:4000,p17:4500,m:rng('X / XS','17 Pro Max'),b:'clear',cam:'cut',edge:'clr',bump:1},
 {id:'n_msco',t:'mag',n:'MagSafe Colors',p:7000,m:F11,b:'gloss',cam:'cut',ring:'white',cols:[['Rosa','#f0a9bf'],['Celeste','#93c5ea'],['Lila','#b7a3e6'],['Verde','#8ccf9f'],['Negro','#26272b']]},
-{id:'imp',t:'dis',n:'Importadas, modelos únicos',img:'importadas-unicas',p:8500,m:F11,b:'none',photo:1},
-{id:'jug',t:'dis',n:'Jugadores de fútbol',img:'jugadores',p:8500,m:['13','14','14 Pro'],b:'none',photo:1},
+{id:'imp',t:'dis',n:'Importadas, modelos únicos',img:'importadas-unicas',p:8500,m:F11,b:'smoke',cam:'cut',only:1},
+{id:'jug',t:'dis',n:'Jugadores de fútbol',img:'jugadores',p:8500,m:['13','14','14 Pro'],b:'smoke',cam:'cut',only:1},
 {id:'n_surt',t:'dis',n:'Fundas surtidas en oferta',img:'',p:4000,b:'none',photo:1},
 {id:'none',t:'',n:'Sin funda',p:0,b:'none'}];
+const VIEWS={"sil":[["Rojo","#c4203a"],["Negro","#36373a"],["Azul noche","#33434f"],["Fucsia","#b01a62"],["Rosa","#e08a8e"],["Lila","#8a80c4"],["Turquesa","#5cbdb8"],["Celeste","#84a9dd"],["Bordó","#8e1a2c"],["Beige","#c4b5a3"],["Gris","#5f5f5e"],["Rosa chicle","#d8737f"],["Verde","#5f8f3f"]],"msp":[["En un iPhone azul","#6f9fd0"],["En un 17 Pro azul","#3a4a72"],["Sola, en la mano","#e6e9ec"]],"holo":[["Hojas","#5ab8d8"],["Mandala","#d9825e"]],"brr":[["Lila","#b6a3c8"],["Blanco","#c9d3dc"],["Rosa","#e3a5ae"]],"puf":[["Azul","#2f4a78"],["Violeta","#3b3552"],["Rosa","#c89a8c"],["Blanco","#c5d2d2"]],"mse":[["Rojo","#cc3a34"],["Gris azulado","#6e7a86"],["Bordó","#7d5560"],["Gris","#75777a"]],"msfc":[["Azul","#34456f"],["Naranja","#f0a13a"],["Nude","#dcb9a4"],["Verde","#83b588"],["Negro","#36363a"]],"tven":[["Blanco","#eeeeee"],["Negro","#1f1f22"],["Naranja","#ee5a26"]],"clr":[["En su caja","#dfe2ea"],["Para 13 Pro","#e4e0dc"]],"met":[["Verde","#5b8273"]],"cor":[["Negro","#33353a"]],"sop":[["Azul","#0f1a9c"],["Bordó","#6d1f44"],["Coral","#ee5a50"],["Verde agua","#3f6d6c"]],"brc":[["Plateado","#b9bab8"]],"g9d":[["Azul a verde","#7f9fb8"],["Verde","#4a5a3c"]],"mag":[["Violeta","#5a3cc0"]],"bms":[["Plateado","#b4b2ae"],["Negro","#38383a"],["Rosa","#c98f92"]],"imp":[["Gatito","#d9d3c4"]],"jug":[["Jugador 10","#5a5a60"]],"sel":[["Celeste y blanco","#8dbbe0"]],"msr":[["Lila","#8a4fb0"],["Negro","#2a2a2e"]],"ven":[["Rosa","#e3b6c0"]],"rfc":[["Verde","#2d5a4e"],["Lila","#8f86d8"],["Rosa","#e6bdb8"],["Negro","#2a2a2c"]],"bor":[["Gris","#6c6c6c"],["Negro","#1d1d20"]],"i17":[["Celeste","#6f95b8"]],"m15":[["Lila","#a9a0cc"],["Verde","#93bfa0"],["Bordó","#8a5563"]],"n_msop":[["Naranja","#f0801e"]],"n_frosty":[["Celeste","#7fb0dc"]],"n_glow":[["Rosa","#d9c4d8"],["Plateado","#c9c9c9"],["Negro","#38364a"],["Dorado","#c9a24a"],["Celeste","#6aa7bd"]],"n_natbri":[["Celeste","#86a9c9"],["Plateado","#b3b39f"],["Rosa","#c79aa3"],["Negro","#2a2a2c"]],"n_msdiam":[["Los 8 colores","#b9b3dc"]],"n_glossy":[["Azul","#0a0ac8"],["Bordó","#5c2446"],["Crema","#d6cc9c"],["Gris","#6d8084"],["Beige","#a88c68"],["Negro","#1c2424"],["Rosa","#d8737a"]],"n_msmate":[["Rosa","#f4a9a4"],["Violeta","#6a3f6e"],["Negro","#77706c"],["Verde","#a9dba6"],["Azul","#1f4a86"]],"n_mssoft":[["Azul","#1d2a5e"],["Rosa","#e6bccb"],["Marrón","#a3592a"],["Violeta, verde, negro y azul","#5f8488"],["Crema, rosa y marrón","#c9c4b2"]],"n_fulldiam":[["Rosa gold","#b89a86"]],"n_butter":[["Rosa","#e693a4"],["Negro","#1a1a1c"],["Dorado","#c79c3c"],["Violeta","#3f2a5c"],["Verde","#1f4a3c"],["Marrón","#a8602c"],["Gris","#4c4c4e"]],"n_leon":[["Blanco","#e9e9e9"],["Rosa y dorado","#c79a9c"],["Leopardo negro","#c08a54"],["Leopardo rosa","#d8a0a8"]],"n_ecocuero":[["Beige","#cbb38c"],["Verde oliva","#6c6a56"],["Coral","#dd7f78"],["Negro","#1f2124"]],"n_bri":[["Violeta","#4a2272"]],"n_fas":[["Azul","#4a6fb8"]],"n_tra":[["Transparente","#dfe3e6"]],"n_msco":[["Aro negro","#2a2a30"],["Los 5 colores","#d98a3a"]]};
+for(const c of CASES)if(VIEWS[c.id])c.cols=VIEWS[c.id];
+/* modelos que hoy ofrece El Bajo para cada funda (27/12/2026) */
+const SUP={n_glossy:['14 Pro','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','18 Pro'],n_msco:['12 / 12 Pro','13','14','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max'],n_leon:['11','12 / 12 Pro','15','15 Pro','15 Pro Max','16','16 Pro'],n_butter:['11','13','15','15 Pro','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max'],n_frosty:['11','15','15 Pro','15 Pro Max','16','17','17 Pro','17 Pro Max'],n_glow:['11','13','15','16','16 Pro','16 Pro Max','17'],n_ecocuero:['15','16','16 Pro','17','17 Pro','18 Pro','17 Pro Max','18 Pro Max'],n_fulldiam:['11','15','15 Pro Max','16','16 Pro'],n_mssoft:['13','13 Pro','13 Pro Max','14','14 Pro','14 Pro Max','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max']};
+for(const c of CASES)if(SUP[c.id])c.m=SUP[c.id];
 const FILT=[['','Todas'],['mag','MagSafe'],['sil','Silicona'],['bri','Brillos y strass'],['dis','Diseños'],['tra','Transparentes']];
 const LINE={a:[5500,10000,12000],b:[6500,12000,16000]};
 const LENS=[['Negro','#18181a'],['Plateado','#c9ccd1'],['Dorado','#d6b25e'],['Rosa','#f19ac0'],['Con brillo','#eadcf2',1]];
@@ -283,11 +293,11 @@ const MIDS=[
 const STRAP=[['Plateado','#d4d6dc'],['Rosa','#f19ac0'],['Negro','#2a2a2e']];
 const TEMS=[['','Sin templado',0],['cla','Clásico 9D',3000],['spy','Antiespía',4000]];
 
-let S={m:'15 Pro',pc:0,c:'sil',cc:0,cv:0,f:'',lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back'};
+let S={m:'15 Pro',pc:0,c:'sil',cc:0,cv:0,f:'',lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back',mode:'foto'};
 let ped=[];
-try{const s=JSON.parse(localStorage.getItem('lts-sim3')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back'});ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('lts-sim3')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back',mode:'foto'});ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
 const Q=new URLSearchParams(location.search);const FROM=(Q.get('de')||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,12);
-if(Q.get('m')&&idx(Q.get('m'))>=0){S.m=Q.get('m');const ci=k=>Math.max(0,parseInt(Q.get(k))||0);S.pc=ci('p');if(CASES.some(c=>c.id===Q.get('f')))S.c=Q.get('f');S.cc=ci('k');S.cv=ci('v');S.mid='';S.strap=false;S.lens=false;S.tem=''}
+if(Q.get('m')&&idx(Q.get('m'))>=0){S.m=Q.get('m');const ci=k=>Math.max(0,parseInt(Q.get(k))||0);S.pc=ci('p');if(CASES.some(c=>c.id===Q.get('f')))S.c=Q.get('f');S.cc=ci('k');S.cv=ci('v');S.mode='foto';S.mid='';S.strap=false;S.lens=false;S.tem=''}
 const link=()=>location.origin+location.pathname+'?'+new URLSearchParams({m:S.m,p:S.pc,f:S.c,k:S.cc,...(S.cv?{v:S.cv}:{}),de:FROM||'amigo'});
 const save=()=>{try{localStorage.setItem('lts-sim3',JSON.stringify(S));localStorage.setItem('lts-ped',JSON.stringify(ped))}catch(e){}};
 const M=()=>MODELS[idx(S.m)]||MODELS[17];
@@ -297,6 +307,8 @@ const avail=(c,m)=>!c.m||c.m.includes(m);
 const cprice=(c,m)=>{const n=isNew(m);if(c.line)return LINE[n?'b':'a'][0];if(c.v)return c.v[Math.min(S.cv,c.v.length-1)][1];if(c.p17&&L17.includes(m))return c.p17;return c.p};
 
 /* ================= COLOR ================= */
+const hasV=c=>!!VIEWS[c.id];const vsrc=(c,i,t)=>`f/${t?'t-':''}${c.id}-${Math.min(i,VIEWS[c.id].length-1)}.jpg`;
+const isFoto=()=>{const c=caseO();return c.id!=='none'&&(c.only||c.photo||(S.mode==='foto'&&hasV(c)))};
 const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(h,t)=>{const c=hex(h),k=t<0?0:255,a=Math.abs(t);return'#'+c.map(v=>Math.round(v+(k-v)*a).toString(16).padStart(2,'0')).join('')};
 const lum=h=>{const[r,g,b]=hex(h);return(r*.3+g*.59+b*.11)/255};
@@ -326,7 +338,7 @@ if(renderer){
  controls=new OrbitControls(cam,canvas);
  controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.rotateSpeed=.75;
  controls.minPolarAngle=.35;controls.maxPolarAngle=Math.PI-.35;
- controls.addEventListener('start',()=>{tween=null;$('#hint').style.opacity=0});
+ controls.addEventListener('start',()=>{tween=null});
  controls.addEventListener('change',()=>{dirty=true});
  $('#load').remove();
 }else{$('#load').textContent='Tu navegador no muestra 3D. Mirá la foto real de cada funda abajo.'}
@@ -598,10 +610,10 @@ function render(){
  list.sort((a,b)=>avail(b,S.m)-avail(a,S.m));
  const lim=window.innerWidth<600&&!showAll&&!S.f?9:99,cut=list.length>lim;
  if(cut){const sel=list.find(c=>c.id===S.c);list=list.slice(0,lim);if(sel&&!list.includes(sel))list[lim-1]=sel}
- $('#cases').innerHTML=list.map(c=>{const ok=avail(c,S.m),pr=cprice(c,S.m);return`<button type="button" class="cd${c.id===S.c?' on':''}" data-case="${c.id}" aria-pressed="${c.id===S.c}" ${ok?'':'disabled'}>${c.img?`<img src="${src(c.img)}" alt="" loading="lazy">`:`<div class="ni">${c.id==='none'?'Solo el celu':'Sin foto'}</div>`}<b>${c.n}</b><span>${!ok?'No para tu modelo':c.id==='none'?'—':pr?money(pr):'Consultar'}</span></button>`}).join('')+(cut?`<button type="button" class="more" id="more" style="grid-column:1/-1">Ver todas las fundas (${shown().length-1})</button>`:'');
+ $('#cases').innerHTML=list.map(c=>{const ok=avail(c,S.m),pr=cprice(c,S.m);return`<button type="button" class="cd${c.id===S.c?' on':''}" data-case="${c.id}" aria-pressed="${c.id===S.c}" ${ok?'':'disabled'}>${hasV(c)?`<img src="${vsrc(c,c.id===S.c?S.cc:0,1)}" alt="" loading="lazy">`:c.img?`<img src="${src(c.img)}" alt="" loading="lazy">`:`<div class="ni">${c.id==='none'?'Solo el celu':'Sin foto'}</div>`}<b>${c.n}</b><span>${!ok?'No para tu modelo':c.id==='none'?'—':pr?money(pr):'Consultar'}</span></button>`}).join('')+(cut?`<button type="button" class="more" id="more" style="grid-column:1/-1">Ver todas las fundas (${shown().length-1})</button>`:'');
  const c=caseO();
  if(c.cols&&S.cc>=c.cols.length)S.cc=0;
- $('#ccs').innerHTML=c.cols&&c.cols.length>1?swRow(c.cols,S.cc,'cc'):(c.b==='clear'?'<div class="cn">Se ve el color original de tu iPhone</div>':'');
+ {const vs=$('#ccs').firstElementChild,sl=vs&&$('#ccs').dataset.c===c.id?vs.scrollLeft:0;$('#ccs').dataset.c=c.id;$('#ccs').innerHTML=hasV(c)&&VIEWS[c.id].length>1?`<div class="vars">${VIEWS[c.id].map((v,i)=>`<button type="button" class="${i===S.cc?'on':''}" data-k="cc" data-i="${i}" aria-pressed="${i===S.cc}"><img src="${vsrc(c,i,1)}" alt="">${v[0]}</button>`).join('')}</div>`:'';if(sl)$('#ccs').firstElementChild.scrollLeft=sl}
  $('#cvar').innerHTML=c.v?c.v.map((v,i)=>`<button type="button" class="chip${i===S.cv?' on':''}" data-cv="${i}" aria-pressed="${i===S.cv}">${v[0]}<em>${money(v[1])}</em></button>`).join(''):'';
  const pr=cprice(c,S.m);
  $('#cprice').textContent=c.id==='none'?'':(pr?money(pr):'Precio a consultar');
@@ -616,9 +628,10 @@ function render(){
  $('#tems').innerHTML=TEMS.map(t=>`<button type="button" class="chip${t[0]===S.tem?' on':''}" data-tem="${t[0]}" aria-pressed="${t[0]===S.tem}">${t[1]}${t[2]?`<em>${money(t[2])}</em>`:''}</button>`).join('');
  $('#temn').textContent=S.tem==='spy'?'Girá el celu de costado: el antiespía oscurece la pantalla para el que está al lado.':S.tem?'El 9D cubre toda la pantalla, de borde a borde.':'';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
- const ri=S.view!=='back'&&S.tem?{img:'ac-templado-9d',n:'Templado '+(S.tem==='spy'?'antiespía':'9D')}:(c.img?{img:c.img,n:c.n}:null);
- const rl=$('#real');rl.hidden=!ri||!!c.photo;if(ri){rl.innerHTML=`<img src="${src(ri.img)}" alt=""><small>Foto real</small>`;rl.dataset.src=src(ri.img);rl.setAttribute('aria-label','Ver foto real: '+ri.n)}
- const ph=$('#pho');ph.hidden=!c.photo;if(c.photo&&c.img){ph.onerror=()=>{ph.hidden=true};ph.src=src(c.img)}$('.vw').style.visibility=c.photo?'hidden':'';if(c.photo)$('#hint').style.opacity=0;
+ const fo=isFoto(),ph=$('#pho');ph.hidden=!fo;if(fo){const u=hasV(c)?vsrc(c,S.cc):src(c.img);if(ph.getAttribute('src')!==u){ph.onerror=()=>{ph.hidden=true};ph.src=u;$('#pbg').src=u}}
+ $('#pbg').hidden=!fo;
+ $('#mode').hidden=!!(c.only||c.photo||c.id==='none');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.mode==='foto')===fo));$('#views').hidden=fo;$('#bgsec').hidden=fo;
+ $('#capt').textContent=c.id==='none'?'Giralo con el dedo.':fo?(hasV(c)?VIEWS[c.id][S.cc][0]+'. ':'')+'El corte de la cámara cambia según tu modelo.':'Vista 3D de guía. Giralo con el dedo.';
  const p=parts(),sub=p.reduce((a,x)=>a+x.p,0);
  $('#lines').innerHTML=`<li><span><b>${pname()}</b></span><span></span></li>`+(p.length?p.map(x=>`<li><span>${x.n}</span><span>${x.p?money(x.p):'Consultar'}</span></li>`).join(''):'<li><span>Elegí una funda o un accesorio</span><span></span></li>');
  $('#sub').textContent=money(sub)+(consult(p)?' + consultar':'');
@@ -637,8 +650,8 @@ function setView(v){S.view=v;if(renderer)view(v);render()}
 
 $('#model').innerHTML=MODELS.map(m=>`<option value="${m[0]}">iPhone ${m[0]}</option>`).join('');
 $('#model').addEventListener('change',e=>{S.m=e.target.value;S.pc=0;render()});
-$('#lens').addEventListener('change',e=>{S.lens=e.target.checked;render();if(S.view!=='back')setView('back')});
-$('#strap').addEventListener('change',e=>{S.strap=e.target.checked;render();if(S.view!=='back')setView('back')});
+$('#lens').addEventListener('change',e=>{S.lens=e.target.checked;if(S.lens)S.mode='3d';render();if(S.view!=='back')setView('back')});
+$('#strap').addEventListener('change',e=>{S.strap=e.target.checked;if(S.strap)S.mode='3d';render();if(S.view!=='back')setView('back')});
 $('#add').addEventListener('click',()=>{const p=parts();if(!p.length)return;ped.push({t:pname(),parts:p});render();$('.ped').scrollIntoView({behavior:'smooth',block:'start'})});
 /* ================= FONDOS, COMPARAR Y COMPARTIR ================= */
 const BGS=[['rosa','Rosa'],['blanco','Blanco'],['noche','Noche'],['madera','Mesa de madera'],['marmol','Mármol'],['foto','Mi foto']];
@@ -662,40 +675,44 @@ function snap(w,h){const c=document.createElement('canvas');c.width=w;c.height=h
  cam.position.setFromSphericalCoords(fitD*.8,Math.PI/2-.16,Math.PI-.42).add(controls.target);cam.lookAt(controls.target);renderer.render(scene,cam);c.getContext('2d').drawImage(canvas,0,0,w,h);
  renderer.setPixelRatio(pr);cam.position.copy(pos);resize();cam.position.copy(pos);cam.lookAt(controls.target);dirty=true;return c}
 const cname=()=>{const c=caseO();return c.n+(c.cols&&c.cols.length>1?' '+c.cols[S.cc][0].toLowerCase():'')};
+const loadI=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+const cover=(x,i,X,Y,w,h)=>{const iw=i.naturalWidth||i.width,ih=i.naturalHeight||i.height,k=Math.max(w/iw,h/ih),W=w/k,H=h/k;x.drawImage(i,(iw-W)/2,(ih-H)/2,W,H,X,Y,w,h)};
 function fitText(x,t,max,size,f){do{x.font=f.replace('$',size);size-=2}while(x.measureText(t).width>max&&size>20)}
 function foot(x,a,b){x.fillStyle='#d6195f';x.fillRect(0,1610,1080,310);x.fillStyle='#fff';x.textAlign='center';fitText(x,a,980,66,'800 $px Archivo,sans-serif');x.fillText(a,540,1705);x.font='600 40px Inter,sans-serif';x.fillText(b,540,1770);x.font='800 44px Archivo,sans-serif';x.fillText('Probá la tuya gratis · @lucas_tecno_store',540,1860)}
 async function send(cv,txt){const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),f=new File([bl],'mi-funda.jpg',{type:'image/jpeg'}),u=link();
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt+' '+u});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='mi-funda.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);try{await navigator.clipboard.writeText(u);toast('Imagen guardada y link copiado')}catch(e){toast('Imagen guardada')}}
-function shareOne(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');drawBg(x,1080,1610);x.drawImage(snap(1080,1500),0,70);foot(x,cname(),pname());return cv}
-function shareCmp(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');drawBg(x,1080,1610);const n=cmp.length,two=n<=2,w=540,h=two?1180:680;
- const dk=bgi==='noche'||bgi==='madera'||bgi==='foto';x.textAlign='center';x.font='800 92px Archivo,sans-serif';if(dk){x.shadowColor='#0009';x.shadowBlur=24}x.fillStyle=dk?'#fff':'#121214';x.fillText('¿Cuál me compro?',540,150);x.shadowBlur=0;
- cmp.forEach((d,i)=>{const X=n===1||(n===3&&i===2)?270:(i%2)*540,Y=(two?270:200)+Math.floor(i/2)*690;const im=d.cv,k=Math.min(w/im.width,(h-70)/im.height);x.drawImage(im,X+(w-im.width*k)/2,Y,im.width*k,im.height*k);x.fillStyle='#d6195f';x.beginPath();x.arc(X+80,Y+60,44,0,7);x.fill();x.fillStyle='#fff';x.font='800 52px Archivo,sans-serif';x.fillText(i+1,X+80,Y+78)});
- foot(x,'Comentá '+cmp.map((_,i)=>i+1).join(', ').replace(/, (\d)$/,' o $1'),pname());return cv}
+async function shareOne(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d'),c=caseO();if(isFoto()&&hasV(c)){cover(x,await loadI(vsrc(c,S.cc)),0,0,1080,1610);const pr=cprice(c,S.m);foot(x,cname(),(pr?money(pr)+' · ':'')+'para iPhone '+S.m)}else{drawBg(x,1080,1610);x.drawImage(snap(1080,1500),0,70);foot(x,cname(),pname())}return cv}
+function shareCmp(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');x.fillStyle='#fbe9f0';x.fillRect(0,0,1080,1920);const n=cmp.length;
+ x.textAlign='center';x.fillStyle='#121214';x.font='800 92px Archivo,sans-serif';x.fillText('¿Cuál me compro?',540,150);
+ const two=n<=2,w=two?610:500,h=two?674:553;
+ cmp.forEach((d,i)=>{const X=two?235:n===3&&i===2?290:30+(i%2)*520,Y=two?205+i*696:330+Math.floor(i/2)*590;x.save();x.beginPath();x.roundRect(X,Y,w,h,40);x.clip();cover(x,d.cv,X,Y,w,h);x.restore();x.fillStyle='#d6195f';x.beginPath();x.arc(X+64,Y+64,46,0,7);x.fill();x.fillStyle='#fff';x.font='800 54px Archivo,sans-serif';x.fillText(i+1,X+64,Y+83)});
+ foot(x,'Comentá '+cmp.map((_,i)=>i+1).join(', ').replace(/, (\d)$/,' o $1'),'Fundas para iPhone '+S.m);return cv}
 function rCmp(){$('#cmpsec').hidden=!cmp.length;$('#cmpn').textContent=cmp.length+' de 4';$('#cmp').innerHTML=cmp.map((d,i)=>`<div><img src="${d.u}" alt="Ver ${d.n}" data-ci="${i}"><p>${d.n}<br><b>${d.p?money(d.p):'Consultar'}</b></p><button type="button" data-cx="${i}" aria-label="Quitar de la comparación">×</button></div>`).join('');$('#cmpshare').hidden=cmp.length<2}
 $('#bgf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f,{imageOrientation:'from-image'});const k=Math.min(1,1920/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);myPic=c;bgi='foto';paintBg()}catch(_){toast('No pude abrir esa foto. Probá con otra.')}e.target.value=''});
 $('#cmp').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;Object.assign(S,cmp[+im.dataset.ci].s);render();window.scrollTo({top:0,behavior:'smooth'})});
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.bg){if(d.bg==='foto'&&(!myPic||bgi==='foto'))$('#bgf').click();else{bgi=d.bg;paintBg()}return}
- if(b.id==='real'){$('#dlgi').src=d.src;$('#dlg').showModal();return}
+ if(d.mode){S.mode=d.mode;render();return}
  if(b.id==='rnd'){const L=shown().filter(c=>c.b!=='none'&&avail(c,S.m)&&c.id!==S.c&&c.p),c=L[Math.floor(Math.random()*L.length)];S.c=c.id;S.cv=0;S.cc=c.cols?Math.floor(Math.random()*c.cols.length):0;render();if(S.view!=='back')setView('back');return}
  if(b.id==='cmpadd'){const c=caseO();if(c.photo||c.id==='none'){toast('Elegí una funda para comparar');return}if(cmp.length>=4){toast('Ya tenés 4. Quitá una para sumar otra.');return}
-  const cv=snap(480,720),t=document.createElement('canvas');t.width=240;t.height=360;const x=t.getContext('2d');drawBg(x,240,360);x.drawImage(cv,0,0,240,360);cmp.push({cv,u:t.toDataURL('image/jpeg',.85),n:cname(),p:cprice(c,S.m),s:{m:S.m,pc:S.pc,c:S.c,cc:S.cc,cv:S.cv,lens:S.lens,lc:S.lc,mid:S.mid,mc:S.mc,strap:S.strap,sc:S.sc}});rCmp();toast(cmp.length<2?'Guardada. Elegí otra para comparar.':'Guardada. Abajo ves las '+cmp.length+'.');return}
- if(b.id==='share'){if(caseO().photo||!renderer){const u=link();if(navigator.share)navigator.share({url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copiado'));return}send(shareOne(),'Mirá cómo queda mi iPhone con esta funda');return}
+  const cv=document.createElement('canvas');cv.width=760;cv.height=840;const x=cv.getContext('2d');if(isFoto())cover(x,await loadI($('#pho').src),0,0,760,840);else{drawBg(x,760,840);x.drawImage(snap(760,840),0,0)}
+  const t=document.createElement('canvas');t.width=300;t.height=332;t.getContext('2d').drawImage(cv,0,0,300,332);cmp.push({cv,u:t.toDataURL('image/jpeg',.85),n:cname(),p:cprice(c,S.m),s:{mode:S.mode,m:S.m,pc:S.pc,c:S.c,cc:S.cc,cv:S.cv,lens:S.lens,lc:S.lc,mid:S.mid,mc:S.mc,strap:S.strap,sc:S.sc}});rCmp();toast(cmp.length<2?'Guardada. Elegí otra para comparar.':'Guardada. Abajo ves las '+cmp.length+'.');return}
+ if(b.id==='share'){if(caseO().photo||(!renderer&&!isFoto())){const u=link();if(navigator.share)navigator.share({url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copiado'));return}shareOne().then(c=>send(c,'Mirá esta funda para mi iPhone')).catch(()=>toast('No pude armar la imagen. Probá de nuevo.'));return}
  if(b.id==='cmpshare'){send(shareCmp(),'¿Cuál me compro?');return}
  if(d.cx!==undefined){cmp.splice(+d.cx,1);rCmp();return}
  if(b.id==='more'){showAll=true;render();return}
- if(d.k){S[d.k]=+d.i;render();if(['lc','mc','sc','cc'].includes(d.k)&&S.view!=='back')setView('back')}
+ if(d.k){S[d.k]=+d.i;if(d.k!=='cc')S.mode='3d';render();if(['lc','mc','sc','cc'].includes(d.k)&&S.view!=='back')setView('back')}
  else if(d.case!==undefined){if(S.c!==d.case){S.c=d.case;S.cc=0;S.cv=0}render();if(S.view!=='back')setView('back')}
  else if(d.f!==undefined){S.f=d.f;render()}
  else if(d.cv!==undefined){S.cv=+d.cv;render()}
- else if(d.mid!==undefined){S.mid=d.mid;S.mc=0;render();if(S.view!=='back')setView('back')}
- else if(d.tem!==undefined){S.tem=d.tem;render();setView(S.tem==='spy'?'side':'front')}
+ else if(d.mid!==undefined){S.mid=d.mid;S.mc=0;if(d.mid)S.mode='3d';render();if(S.view!=='back')setView('back')}
+ else if(d.tem!==undefined){S.tem=d.tem;if(d.tem)S.mode='3d';render();setView(S.tem==='spy'?'side':'front')}
  else if(d.view){setView(d.view)}
  else if(d.del!==undefined){ped.splice(+d.del,1);render()}
 });
-render();paintBg();new ResizeObserver(paintBg).observe($('.stage'));setTimeout(()=>$('#hint').style.opacity=0,5000);
+render();paintBg();new ResizeObserver(paintBg).observe($('.stage'));
 if(renderer){resize();view('back',true);loop();new ResizeObserver(resize).observe(canvas.parentElement)}
 window.__lt={S,render,setView,shareOne,shareCmp,snap,spin:(az,pol=Math.PI/2-.16,k=1)=>{tween=null;cam.position.setFromSphericalCoords(fitD*k,pol,az).add(controls.target);cam.lookAt(controls.target);dirty=true;renderer.render(scene,cam)},get dirty(){return dirty}};
 
@@ -709,7 +726,7 @@ window.__lt={S,render,setView,shareOne,shareCmp,snap,spin:(az,pol=Math.PI/2-.16,
  const t17=P.find(x=>x.id==='n_tra17');
  for(const c of CASES){if(c.id==='none')continue;const sp=P.find(x=>x.id===c.id);
   if(!sp){c.off=1;continue}
-  c.off=0;c.n=sp.n||c.n;if(sp.img)c.img=sp.img;if(typeof sp.p==='number')c.p=sp.p;if(sp.v)c.v=sp.v;if(Array.isArray(sp.m)&&sp.m.length)c.m=sp.m;
+  c.off=0;c.n=sp.n||c.n;if(sp.img)c.img=sp.img;if(typeof sp.p==='number')c.p=sp.p;if(sp.v)c.v=sp.v;if(Array.isArray(sp.m)&&sp.m.length)c.m=SUP[c.id]?sp.m.filter(m=>SUP[c.id].includes(m)):sp.m;
   if(c.id==='n_tra'&&t17)c.p17=t17.p}
  render();
 }catch(e){}})();
