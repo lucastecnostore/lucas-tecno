@@ -51,7 +51,7 @@ var CFG0 = {
   extra: {},
   promo: { on: false, t: 'Lucas Tecno Store', x: 'Fundas, cargadores, auriculares y smartwatches.', url: 'https://wa.me/5493815600218' },
   barberos: [{ id: 'b1', n: 'Lucho', sem: [[], [['17:00', '21:00']], [['10:00', '13:00'], ['17:00', '21:00']], [['10:00', '13:00'], ['17:00', '21:00']], [['10:00', '13:00'], ['17:00', '21:00']], [['10:00', '13:00'], ['17:00', '21:00']], [['10:00', '18:00']]], dias: {}, bloq: {} }],
-  servicios: [{ id: 's1', n: 'Corte con cejas', p: 14000, m: 20, cuenta: true }, { id: 's2', n: 'Corte con cejas y barba', p: 20000, m: 40, cuenta: true }, { id: 's3', n: 'Barba', p: 8000, m: 20, cuenta: false }],
+  servicios: [{ id: 's1', n: 'Corte con cejas', p: 14000, m: 20, cuenta: true }, { id: 's2', n: 'Corte con cejas y barba', p: 17000, m: 40, cuenta: true }, { id: 's3', n: 'Barba', p: 8000, m: 20, cuenta: false }],
   productos: [{ id: 'p1', n: 'Crema para peinar', p: 9000, hay: true }, { id: 'p2', n: 'Cera para el pelo', p: 9500, hay: true }, { id: 'p3', n: 'Perfume 100 ml', p: 45000, hay: true }]
 };
 CFG0.barberos.push({ id: 'b2', n: 'Otro barbero', sem: JSON.parse(JSON.stringify(CFG0.barberos[0].sem)), dias: {}, bloq: {} });
@@ -161,7 +161,7 @@ function semilla() {
 }
 let E = null; const pausa = n => new Promise(r => setTimeout(r, n));
 async function pedir(q) {
-  if (DEMO) { E = ls.get('demo5') || E || semilla(); if (DUE && q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.includes(o.t)) E.ts.push(o.t); ls.set('demo5', E); return copia(o.r); }
+  if (DEMO) { E = ls.get('demo6') || E || semilla(); if (DUE && q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.includes(o.t)) E.ts.push(o.t); ls.set('demo6', E); return copia(o.r); }
   let r; try { r = await (await fetch(D.api, { method: 'POST', body: JSON.stringify(q), signal: AbortSignal.timeout(30000) })).json(); } catch { throw new Error('No hay conexión con el sistema de turnos. Probá de nuevo.'); } if (r.error) throw new Error(r.error); return r;
 }
 let tt; function avisar(t, b, f) { const e = $('#to'); e.innerHTML = `<span>${esc(t)}</span>${b ? `<button type="button">${b}</button>` : ''}`; if (b) $('button', e).onclick = () => { e.hidden = true; f(); }; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, b ? 7000 : 3800); }
@@ -253,7 +253,7 @@ document.addEventListener('click', async ev => {
   else if (b === 'se+' || b === 'se-') { const c = P.cl.find(x => x.tel === v); if (b === 'se-' && c.s < 1) return; const d = b === 'se+' ? 1 : -1; c.s += d; C.extra[v] = (C.extra[v] || 0) + d; panel(); guardar(); }
   else if (b === 'bsel') { bsel = v; panel(); } else if (b === 'masbar') { if (C.barberos.length >= 8) return; C.barberos.push({ id: azarId(5), n: 'Barbero ' + (C.barberos.length + 1), sem: copia(C.barberos[0].sem), dias: {}, bloq: {} }); panel(); guardar(1); $(`[data-k="barberos.${C.barberos.length - 1}.n"]`).select(); }
   else if (b === 'quibar') { const w = C.barberos[j], n = P.ts.filter(t => (t.b || 'b1') === w.id && t.est === 'res' && t.f >= hoy().f).length; if (n) return avisar(`${w.n} todavía tiene ${n} ${n === 1 ? 'turno' : 'turnos'}. Cancelalos primero.`); C.barberos.splice(j, 1); panel(); guardar(1); setTimeout(() => avisar('Barbero quitado', 'Deshacer', () => { C.barberos.splice(j, 0, w); panel(); guardar(1); }), 400); }
-  else if (b === 'reset') { E = null; ls.set('demo5', null); ls.set('mios', []); await entrar(); avisar('Demo reiniciada'); } else if (b === 'bajar') bajar(v);
+  else if (b === 'reset') { E = null; ls.set('demo6', null); ls.set('mios', []); await entrar(); avisar('Demo reiniciada'); } else if (b === 'bajar') bajar(v);
 });
 document.addEventListener('input', ev => { const e = ev.target, d = e.dataset; if (d.i) { S[d.i] = e.value; if (er[d.i]) { delete er[d.i]; const l = e.closest('.mal'); l.classList.remove('mal'); $('.err', l).remove(); } if (d.i === 'tel') $('.pie .fl').innerHTML = resu(); } else if (e.id === 'df') { V.f = e.value; panel(); } else if (d.k) { propio(d.k); pon(d.k, e.type === 'checkbox' ? e.checked : d.n ? +soloNum(e.value) : e.value); guardar(); } });
 document.addEventListener('submit', async ev => { ev.preventDefault(); if (ev.target.id !== 'fc') return; pin = $('#pin').value; try { await entrar(); } catch (x) { avisar(x.message); } });
