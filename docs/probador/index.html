@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Probador de fundas · Lucas Tecno Store</title>
 <meta name="claude:search" content="Probador 3D de fundas para iPhone: elegís tu modelo y color de celular y probás cada funda de la tienda en 3D con luz y reflejos reales (silicona, MagSafe, Frosty, glitter, strass, puffer, ecocuero, transparentes con ventosa), girándola con el dedo. Suma cubre cámaras, popsocket, tarjetero, strap y templado, con precios y pedido por WhatsApp. Estilo tienda online, rosa fuerte sobre blanco.">
+<meta name="description" content="Elegí tu iPhone, probá fundas en 3D y mirá cómo quedan antes de comprar. Gratis.">
+<meta property="og:title" content="Probá tu funda en tu iPhone, gratis"><meta property="og:description" content="Elegí modelo y color, giralo en 3D y compartí tu diseño.">
+<meta property="og:image" content="https://lucastecnostore.github.io/lucas-tecno/probador/portada.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
@@ -37,26 +40,46 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1240px;
 @media(min-width:900px){.stage{height:min(80vh,740px)}}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl:active{cursor:grabbing}
-.vw{position:absolute;top:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;z-index:2}
+.vw{position:absolute;top:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:2}
 .vw button{min-height:40px;padding:0 14px;border-radius:99px;border:0;background:light-dark(#fff,#1d1d22);font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 1px 4px #0002}
 .vw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.real{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:10px;background:light-dark(#fff,#1d1d22);border-radius:14px;padding:6px 12px 6px 6px;box-shadow:0 1px 6px #0002;max-width:calc(100% - 24px);z-index:2}
+.real{position:absolute;left:10px;bottom:10px;background:light-dark(#fff,#1d1d22);color:inherit;border:0;border-radius:14px;padding:5px;box-shadow:0 1px 6px #0003;z-index:3;cursor:pointer;width:74px;text-align:center}
 .real[hidden]{display:none}
-.real img{width:56px;height:56px;border-radius:10px;object-fit:cover}
-.real small{display:block;color:var(--mut);font-size:13px;line-height:1.2}.real b{font-size:14px;line-height:1.2;display:block}
-.tagn{position:absolute;left:16px;top:16px;font:800 15px/1.2 Archivo,sans-serif;background:var(--acc);color:#fff;padding:6px 12px;border-radius:99px;max-width:50%;z-index:2}
-.hint{position:absolute;right:14px;bottom:18px;font-size:13px;color:var(--mut);background:light-dark(#ffffffcc,#1d1d22cc);padding:6px 10px;border-radius:99px;z-index:2;transition:opacity .6s}
+.real img{width:64px;height:64px;border-radius:10px;object-fit:cover;display:block}
+.real small{display:block;color:var(--mut);font-size:12px;line-height:1.5}
+.tagn{font:800 18px/1.15 Archivo,sans-serif}
+.hint{position:absolute;right:10px;bottom:12px;pointer-events:none;font-size:13px;color:var(--mut);background:light-dark(#ffffffcc,#1d1d22cc);padding:6px 10px;border-radius:99px;z-index:2;transition:opacity .6s}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pho{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover}.pho[hidden]{display:none}
+.nm{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px 8px}.nm b{font:800 18px/1 Archivo,sans-serif;white-space:nowrap}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.acts button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;padding:0 6px}
+.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.bgs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 0}
+.bgs button{flex:none;min-height:40px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;cursor:pointer}.bgs button.on{background:var(--ink);color:var(--bg)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.cmp div{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.cmp img{width:100%;display:block;cursor:pointer}.cmp p{margin:0;padding:8px;font-size:13px;line-height:1.3}
+.cmp button{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;border:0;background:#fffe;color:#111;font-size:18px;cursor:pointer}
+.bar{display:none}
+@media(max-width:899px){body{padding-bottom:84px}.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bar div{line-height:1.15}.bar small{color:var(--mut);font-size:13px;display:block}.bar b{font:800 21px Archivo,sans-serif;white-space:nowrap}.bar .btn{margin:0;flex:1;min-height:48px}
+.stage{height:clamp(290px,43svh,480px)}}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(92vw,560px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#000a}dialog img{width:100%;display:block}dialog form{padding:12px}dialog .btn{margin:0}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:15px;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}.toast.on{opacity:1}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px;text-align:center;padding:20px}
 </style>
 <div class="sw-wrap">
   <div class="stage">
+    <canvas id="bg" aria-hidden="true"></canvas>
     <div class="load" id="load">Cargando el probador 3D…</div>
     <canvas id="gl" aria-label="Vista 3D del celular con la funda elegida. Arrastrá para girarlo."></canvas>
-    <div class="tagn" id="tagn"></div>
-    <div class="vw"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">De costado</button></div>
-    <div class="real" id="real" hidden></div>
-    <div class="hint" id="hint">Arrastrá para girarlo</div>
+    <img class="pho" id="pho" alt="Foto real de los diseños" hidden>
+    <div class="vw"><button type="button" data-view="back" aria-pressed="true">Atrás</button><button type="button" data-view="front" aria-pressed="false">Frente</button><button type="button" data-view="side" aria-pressed="false">Costado</button></div>
+    <button type="button" class="real" id="real" hidden></button>
+    <div class="hint" id="hint">Giralo con el dedo</div>
   </div>
+  <div class="nm"><span class="tagn" id="tagn"></span><b id="cprice"></b></div>
 </div>
 
 <style>
@@ -92,17 +115,28 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
 .more{margin-top:10px;min-height:44px;width:100%;border-radius:12px;border:1px dashed var(--line);background:none;cursor:pointer;color:var(--mut)}
 </style>
 <div class="ctl">
+  <div class="acts"><button type="button" id="rnd">Sorprendeme</button><button type="button" id="cmpadd">Comparar</button><button type="button" id="share" class="pri">Compartir</button></div>
   <section>
     <h2>Tu iPhone</h2>
     <select id="model" aria-label="Modelo de iPhone"></select>
     <div id="pcs"></div>
   </section>
   <section>
-    <h2>Funda <small id="cprice"></small></h2>
+    <h2>Funda</h2>
     <div class="flt" id="flt"></div>
     <div class="cards" id="cases"></div>
     <div id="ccs"></div>
     <div class="chips" id="cvar" style="margin-top:10px"></div>
+  </section>
+  <section id="cmpsec" hidden>
+    <h2>¿Cuál te gusta más? <small id="cmpn"></small></h2>
+    <div class="cmp" id="cmp"></div>
+    <button type="button" class="btn b1" id="cmpshare">Preguntales a tus amigos</button>
+  </section>
+  <section>
+    <h2>Fondo</h2>
+    <div class="bgs" id="bgs"></div><input type="file" id="bgf" accept="image/*" hidden>
+    <p class="note">Tu foto se usa solo en tu celular, no se sube a ningún lado.</p>
   </section>
   <section>
     <h2>Sumale algo</h2>
@@ -150,13 +184,15 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
   </div>
 </div>
 </main>
+<div class="bar"><div><small id="barn">Este diseño</small><b id="bart">$0</b></div><a class="btn b2" id="wa2" href="https://wa.me/5493815600218">Pedir por WhatsApp</a></div>
+<dialog id="dlg"><img id="dlgi" alt=""><form method="dialog"><button class="btn b1">Volver al probador</button></form></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from './lib/OrbitControls.js';
-import {RoomEnvironment} from './lib/RoomEnvironment.js';
 
-const IMG='../img/';
+const IMG='../img/';const src=i=>/^https?:/.test(i)?i:IMG+i+'.jpg';
 const WA='5493815600218';
 const $=s=>document.querySelector(s);
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
@@ -231,6 +267,10 @@ const CASES=[
 {id:'cor',t:'sil',n:'Silicona estilo MagSafe + correa',img:'silicona-correa',p:8000,m:F11,b:'sil',cam:'open',x:'lanyard',cols:[['Negro','#232326'],['Blanco','#efede6'],['Rosa','#ecb7c3']]},
 {id:'tven',t:'tra',n:'Transparente + ventosa',img:'transparente-ventosa',p:7000,m:rng('11','16 Pro Max'),b:'clear',cam:'cut',edge:'clr',x:'suction',cols:[['Celeste','#45b9e8'],['Naranja','#f2662a'],['Negro','#1f1f22'],['Blanco','#f4f4f4'],['Verde','#6ad04a'],['Rosa','#f29ac6']]},
 {id:'n_tra',t:'tra',n:'Transparente anti-shock',img:'mw-tra',p:4000,p17:4500,m:rng('X / XS','17 Pro Max'),b:'clear',cam:'cut',edge:'clr',bump:1},
+{id:'n_msco',t:'mag',n:'MagSafe Colors',p:7000,m:F11,b:'gloss',cam:'cut',ring:'white',cols:[['Rosa','#f0a9bf'],['Celeste','#93c5ea'],['Lila','#b7a3e6'],['Verde','#8ccf9f'],['Negro','#26272b']]},
+{id:'imp',t:'dis',n:'Importadas, modelos únicos',img:'importadas-unicas',p:8500,m:F11,b:'none',photo:1},
+{id:'jug',t:'dis',n:'Jugadores de fútbol',img:'jugadores',p:8500,m:['13','14','14 Pro'],b:'none',photo:1},
+{id:'n_surt',t:'dis',n:'Fundas surtidas en oferta',img:'',p:4000,b:'none',photo:1},
 {id:'none',t:'',n:'Sin funda',p:0,b:'none'}];
 const FILT=[['','Todas'],['mag','MagSafe'],['sil','Silicona'],['bri','Brillos y strass'],['dis','Diseños'],['tra','Transparentes']];
 const LINE={a:[5500,10000,12000],b:[6500,12000,16000]};
@@ -246,6 +286,9 @@ const TEMS=[['','Sin templado',0],['cla','Clásico 9D',3000],['spy','Antiespía'
 let S={m:'15 Pro',pc:0,c:'sil',cc:0,cv:0,f:'',lens:false,lc:2,mid:'',mc:0,strap:false,sc:0,tem:'',view:'back'};
 let ped=[];
 try{const s=JSON.parse(localStorage.getItem('lts-sim3')||'null');if(s&&idx(s.m)>=0)S=Object.assign(S,s,{view:'back'});ped=JSON.parse(localStorage.getItem('lts-ped')||'[]')||[]}catch(e){}
+const Q=new URLSearchParams(location.search);const FROM=(Q.get('de')||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,12);
+if(Q.get('m')&&idx(Q.get('m'))>=0){S.m=Q.get('m');const ci=k=>Math.max(0,parseInt(Q.get(k))||0);S.pc=ci('p');if(CASES.some(c=>c.id===Q.get('f')))S.c=Q.get('f');S.cc=ci('k');S.cv=ci('v');S.mid='';S.strap=false;S.lens=false;S.tem=''}
+const link=()=>location.origin+location.pathname+'?'+new URLSearchParams({m:S.m,p:S.pc,f:S.c,k:S.cc,...(S.cv?{v:S.cv}:{}),de:FROM||'amigo'});
 const save=()=>{try{localStorage.setItem('lts-sim3',JSON.stringify(S));localStorage.setItem('lts-ped',JSON.stringify(ped))}catch(e){}};
 const M=()=>MODELS[idx(S.m)]||MODELS[17];
 const shown=()=>CASES.filter(c=>!c.off);
@@ -270,12 +313,16 @@ if(renderer){
  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
  renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const pm=new THREE.PMREMGenerator(renderer);
- scene.environment=pm.fromScene(new RoomEnvironment(renderer),.03).texture;
- const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-220,240,-200);scene.add(key);
- const key2=new THREE.DirectionalLight(0xffffff,1.3);key2.position.set(140,200,260);scene.add(key2);
- const rim=new THREE.DirectionalLight(0xfff0f5,.8);rim.position.set(260,-60,0);scene.add(rim);
- scene.add(new THREE.HemisphereLight(0xffffff,0xd9c4cc,.25));
+ /* estudio de fotos: paneles de luz que se reflejan en la funda */
+ const st=new THREE.Scene();st.add(new THREE.Mesh(new THREE.SphereGeometry(60,32,16),new THREE.MeshBasicMaterial({color:'#4a474d',side:THREE.BackSide})));
+ const pn=(w,h,x,y,z,i)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i),side:THREE.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,0,0);st.add(o)};
+ pn(34,46,-34,16,-30,5);pn(12,56,40,6,-26,5.5);pn(50,16,0,44,0,4);pn(30,46,30,14,34,4);pn(10,52,-40,4,24,4);pn(60,30,0,-44,0,.5);
+ scene.environment=pm.fromScene(st,.035).texture;
+ const key=new THREE.DirectionalLight(0xfffaf4,2.3);key.position.set(-250,260,-190);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-110,right:110,top:130,bottom:-130,near:40,far:700});key.shadow.bias=-.0006;key.shadow.normalBias=.25;key.shadow.radius=5;scene.add(key);
+ const key2=new THREE.DirectionalLight(0xffffff,1);key2.position.set(140,200,260);scene.add(key2);
+ const rim=new THREE.DirectionalLight(0xfff0f5,.7);rim.position.set(260,-60,0);scene.add(rim);scene.add(new THREE.HemisphereLight(0xffffff,0xd9c4cc,.55));
  controls=new OrbitControls(cam,canvas);
  controls.enableDamping=true;controls.dampingFactor=.08;controls.enablePan=false;controls.rotateSpeed=.75;
  controls.minPolarAngle=.35;controls.maxPolarAngle=Math.PI-.35;
@@ -285,6 +332,8 @@ if(renderer){
 }else{$('#load').textContent='Tu navegador no muestra 3D. Mirá la foto real de cada funda abajo.'}
 
 const root=new THREE.Group();scene.add(root);
+/* sombra en el piso */
+const shd=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),g=x.createRadialGradient(128,128,8,128,128,126);g.addColorStop(0,'rgba(20,8,14,.55)');g.addColorStop(.45,'rgba(20,8,14,.2)');g.addColorStop(1,'rgba(20,8,14,0)');x.fillStyle=g;x.fillRect(0,0,256,256);const o=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));o.rotation.x=-Math.PI/2;scene.add(o);return o})();
 let screenMat=null,spy=false;
 function resize(){if(!renderer)return;const r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();fit();dirty=true}
 let fitD=300;
@@ -308,9 +357,9 @@ function noiseH(w,seed,cells){const r=rand(seed),g=[];for(let i=0;i<cells*cells;
  return(x,y)=>{const fx=x/w*cells,fy=y/w*cells,i=Math.floor(fx),j=Math.floor(fy),u=fx-i,v=fy-j,s=t=>t*t*(3-2*t);const a=at(i,j),b=at(i+1,j),c=at(i,j+1),d=at(i+1,j+1);return a+(b-a)*s(u)+(c-a)*s(v)+(a-b-c+d)*s(u)*s(v)}}
 function glitter(c,big,fine){return ck(`gl${c}${big}${fine}`,()=>{
  const N=256,[m,a]=cv(N,N),[n,b]=cv(N,N),[me,d]=cv(N,N),[ro,e]=cv(N,N),r=rand(big?7:fine?3:5);
- a.fillStyle=c;a.fillRect(0,0,N,N);b.fillStyle='rgb(128,128,255)';b.fillRect(0,0,N,N);d.fillStyle='#000';d.fillRect(0,0,N,N);e.fillStyle='rgb(150,150,150)';e.fillRect(0,0,N,N);
+ a.fillStyle=mix(c,-.28);a.fillRect(0,0,N,N);b.fillStyle='rgb(128,128,255)';b.fillRect(0,0,N,N);d.fillStyle='#000';d.fillRect(0,0,N,N);e.fillStyle='rgb(150,150,150)';e.fillRect(0,0,N,N);
  const cnt=big?190:fine?2400:1500,cols=[mix(c,.6),'#ffffff',mix(c,-.3),mix(c,.25)].concat(big?['#f6d9ff','#fff3c4']:[]);
- for(let i=0;i<cnt;i++){const x=r()*N,y=r()*N,s=big?3+r()*6:fine?.7+r()*1.1:1+r()*1.6,ang=r()*Math.PI,tx=(r()-.5)*1.3,ty=(r()-.5)*1.3,nz=Math.sqrt(Math.max(.05,1-tx*tx-ty*ty)),col=cols[Math.floor(r()*cols.length)];
+ for(let i=0;i<cnt;i++){const x=r()*N,y=r()*N,s=big?3+r()*6:fine?.7+r()*1.1:1+r()*1.6,ang=r()*Math.PI,tx=(r()-.5)*1.75,ty=(r()-.5)*1.75,nz=Math.sqrt(Math.max(.05,1-tx*tx-ty*ty)),col=cols[Math.floor(r()*cols.length)];
   for(const[ctx,f]of[[a,col],[b,`rgb(${128+tx*127|0},${128+ty*127|0},${128+nz*127|0})`],[d,'#fff'],[e,'rgb(30,30,30)']])for(const ox of[0,-N,N])for(const oy of[0,-N,N]){ctx.save();ctx.translate(x+ox,y+oy);ctx.rotate(ang);ctx.fillStyle=f;if(big){ctx.beginPath();for(let k=0;k<6;k++)ctx.lineTo(Math.cos(k*Math.PI/3)*s,Math.sin(k*Math.PI/3)*s);ctx.fill()}else ctx.fillRect(-s/2,-s/2,s,s);ctx.restore()}}
  const rep=1/(big?16:fine?10:12);return{map:T(m,1,rep,rep),normalMap:T(n,0,rep,rep),metalnessMap:T(me,0,rep,rep),roughnessMap:T(ro,0,rep,rep)}})}
 function strass(c){return ck('st'+c,()=>{const N=128,[m,a]=cv(N,N),r=rand(9);a.fillStyle=mix(c,-.6);a.fillRect(0,0,N,N);
@@ -319,6 +368,7 @@ function strass(c){return ck('st'+c,()=>{const N=128,[m,a]=cv(N,N),r=rand(9);a.f
  const nrm=(()=>{const[c2,b]=cv(N,N),id=b.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){let nx=0,ny=0;for(const[x,y]of P){const dx=i-x,dy=j-y,d=Math.hypot(dx,dy)/R;if(d<1){if(d>.42){const an=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),t=.35+d*.4;nx=Math.cos(an)*t;ny=Math.sin(an)*t}break}else if(d<1.12){nx=dx/Math.hypot(dx,dy)*.5;ny=dy/Math.hypot(dx,dy)*.5}}const nz=Math.sqrt(Math.max(.05,1-nx*nx-ny*ny)),k=(j*N+i)*4;id.data[k]=(nx*.5+.5)*255;id.data[k+1]=(-ny*.5+.5)*255;id.data[k+2]=(nz*.5+.5)*255;id.data[k+3]=255}b.putImageData(id,0,0);return c2})();
  const rep=1/4.4;return{map:T(m,1,rep,rep),normalMap:T(nrm,0,rep,rep)}})}
 function diamond(){return ck('dm',()=>{const N=128;const c=normalFrom((i,j)=>{const u=i/N,v=j/N;const cs=[[0,0],[1,0],[0,1],[1,1],[.5,.5]];let best=9;for(const[cx,cy]of cs){const d=Math.abs(u-cx)+Math.abs(v-cy);if(d<best)best=d}return 1-best*2},N,N,1.6);const rep=1/6;return{normalMap:T(c,0,rep,rep)}})}
+function silk(){return ck('sk',()=>{const N=256,n1=noiseH(N,21,128),n2=noiseH(N,5,64);const c=normalFrom((i,j)=>n1(i,j)*.7+n2(i,j)*.3,N,N,1.6);const rep=1/16;return{normalMap:T(c,0,rep,rep)}})}
 function leather(){return ck('lt',()=>{const N=256,n1=noiseH(N,4,32),n2=noiseH(N,8,64),n3=noiseH(N,2,8);const c=normalFrom((i,j)=>n1(i,j)*.6+n2(i,j)*.3+n3(i,j)*.4,N,N,3.2);const rep=1/22;return{normalMap:T(c,0,rep,rep)}})}
 function wholeCanvas(key,W2,H2,draw){return ck(key+W2,()=>{const k=6,[c,x]=cv(Math.round(W2*k),Math.round(H2*k));draw(x,c.width,c.height,k);return T(c,1,1/W2,1/H2,.5,.5)})}
 function pufferN(W2,H2){return ck('pf'+W2,()=>{const k=4,w=Math.round(W2*k),h=Math.round(H2*k);const c=normalFrom((i,j)=>{const u=(i/w*4)%1,v=(j/h*3)%1;return Math.pow(Math.sin(Math.PI*u),.45)*Math.pow(Math.sin(Math.PI*v),.3)*3},w,h,1.4);return T(c,0,1/W2,1/H2,.5,.5)})}
@@ -341,14 +391,14 @@ const chromeOf=c=>lum(c)<.25||lum(c)>.85?'#c9cdd4':mix(c,.25);
 const strassMat=c=>PM(Object.assign({color:'#fff',metalness:.45,roughness:.05,clearcoat:1,envMapIntensity:1.8,normalScale:new THREE.Vector2(1.2,1.2)},strass(c)));
 function bodyMat(r,c,W2,H2){
  switch(r.b){
-  case 'sil':return PM({color:c,roughness:.6,sheen:1,sheenRoughness:.45,sheenColor:new THREE.Color(mix(c,.5)),clearcoat:.15,clearcoatRoughness:.6});
+  case 'sil':return PM({color:c,roughness:.62,sheen:.7,sheenRoughness:.5,sheenColor:new THREE.Color(mix(c,.35)),envMapIntensity:.62,normalScale:new THREE.Vector2(.16,.16),...silk()});
   case 'gloss':return PM({color:c,roughness:.22,clearcoat:1,clearcoatRoughness:.04});
   case 'glass':return PM({color:c,roughness:.08,metalness:.15,clearcoat:1,clearcoatRoughness:0});
   case 'clear':return PM({color:'#f6fbff',transmission:1,thickness:1.4,roughness:.03,ior:1.5,clearcoat:1,clearcoatRoughness:0});
   case 'smoke':return PM({color:c,transparent:true,opacity:lum(c)<.25?.9:.84,roughness:r.gl?.12:.38,clearcoat:r.gl?1:.35,clearcoatRoughness:r.gl?.03:.35});
   case 'frost':return PM({color:'#ffffff',transparent:true,opacity:.8,roughness:.45,clearcoat:.4,clearcoatRoughness:.3,
    map:ck('fl'+c,()=>{const N=256,[cc,x]=cv(N,N);x.fillStyle=mix(c,.25);x.fillRect(0,0,N,N);const fl=(X,Y,k)=>{for(let a=0;a<5;a++){x.save();x.translate(X,Y);x.rotate(a*1.2566);x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.ellipse(0,-12*k,7*k,12*k,0,0,7);x.fill();x.restore()}x.fillStyle='#ffe08a';x.beginPath();x.arc(X,Y,5*k,0,7);x.fill()};fl(50,56,1);fl(170,160,.85);fl(190,40,.6);fl(60,190,.7);return T(cc,1,1/22,1/22)})});
-  case 'glit':{const g=glitter(c,0,r.fine);return PM(Object.assign({color:'#fff',metalness:1,roughness:1,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.4},g,r.tr?{transmission:.55,thickness:1.4}:{}))}
+  case 'glit':{const g=glitter(c,0,r.fine);return PM(Object.assign({color:'#fff',metalness:1,roughness:1,clearcoat:.5,clearcoatRoughness:.06,normalScale:new THREE.Vector2(1.6,1.6),envMapIntensity:1.7},g,r.tr?{transmission:.55,thickness:1.4}:{}))}
   case 'chunk':{const g=glitter(c,1);return PM(Object.assign({color:'#fff',metalness:1,roughness:1,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.5},g))}
   case 'strass':return strassMat(c);
   case 'diam':return PM(Object.assign({color:c,roughness:.2,clearcoat:1,clearcoatRoughness:.05,normalScale:new THREE.Vector2(1,1)},diamond()));
@@ -487,6 +537,8 @@ function build(){
   const cb=new THREE.Group();cb.rotation.y=Math.PI;cb.position.z=-Tk/2;root.add(cb);
   addAcc(cb,.05,lenses,ringY,W,H,mh+1.6);
  }
+ root.traverse(o=>{if(o.isMesh){const t=[].concat(o.material)[0],cl=t.transmission>0||(t.transparent&&t.opacity<.5);o.castShadow=!cl;o.receiveShadow=!cl}});
+ shd.scale.set(W*1.75,W*.62,1);shd.position.y=-H/2-7;shd.visible=!(S.strap||r.x==='lanyard');
  fit();dirty=true;
 }
 function addAcc(cb,top,lenses,ringY,W2,H2,lensZ){
@@ -546,7 +598,7 @@ function render(){
  list.sort((a,b)=>avail(b,S.m)-avail(a,S.m));
  const lim=window.innerWidth<600&&!showAll&&!S.f?9:99,cut=list.length>lim;
  if(cut){const sel=list.find(c=>c.id===S.c);list=list.slice(0,lim);if(sel&&!list.includes(sel))list[lim-1]=sel}
- $('#cases').innerHTML=list.map(c=>{const ok=avail(c,S.m),pr=cprice(c,S.m);return`<button type="button" class="cd${c.id===S.c?' on':''}" data-case="${c.id}" aria-pressed="${c.id===S.c}" ${ok?'':'disabled'}>${c.img?`<img src="${IMG}${c.img}.jpg" alt="" loading="lazy">`:`<div class="ni">${c.id==='none'?'Solo el celu':'Sin foto'}</div>`}<b>${c.n}</b><span>${!ok?'No para tu modelo':c.id==='none'?'—':pr?money(pr):'Consultar'}</span></button>`}).join('')+(cut?`<button type="button" class="more" id="more" style="grid-column:1/-1">Ver todas las fundas (${shown().length-1})</button>`:'');
+ $('#cases').innerHTML=list.map(c=>{const ok=avail(c,S.m),pr=cprice(c,S.m);return`<button type="button" class="cd${c.id===S.c?' on':''}" data-case="${c.id}" aria-pressed="${c.id===S.c}" ${ok?'':'disabled'}>${c.img?`<img src="${src(c.img)}" alt="" loading="lazy">`:`<div class="ni">${c.id==='none'?'Solo el celu':'Sin foto'}</div>`}<b>${c.n}</b><span>${!ok?'No para tu modelo':c.id==='none'?'—':pr?money(pr):'Consultar'}</span></button>`}).join('')+(cut?`<button type="button" class="more" id="more" style="grid-column:1/-1">Ver todas las fundas (${shown().length-1})</button>`:'');
  const c=caseO();
  if(c.cols&&S.cc>=c.cols.length)S.cc=0;
  $('#ccs').innerHTML=c.cols&&c.cols.length>1?swRow(c.cols,S.cc,'cc'):(c.b==='clear'?'<div class="cn">Se ve el color original de tu iPhone</div>':'');
@@ -565,7 +617,8 @@ function render(){
  $('#temn').textContent=S.tem==='spy'?'Girá el celu de costado: el antiespía oscurece la pantalla para el que está al lado.':S.tem?'El 9D cubre toda la pantalla, de borde a borde.':'';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  const ri=S.view!=='back'&&S.tem?{img:'ac-templado-9d',n:'Templado '+(S.tem==='spy'?'antiespía':'9D')}:(c.img?{img:c.img,n:c.n}:null);
- const rl=$('#real');rl.hidden=!ri;if(ri)rl.innerHTML=`<img src="${IMG}${ri.img}.jpg" alt=""><div><small>Foto real</small><b>${ri.n}</b></div>`;
+ const rl=$('#real');rl.hidden=!ri||!!c.photo;if(ri){rl.innerHTML=`<img src="${src(ri.img)}" alt=""><small>Foto real</small>`;rl.dataset.src=src(ri.img);rl.setAttribute('aria-label','Ver foto real: '+ri.n)}
+ const ph=$('#pho');ph.hidden=!c.photo;if(c.photo&&c.img){ph.onerror=()=>{ph.hidden=true};ph.src=src(c.img)}$('.vw').style.visibility=c.photo?'hidden':'';if(c.photo)$('#hint').style.opacity=0;
  const p=parts(),sub=p.reduce((a,x)=>a+x.p,0);
  $('#lines').innerHTML=`<li><span><b>${pname()}</b></span><span></span></li>`+(p.length?p.map(x=>`<li><span>${x.n}</span><span>${x.p?money(x.p):'Consultar'}</span></li>`).join(''):'<li><span>Elegí una funda o un accesorio</span><span></span></li>');
  $('#sub').textContent=money(sub)+(consult(p)?' + consultar':'');
@@ -573,8 +626,9 @@ function render(){
  $('#items').innerHTML=ped.length?ped.map((it,i)=>`<div class="it"><div><b>${it.t}</b><p>${it.parts.map(x=>x.n).join(' + ')}</p></div><button type="button" data-del="${i}" aria-label="Quitar del pedido">Quitar</button></div>`).join(''):'<p class="empty">Todavía no agregaste nada. Armá tu diseño y tocá "Agregar al pedido".</p>';
  $('#ptot').hidden=!ped.length;$('#total').textContent=money(pedTotal())+(ped.some(it=>consult(it.parts))?' + consultar':'');
  const list2=ped.length?ped:[{t:pname(),parts:p}],tot=ped.length?pedTotal():sub;
- const msg=`¡Hola Lucas! Armé esto en el probador de fundas:\n${list2.map(it=>`• ${it.t}: ${it.parts.map(x=>x.n).join(' + ')||'consultar'}`).join('\n')}\nTotal: ${money(tot)}${list2.some(it=>consult(it.parts))?' + lo que tengo que consultar':''}\n¿Tenés stock?`;
- $('#wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ const msg=`¡Hola Lucas!${FROM==='tiktok'?' Vengo de TikTok.':FROM==='instagram'?' Vengo de Instagram.':''} Armé esto en el probador de fundas:\n${list2.map(it=>`• ${it.t}: ${it.parts.map(x=>x.n).join(' + ')||'consultar'}`).join('\n')}\nTotal: ${money(tot)}${list2.some(it=>consult(it.parts))?' + lo que tengo que consultar':''}\n¿Tenés stock?`;
+ $('#wa').href=$('#wa2').href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+ $('#bart').textContent=tot||!consult(p)?money(tot):'Consultar';$('#barn').textContent=ped.length?`Tu pedido (${ped.length})`:'Este diseño';
  const k3=JSON.stringify([S.m,S.pc,S.c,S.cc,S.cv,S.lens,S.lc,S.mid,S.mc,S.strap,S.sc,S.tem]);
  if(k3!==last3d){last3d=k3;build()}
  save();
@@ -586,8 +640,51 @@ $('#model').addEventListener('change',e=>{S.m=e.target.value;S.pc=0;render()});
 $('#lens').addEventListener('change',e=>{S.lens=e.target.checked;render();if(S.view!=='back')setView('back')});
 $('#strap').addEventListener('change',e=>{S.strap=e.target.checked;render();if(S.view!=='back')setView('back')});
 $('#add').addEventListener('click',()=>{const p=parts();if(!p.length)return;ped.push({t:pname(),parts:p});render();$('.ped').scrollIntoView({behavior:'smooth',block:'start'})});
+/* ================= FONDOS, COMPARAR Y COMPARTIR ================= */
+const BGS=[['rosa','Rosa'],['blanco','Blanco'],['noche','Noche'],['madera','Mesa de madera'],['marmol','Mármol'],['foto','Mi foto']];
+let bgi='rosa',myPic=null,cmp=[];
+function drawBg(x,w,h){
+ const rad=(a,b)=>{const g=x.createRadialGradient(w/2,h*.42,0,w/2,h*.42,Math.max(w,h)*.7);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,w,h)};
+ if(bgi==='foto'&&myPic){const k=Math.max(w/myPic.width,h/myPic.height);x.drawImage(myPic,(w-myPic.width*k)/2,(h-myPic.height*k)/2,myPic.width*k,myPic.height*k);return}
+ if(bgi==='blanco')return rad('#ffffff','#dfe1e6');
+ if(bgi==='noche')return rad('#4a4f66','#101219');
+ const r=rand(12);
+ if(bgi==='madera'){x.fillStyle='#b98a5e';x.fillRect(0,0,w,h);const n=5,pw=w/n;for(let i=0;i<n;i++){x.fillStyle=['#b88759','#c0926a','#ad7d50','#bd8c5f','#b38255'][i];x.fillRect(i*pw,0,pw,h);for(let j=0;j<26;j++){x.strokeStyle=`rgba(80,45,20,${.05+r()*.13})`;x.lineWidth=w*(.0008+r()*.003);const X=i*pw+r()*pw,a=(r()-.5)*pw*.25;x.save();x.beginPath();x.rect(i*pw,0,pw,h);x.clip();x.beginPath();x.moveTo(X,0);x.bezierCurveTo(X+a,h*.3,X-a,h*.65,X+a*.4,h);x.stroke();x.restore()}x.fillStyle='rgba(50,25,10,.45)';x.fillRect(i*pw,0,Math.max(1,w*.003),h)}
+  const g=x.createRadialGradient(w*.35,h*.25,0,w/2,h/2,Math.max(w,h)*.75);g.addColorStop(0,'rgba(255,240,215,.38)');g.addColorStop(1,'rgba(40,18,5,.4)');x.fillStyle=g;x.fillRect(0,0,w,h);return}
+ if(bgi==='marmol'){rad('#fbfbfc','#dcdde2');x.lineCap='round';for(let i=0;i<15;i++){let X=r()*w*1.4-w*.2,Y=-h*.05;const s=(r()-.35)*w*.09;x.strokeStyle=`rgba(110,115,130,${.07+r()*.17})`;x.lineWidth=w*(.001+r()*.006);x.beginPath();x.moveTo(X,Y);while(Y<h*1.05){X+=s+(r()-.5)*w*.09;Y+=h*(.03+r()*.05);x.lineTo(X,Y)}x.stroke()}return}
+ rad('#fffafc','#f2cfdb')}
+function paintBg(){const c=$('#bg'),b=c.parentElement.getBoundingClientRect(),k=Math.min(devicePixelRatio,2);c.width=b.width*k;c.height=b.height*k;drawBg(c.getContext('2d'),c.width,c.height);
+ $('#bgs').innerHTML=BGS.map(g=>`<button type="button" class="${g[0]===bgi?'on':''}" data-bg="${g[0]}" aria-pressed="${g[0]===bgi}">${g[1]}</button>`).join('')}
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)};
+/* foto del diseño actual, sin fondo, en el tamaño pedido */
+function snap(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;if(!renderer)return c;
+ const pr=renderer.getPixelRatio(),pos=cam.position.clone();renderer.setPixelRatio(1);renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d0=fitD;fit();
+ cam.position.setFromSphericalCoords(fitD*.8,Math.PI/2-.16,Math.PI-.42).add(controls.target);cam.lookAt(controls.target);renderer.render(scene,cam);c.getContext('2d').drawImage(canvas,0,0,w,h);
+ renderer.setPixelRatio(pr);cam.position.copy(pos);resize();cam.position.copy(pos);cam.lookAt(controls.target);dirty=true;return c}
+const cname=()=>{const c=caseO();return c.n+(c.cols&&c.cols.length>1?' '+c.cols[S.cc][0].toLowerCase():'')};
+function fitText(x,t,max,size,f){do{x.font=f.replace('$',size);size-=2}while(x.measureText(t).width>max&&size>20)}
+function foot(x,a,b){x.fillStyle='#d6195f';x.fillRect(0,1610,1080,310);x.fillStyle='#fff';x.textAlign='center';fitText(x,a,980,66,'800 $px Archivo,sans-serif');x.fillText(a,540,1705);x.font='600 40px Inter,sans-serif';x.fillText(b,540,1770);x.font='800 44px Archivo,sans-serif';x.fillText('Probá la tuya gratis · @lucas_tecno_store',540,1860)}
+async function send(cv,txt){const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),f=new File([bl],'mi-funda.jpg',{type:'image/jpeg'}),u=link();
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt+' '+u});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='mi-funda.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);try{await navigator.clipboard.writeText(u);toast('Imagen guardada y link copiado')}catch(e){toast('Imagen guardada')}}
+function shareOne(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');drawBg(x,1080,1610);x.drawImage(snap(1080,1500),0,70);foot(x,cname(),pname());return cv}
+function shareCmp(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');drawBg(x,1080,1610);const n=cmp.length,two=n<=2,w=540,h=two?1180:680;
+ const dk=bgi==='noche'||bgi==='madera'||bgi==='foto';x.textAlign='center';x.font='800 92px Archivo,sans-serif';if(dk){x.shadowColor='#0009';x.shadowBlur=24}x.fillStyle=dk?'#fff':'#121214';x.fillText('¿Cuál me compro?',540,150);x.shadowBlur=0;
+ cmp.forEach((d,i)=>{const X=n===1||(n===3&&i===2)?270:(i%2)*540,Y=(two?270:200)+Math.floor(i/2)*690;const im=d.cv,k=Math.min(w/im.width,(h-70)/im.height);x.drawImage(im,X+(w-im.width*k)/2,Y,im.width*k,im.height*k);x.fillStyle='#d6195f';x.beginPath();x.arc(X+80,Y+60,44,0,7);x.fill();x.fillStyle='#fff';x.font='800 52px Archivo,sans-serif';x.fillText(i+1,X+80,Y+78)});
+ foot(x,'Comentá '+cmp.map((_,i)=>i+1).join(', ').replace(/, (\d)$/,' o $1'),pname());return cv}
+function rCmp(){$('#cmpsec').hidden=!cmp.length;$('#cmpn').textContent=cmp.length+' de 4';$('#cmp').innerHTML=cmp.map((d,i)=>`<div><img src="${d.u}" alt="Ver ${d.n}" data-ci="${i}"><p>${d.n}<br><b>${d.p?money(d.p):'Consultar'}</b></p><button type="button" data-cx="${i}" aria-label="Quitar de la comparación">×</button></div>`).join('');$('#cmpshare').hidden=cmp.length<2}
+$('#bgf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f,{imageOrientation:'from-image'});const k=Math.min(1,1920/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);myPic=c;bgi='foto';paintBg()}catch(_){toast('No pude abrir esa foto. Probá con otra.')}e.target.value=''});
+$('#cmp').addEventListener('click',e=>{const im=e.target.closest('img');if(!im)return;Object.assign(S,cmp[+im.dataset.ci].s);render();window.scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.bg){if(d.bg==='foto'&&(!myPic||bgi==='foto'))$('#bgf').click();else{bgi=d.bg;paintBg()}return}
+ if(b.id==='real'){$('#dlgi').src=d.src;$('#dlg').showModal();return}
+ if(b.id==='rnd'){const L=shown().filter(c=>c.b!=='none'&&avail(c,S.m)&&c.id!==S.c&&c.p),c=L[Math.floor(Math.random()*L.length)];S.c=c.id;S.cv=0;S.cc=c.cols?Math.floor(Math.random()*c.cols.length):0;render();if(S.view!=='back')setView('back');return}
+ if(b.id==='cmpadd'){const c=caseO();if(c.photo||c.id==='none'){toast('Elegí una funda para comparar');return}if(cmp.length>=4){toast('Ya tenés 4. Quitá una para sumar otra.');return}
+  const cv=snap(480,720),t=document.createElement('canvas');t.width=240;t.height=360;const x=t.getContext('2d');drawBg(x,240,360);x.drawImage(cv,0,0,240,360);cmp.push({cv,u:t.toDataURL('image/jpeg',.85),n:cname(),p:cprice(c,S.m),s:{m:S.m,pc:S.pc,c:S.c,cc:S.cc,cv:S.cv,lens:S.lens,lc:S.lc,mid:S.mid,mc:S.mc,strap:S.strap,sc:S.sc}});rCmp();toast(cmp.length<2?'Guardada. Elegí otra para comparar.':'Guardada. Abajo ves las '+cmp.length+'.');return}
+ if(b.id==='share'){if(caseO().photo||!renderer){const u=link();if(navigator.share)navigator.share({url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('Link copiado'));return}send(shareOne(),'Mirá cómo queda mi iPhone con esta funda');return}
+ if(b.id==='cmpshare'){send(shareCmp(),'¿Cuál me compro?');return}
+ if(d.cx!==undefined){cmp.splice(+d.cx,1);rCmp();return}
  if(b.id==='more'){showAll=true;render();return}
  if(d.k){S[d.k]=+d.i;render();if(['lc','mc','sc','cc'].includes(d.k)&&S.view!=='back')setView('back')}
  else if(d.case!==undefined){if(S.c!==d.case){S.c=d.case;S.cc=0;S.cv=0}render();if(S.view!=='back')setView('back')}
@@ -598,9 +695,9 @@ document.addEventListener('click',e=>{
  else if(d.view){setView(d.view)}
  else if(d.del!==undefined){ped.splice(+d.del,1);render()}
 });
-render();
+render();paintBg();new ResizeObserver(paintBg).observe($('.stage'));setTimeout(()=>$('#hint').style.opacity=0,5000);
 if(renderer){resize();view('back',true);loop();new ResizeObserver(resize).observe(canvas.parentElement)}
-window.__lt={S,render,setView,get dirty(){return dirty}};
+window.__lt={S,render,setView,shareOne,shareCmp,snap,spin:(az,pol=Math.PI/2-.16,k=1)=>{tween=null;cam.position.setFromSphericalCoords(fitD*k,pol,az).add(controls.target);cam.lookAt(controls.target);dirty=true;renderer.render(scene,cam)},get dirty(){return dirty}};
 
 /* sincroniza precios, nombres, modelos y stock con la tienda */
 (async()=>{try{
@@ -612,7 +709,7 @@ window.__lt={S,render,setView,get dirty(){return dirty}};
  const t17=P.find(x=>x.id==='n_tra17');
  for(const c of CASES){if(c.id==='none')continue;const sp=P.find(x=>x.id===c.id);
   if(!sp){c.off=1;continue}
-  c.off=0;c.n=sp.n||c.n;if(typeof sp.p==='number')c.p=sp.p;if(sp.v)c.v=sp.v;if(Array.isArray(sp.m)&&sp.m.length)c.m=sp.m;
+  c.off=0;c.n=sp.n||c.n;if(sp.img)c.img=sp.img;if(typeof sp.p==='number')c.p=sp.p;if(sp.v)c.v=sp.v;if(Array.isArray(sp.m)&&sp.m.length)c.m=sp.m;
   if(c.id==='n_tra'&&t17)c.p17=t17.p}
  render();
 }catch(e){}})();
