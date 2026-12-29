@@ -51,7 +51,7 @@ var CFG0 = {
   paso: 20, antic: 20, maxDias: 14, cada: 9, mitad: 4, /* 5.º corte al 50% y 10.º gratis */
   extra: {},
   promo: { on: false, t: 'Lucas Tecno Store', x: 'Fundas, cargadores, auriculares y smartwatches.', url: 'https://wa.me/5493815600218' },
-  barberos: [{ id: 'b1', n: 'Lucho', sem: [[], [['18:00', '21:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '21:00']], [['10:00', '21:00']]], dias: {}, bloq: {} }],
+  barberos: [{ id: 'b1', n: 'Lucho', sem: [[], [['18:00', '21:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']], [['10:00', '13:30'], ['18:30', '22:00']]], dias: {}, bloq: {} }],
   servicios: [{ id: 's1', n: 'Corte con cejas', p: 14000, m: 20, cuenta: true }, { id: 's2', n: 'Corte con cejas y barba', p: 17000, m: 40, cuenta: true }, { id: 's3', n: 'Barba', p: 8000, m: 20, cuenta: false }],
   productos: [{ id: 'p4', n: 'Polvo texturizante', p: 8000, hay: true }, { id: 'p5', n: 'Gel', p: 8000, hay: true }, { id: 'p1', n: 'Crema para peinar', p: 9000, hay: true }, { id: 'p2', n: 'Cera para el pelo', p: 9500, hay: true }, { id: 'p3', n: 'Perfume 100 ml', p: 45000, hay: true, t: 'pf' }]
 };
@@ -162,7 +162,7 @@ function semilla() {
 }
 let E = null; const pausa = n => new Promise(r => setTimeout(r, n));
 async function pedir(q) {
-  if (DEMO) { E = ls.get('demo9') || E || semilla(); if (!E.v11) { E.v11 = 1; E.cfg.cada = CFG0.cada; E.cfg.mitad = CFG0.mitad; CFG0.productos.slice(0, 2).reverse().forEach(p => { if (!E.cfg.productos.some(x => x.id === p.id || x.n.toLowerCase().startsWith(p.n.toLowerCase()))) E.cfg.productos.unshift({ ...p, t: '' }); }); } if (DUE && q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.includes(o.t)) E.ts.push(o.t); ls.set('demo9', E); return copia(o.r); }
+  if (DEMO) { E = ls.get('demo9') || E || semilla(); if (!E.v12) { E.v12 = 1; E.cfg.barberos[0].sem = copia(CFG0.barberos[0].sem); } if (!E.v11) { E.v11 = 1; E.cfg.cada = CFG0.cada; E.cfg.mitad = CFG0.mitad; CFG0.productos.slice(0, 2).reverse().forEach(p => { if (!E.cfg.productos.some(x => x.id === p.id || x.n.toLowerCase().startsWith(p.n.toLowerCase()))) E.cfg.productos.unshift({ ...p, t: '' }); }); } if (DUE && q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.includes(o.t)) E.ts.push(o.t); ls.set('demo9', E); return copia(o.r); }
   let r; try { r = await (await fetch(D.api, { method: 'POST', body: JSON.stringify(q), signal: AbortSignal.timeout(30000) })).json(); } catch { throw new Error('No hay conexión con el sistema de turnos. Probá de nuevo.'); } if (r.error) throw new Error(r.error); return r;
 }
 let tt; function avisar(t, b, f) { const e = $('#to'); e.innerHTML = `<span>${esc(t)}</span>${b ? `<button type="button">${b}</button>` : ''}`; if (b) $('button', e).onclick = () => { e.hidden = true; f(); }; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, b ? 7000 : 3800); }
