@@ -61,6 +61,7 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .ico{display:grid;place-items:center;width:100%;height:100%;font:800 clamp(17px,2.4vw,22px)/1.1 Archivo,sans-serif;color:var(--acc);background:radial-gradient(circle at 30% 25%,#fff8 0,transparent 55%),var(--acc2);text-align:center;padding:12px;text-wrap:balance}
 .sh{grid-column:1/-1;font-size:clamp(20px,3vw,26px);padding-top:14px;display:flex;align-items:baseline;gap:10px}.sh small{font:500 14px Inter,sans-serif;color:var(--mut)}
 .sh:first-child{padding-top:0}
+.vids{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.vid{flex:0 0 min(250px,68vw);margin:0;background:var(--card);border-radius:18px;overflow:hidden}.vid video,.dv video{display:block;width:100%;aspect-ratio:9/16;background:#06070d}.vid figcaption{padding:10px 12px 12px}.vid b{display:block;font:700 15px/1.25 Archivo,sans-serif}.vid small{display:block;color:var(--mut);font-size:13px}.vid .ver{padding:8px 0 0;min-height:40px}.dv{margin:4px 0 10px}.dv summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}.dv video{max-width:300px;margin:auto;border-radius:16px}.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rel .nt,.rel .pr s{display:none}.rel .card h3{font-size:13px}.rel .pr b{font-size:15px}
 .empty{padding:40px 0;color:var(--mut);text-align:center}
 .cartbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:30;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 22px;font-weight:600;box-shadow:0 10px 30px #0004;white-space:nowrap}
 .cartbtn.on{display:flex}
@@ -284,10 +285,10 @@ const P=[
  {id:'sw',cat:'s',sec:'Smartwatches',n:'Catálogo completo de smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/lucas-tecno/smartwatch/',nt:'Mirá todos los modelos en el catálogo'},
  // ---------- NUEVOS (desde la web mayorista, precio sugerido) ----------
  {id:'n_msop',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Opaca de colores',img:'mw-msop',p:7000,nt:'Acabado mate con anillo MagSafe y protector de cámara.',m:from('11')},
- {id:'n_frosty',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Frosty',img:'mw-frosty',p:7000,nt:'Diseño escarchado con anillo MagSafe.',m:from('11')},
+ {id:'n_frosty',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Frosty',img:'r-frosty',fit:1,p:7000,nt:'Diseño escarchado con anillo MagSafe.',m:from('11')},
  {id:'n_glow',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glow',img:'mw-glow',p:7000,nt:'Brillos con anillo MagSafe de color.',m:from('11')},
  {id:'n_natbri',cat:'f',sec:'Fundas MagSafe',n:'MagSafe natural con brillos',img:'mw-natbri',p:7000,m:from('11')},
- {id:'n_msdiam',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Diamante',img:'mw-msdiam',p:7000,nt:'Textura diamante, colores pastel.',m:from('11')},
+ {id:'n_msdiam',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Diamante',img:'r-msdiam',fit:1,p:7000,nt:'Textura diamante, colores pastel.',m:from('11')},
  {id:'n_glossy',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glossy en caja',img:'mw-glossy',p:7000,nt:'Viene en caja, ideal para reventa.',m:from('11')},
  {id:'n_msmate',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Mate',img:'mw-msmate',p:7000,nt:'Traslúcida mate con anillo MagSafe.',m:from('11')},
  {id:'n_mssoft',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Soft Ecocuero',img:'mw-mssoft',p:8500,nt:'Ecocuero suave con anillo MagSafe. Para ciertos modelos: consultá por el tuyo.',m:from('11')},
@@ -295,73 +296,73 @@ const P=[
  {id:'n_butter',cat:'f',sec:'Fundas',n:'Butterfly',img:'mw-butter',p:7000,nt:'Strass con mariposa.',m:from('11')},
  {id:'n_leon',cat:'f',sec:'Fundas',n:'León Strass',img:'mw-leon',p:7000,nt:'Animal print con strass.',m:from('11')},
  {id:'n_ecocuero',cat:'f',sec:'Fundas',n:'Ecocuero con tarjetero',img:'mw-ecocuero',p:7000,nt:'Con bolsillo para tarjetas.',m:from('11')},
- {id:'n_bri',cat:'f',sec:'Fundas',n:'Con brillo y soporte',img:'mw-bri',p:11000,m:from('11')},
- {id:'n_fas',cat:'f',sec:'Fundas',n:'Fashion Case Beautiful Completa',img:'mw-fas',p:11000,m:from('11')},
+ {id:'n_bri',cat:'f',sec:'Fundas',n:'Con brillo y soporte',img:'r-bri',fit:1,p:11000,m:from('11')},
+ {id:'n_fas',cat:'f',sec:'Fundas',n:'Fashion Case Beautiful Completa',img:'r-fas',fit:1,p:11000,m:from('11')},
  {id:'n_tra',cat:'f',sec:'Fundas',n:'Transparente clásica anti-shock',img:'mw-tra',p:4000,m:ALL},
  {id:'n_tra17',cat:'f',sec:'Fundas',n:'Transparente clásica anti-shock línea 17',img:'mw-tra17',p:4500,nt:'Para iPhone 17, 17 Pro y 17 Pro Max.',m:L17},
  {id:'n_surt',cat:'f',sec:'Fundas',n:'Fundas surtidas en oferta',img:'ex-surt',p:4000,nt:'Modelos y diseños surtidos, ideal para liquidar a buen precio.',m:ALL},
- {id:'n_fap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona para AirPods',img:'mw-fap',p:7500},
- {id:'n_silap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona AirPods Pro 2 (en cajita)',img:'mw-silap',p:9000,nt:'Colores surtidos.'},
- {id:'n_ecoap',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods Pro 2',img:'mw-ecoap',p:9500},
+ {id:'n_fap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona para AirPods',img:'r-fap',fit:1,p:7500},
+ {id:'n_silap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona AirPods Pro 2 (en cajita)',img:'r-silap',fit:1,p:9000,nt:'Colores surtidos.'},
+ {id:'n_ecoap',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods Pro 2',img:'r-ecoap',fit:1,p:9500},
  {id:'n_ecoap4',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods 4',img:'ex-ecoap4',p:9500},
  {id:'n_fapa',cat:'u',sec:'Para tus AirPods',n:'Protector AirPods animado',img:'ex-fapa',p:8500},
  {id:'n_app3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 3ra generación',img:'mw-app3',p:31000},
  {id:'n_app2s',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2 (sin funciones avanzadas)',img:'ex-app2s',p:19000},
- {id:'n_yx36',cat:'u',sec:'Auriculares inalámbricos',n:'Auricular Bluetooth YX36 gamer',img:'mw-yx36',p:20500,nt:'Estilo gamer con luces.'},
- {id:'n_epacr',cat:'u',sec:'Auriculares con cable',n:'EarPods ficha Lightning (caja acrílica)',img:'mw-epacr',p:7000},
- {id:'n_epp',cat:'u',sec:'Auriculares con cable',n:'EarPods con plug 3.5 mm',img:'mw-epp',p:6500},
+ {id:'n_yx36',cat:'u',sec:'Auriculares inalámbricos',n:'Auricular Bluetooth YX36 gamer',img:'r-yx36',fit:1,p:20500,nt:'Estilo gamer con luces.'},
+ {id:'n_epacr',cat:'u',sec:'Auriculares con cable',n:'EarPods ficha Lightning (caja acrílica)',img:'r-epacr',fit:1,p:7000},
+ {id:'n_epp',cat:'u',sec:'Auriculares con cable',n:'EarPods con plug 3.5 mm',img:'r-epp',fit:1,p:6500},
  {id:'n_jack',cat:'u',sec:'Auriculares con cable',n:'Adaptador headphone jack (Tipo C a auxiliar)',img:'mw-jack',p:6500},
  {id:'n_neon',cat:'a',sec:'Templados',n:'Templado neón',img:'ex-neon',p:2500,nt:'Borde de color neón.'},
- {id:'n_cl2m',cat:'a',sec:'Cables',n:'Cable USB a Lightning 2 metros',img:'mw-cl2m',p:6500},
- {id:'n_mujiedi',cat:'a',sec:'Cables',n:'Cable USB a C Mujiedi',img:'mw-mujiedi',p:5500,nt:'Carcasa transparente.'},
+ {id:'n_cl2m',cat:'a',sec:'Cables',n:'Cable USB a Lightning 2 metros',img:'r-cl2m',fit:1,p:6500},
+ {id:'n_mujiedi',cat:'a',sec:'Cables',n:'Cable USB a C Mujiedi',img:'r-mujiedi',fit:1,p:5500,nt:'Carcasa transparente.'},
  {id:'n_cmcc',cat:'a',sec:'Cables',n:'Cable mallado pastel C a C 1m',img:'mw-cmcc',p:5500,nt:'Colores surtidos.'},
- {id:'n_css',cat:'a',sec:'Cables',n:'Cable C a C Samsung carga rápida',img:'mw-css',p:7000},
- {id:'n_ad25',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C (ficha americana)',img:'mw-ad25',p:8500},
- {id:'n_ad35',cat:'a',sec:'Cargadores',n:'Cabezal 35W Tipo C Apple (ficha argentina)',img:'mw-ad35',p:9500},
- {id:'n_ad35r',cat:'a',sec:'Cargadores',n:'Cabezal Tipo C redondo',img:'mw-ad35r',p:8500},
+ {id:'n_css',cat:'a',sec:'Cables',n:'Cable C a C Samsung carga rápida',img:'r-css',fit:1,p:7000},
+ {id:'n_ad25',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C (ficha americana)',img:'r-ad25',fit:1,p:8500},
+ {id:'n_ad35',cat:'a',sec:'Cargadores',n:'Cabezal 35W Tipo C Apple (ficha argentina)',img:'r-ad35',fit:1,p:9500},
+ {id:'n_ad35r',cat:'a',sec:'Cargadores',n:'Cabezal Tipo C redondo',img:'r-ad35r',fit:1,p:8500},
  {id:'n_s45',cat:'a',sec:'Cargadores',n:'Cabezal Samsung 45W Super Fast',img:'ex-s45',p:10000,nt:'Carga súper rápida para Samsung'},
  {id:'n_sol45',cat:'a',sec:'Cargadores',n:'Cabezal Solma 45W PD',img:'ex-sol45',p:6500},
- {id:'n_add',cat:'a',sec:'Cargadores',n:'Cabezal 35W Dual patas rectas',img:'mw-add',p:10000},
+ {id:'n_add',cat:'a',sec:'Cargadores',n:'Cabezal 35W Dual patas rectas',img:'r-add',fit:1,p:10000},
  {id:'n_cab5',cat:'a',sec:'Cargadores',n:'Cabezal 5W entrada USB',img:'mw-cab5',p:7500},
- {id:'n_cc20',cat:'a',sec:'Cargadores',n:'Cargador completo C a C 20W',img:'mw-cc20',p:12000},
+ {id:'n_cc20',cat:'a',sec:'Cargadores',n:'Cargador completo C a C 20W',img:'r-cc20',fit:1,p:12000},
  {id:'n_cl20',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 20W',img:'mw-cl20',p:12000},
- {id:'n_cl35',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 35W (ficha argentina)',img:'mw-cl35',p:14000},
- {id:'n_ctc',cat:'a',sec:'Cargadores',n:'Cargador completo Tipo C (ficha argentina)',img:'mw-ctc',p:14000},
+ {id:'n_cl35',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 35W (ficha argentina)',img:'r-cl35',fit:1,p:14000},
+ {id:'n_ctc',cat:'a',sec:'Cargadores',n:'Cargador completo Tipo C (ficha argentina)',img:'r-ctc',fit:1,p:14000},
  {id:'n_c40',cat:'a',sec:'Cargadores',n:'Cargador completo 40W C a C',img:'mw-c40',p:14000},
  {id:'n_cl25a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 25W (ficha argentina)',img:'ex-cl25a',p:14000},
- {id:'n_ms3en1',cat:'a',sec:'Cargadores',n:'Cargador MagSafe 3 en 1',img:'mw-ms3en1',p:19000,nt:'Celular, reloj y auriculares.'},
- {id:'n_s25',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo 25W',img:'mw-s25',p:14000},
- {id:'n_s120',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo C a C 120W',img:'mw-s120',p:15000},
+ {id:'n_ms3en1',cat:'a',sec:'Cargadores',n:'Cargador MagSafe 3 en 1',img:'r-ms3en1',fit:1,p:19000,nt:'Celular, reloj y auriculares.'},
+ {id:'n_s25',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo 25W',img:'r-s25',fit:1,p:14000},
+ {id:'n_s120',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo C a C 120W',img:'r-s120',fit:1,p:15000},
  {id:'n_bp10',cat:'a',sec:'Cargadores',n:'Battery Pack 10.000 mAh',img:'mw-bp10',p:23500},
- {id:'n_bp20',cat:'a',sec:'Cargadores',n:'Battery Pack 20.000 mAh',img:'mw-bp20',p:29000},
- {id:'n_turbo',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Motorola TurboPower 25',img:'mw-turbo',p:7000,nt:'Entrada USB, cable V8.'},
- {id:'n_au20',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto USB-C Apple 20W',img:'mw-au20',p:13500},
- {id:'n_au45',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Tipo C Samsung 45W',img:'mw-au45',p:14500},
- {id:'n_popcor',cat:'a',sec:'Para tu celu',n:'Popsocket corazón',img:'mw-popcor',p:4000,nt:'Colores surtidos.'},
- {id:'n_popbri',cat:'a',sec:'Para tu celu',n:'Popsocket corazón con brillo',img:'mw-popbri',p:4000},
- {id:'n_pol',cat:'a',sec:'Para tu celu',n:'Popsocket soporte liso',img:'mw-pol',p:4000},
- {id:'n_pod',cat:'a',sec:'Para tu celu',n:'Popsocket soporte diamante',img:'mw-pod',p:4000},
- {id:'n_poc',cat:'a',sec:'Para tu celu',n:'Popsocket piedra corazón',img:'mw-poc',p:4000},
+ {id:'n_bp20',cat:'a',sec:'Cargadores',n:'Battery Pack 20.000 mAh',img:'r-bp20',fit:1,p:29000},
+ {id:'n_turbo',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Motorola TurboPower 25',img:'r-turbo',fit:1,p:7000,nt:'Entrada USB, cable V8.'},
+ {id:'n_au20',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto USB-C Apple 20W',img:'r-au20',fit:1,p:13500},
+ {id:'n_au45',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Tipo C Samsung 45W',img:'r-au45',fit:1,p:14500},
+ {id:'n_popcor',cat:'a',sec:'Para tu celu',n:'Popsocket corazón',img:'r-popcor',fit:1,p:4000,nt:'Colores surtidos.'},
+ {id:'n_popbri',cat:'a',sec:'Para tu celu',n:'Popsocket corazón con brillo',img:'r-popbri',fit:1,p:4000},
+ {id:'n_pol',cat:'a',sec:'Para tu celu',n:'Popsocket soporte liso',img:'r-pol',fit:1,p:4000},
+ {id:'n_pod',cat:'a',sec:'Para tu celu',n:'Popsocket soporte diamante',img:'r-pod',fit:1,p:4000},
+ {id:'n_poc',cat:'a',sec:'Para tu celu',n:'Popsocket piedra corazón',img:'r-poc',fit:1,p:4000},
  {id:'n_pegat',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa doble círculo',img:'mw-pegat',p:3000},
  {id:'n_sopapa',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa rectangular con adhesivo',img:'mw-sopapa',p:3500},
- {id:'n_venc',cat:'a',sec:'Para tu celu',n:'Ventosas corazón',img:'mw-venc',p:2500},
- {id:'n_s806',cat:'a',sec:'Soportes',n:'Soporte de mesa plegable S806',img:'mw-s806',p:5000,nt:'Plegable.'},
- {id:'n_rt918',cat:'a',sec:'Soportes',n:'Soporte magnético para auto RT918',img:'mw-rt918',p:7000},
- {id:'n_standw',cat:'a',sec:'Soportes',n:'Soporte stand para smartwatch',img:'mw-standw',p:4000},
- {id:'n_sot',cat:'a',sec:'Soportes',n:'Soporte metálico para tablet',img:'mw-sot',p:45500},
- {id:'n_selfie',cat:'a',sec:'Para tu celu',n:'Mini luz selfie clip',img:'mw-selfie',p:7000},
- {id:'n_portac',cat:'a',sec:'Correas y sogas',n:'Porta celular con correa',img:'mw-portac',p:7000},
+ {id:'n_venc',cat:'a',sec:'Para tu celu',n:'Ventosas corazón',img:'r-venc',fit:1,p:2500},
+ {id:'n_s806',cat:'a',sec:'Soportes',n:'Soporte de mesa plegable S806',img:'r-s806',fit:1,p:5000,nt:'Plegable.'},
+ {id:'n_rt918',cat:'a',sec:'Soportes',n:'Soporte magnético para auto RT918',img:'r-rt918',fit:1,p:7000},
+ {id:'n_standw',cat:'a',sec:'Soportes',n:'Soporte stand para smartwatch',img:'r-standw',fit:1,p:4000},
+ {id:'n_sot',cat:'a',sec:'Soportes',n:'Soporte metálico para tablet',img:'r-sot',fit:1,p:45500},
+ {id:'n_selfie',cat:'a',sec:'Para tu celu',n:'Mini luz selfie clip',img:'r-selfie',fit:1,p:7000},
+ {id:'n_portac',cat:'a',sec:'Correas y sogas',n:'Porta celular con correa',img:'r-portac',fit:1,p:7000},
  {id:'n_corcorta',cat:'a',sec:'Correas y sogas',n:'Correa corta con brillos strass',img:'mw-corcorta',p:5500},
  {id:'n_corcor',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste corazón',img:'mw-corcor',p:9000},
  {id:'n_cormet',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste metal',img:'ex-cormet',p:8500},
- {id:'n_sco',cat:'a',sec:'Correas y sogas',n:'Soga de cordón',img:'mw-sco',p:5500},
+ {id:'n_sco',cat:'a',sec:'Correas y sogas',n:'Soga de cordón',img:'r-sco',fit:1,p:5500},
  {id:'n_snc',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada corta',img:'mw-snc',p:5500},
  {id:'n_snl',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada larga',img:'mw-snl',p:9500},
  {id:'n_snco',cat:'a',sec:'Correas y sogas',n:'Nice cordón largo',img:'mw-snco',p:9500},
- {id:'n_sca',cat:'a',sec:'Correas y sogas',n:'Soga correa ajustable para funda',img:'mw-sca',p:7500},
+ {id:'n_sca',cat:'a',sec:'Correas y sogas',n:'Soga correa ajustable para funda',img:'r-sca',fit:1,p:7500},
  {id:'n_scs',cat:'a',sec:'Correas y sogas',n:'Soga correa larga con strass',img:'mw-scs',p:9500},
- {id:'n_sst',cat:'a',sec:'Correas y sogas',n:'Soga iPhone Strap reforzada',img:'mw-sst',p:16500},
- {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'mw-pca',p:7000},
+ {id:'n_sst',cat:'a',sec:'Correas y sogas',n:'Soga iPhone Strap reforzada',img:'r-sst',fit:1,p:16500},
+ {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'r-pca',fit:1,p:7000},
  {id:'n_com',cat:'a',sec:'Protectores',n:'Protector de cable (animalitos)',img:'mw-com',p:4000},
  {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',img:'ex-pin',p:2500,nt:'Diseños surtidos.'},
  {id:'n_ad25r',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C pata redonda',img:'ex-ad25r',p:8500},
@@ -476,6 +477,141 @@ const P=[
  {id:'pf28',cat:'p',sec:'Perfumes árabes originales',n:'Club de Nuit Oud',img:'pf-28',fit:1,p:132000,nt:'Armaf · Consultá stock'},
  {id:'w_su30',cat:'s',sec:'Smartwatches',n:'Smartwatch SU30',ico:'SU30',p:0}
 ];
+/* Descripciones: id:[texto corto de la tarjeta, texto de la ficha] */
+const INFO={"sil":["","Suave al tacto y con buen agarre. Es la que más se vende: cubre los bordes y viene en muchos colores. Podés mezclar modelos y colores en la promo."],
+"msp":["","Transparente, para que se vea el color de tu iPhone, con anillo magnético para cargadores, tarjeteros y soportes MagSafe."],
+"holo":["Cambia de color con la luz","Acabado holográfico con brillo: cambia de color según cómo le pega la luz."],
+"brr":["Brillo y bordes reforzados","Diseño con brillos y bordes reforzados, para el que quiere que se luzca sin dejar de proteger."],
+"puf":["Acolchada, estilo campera","Textura acolchada estilo campera puffer. Es blandita y cómoda de agarrar."],
+"mse":["Colores que no son los de siempre","Con anillo magnético y colores especiales. Sirve con cargadores y accesorios MagSafe."],
+"msfc":["Color pleno con anillo magnético","Color parejo en toda la funda, con anillo magnético para cargadores y accesorios MagSafe."],
+"tven":["Se pega a espejos y vidrios","Funda transparente con ventosa: la pegás a un espejo o un vidrio liso y grabás con las manos libres. Probá que esté firme antes de soltarla."],
+"clr":["","Transparente con anillo magnético a la vista. Elegís con o sin protección para las cámaras."],
+"met":["Look metalizado y cámara protegida","Terminación estilo metal, anillo magnético y cubre cámaras incluido."],
+"cor":["Con correa para llevarla colgada","Funda de silicona con correa: la llevás en la mano o colgada y no se te cae."],
+"sop":["Se para sola para ver videos","Trae soporte incorporado: la apoyás en la mesa y ves videos o hacés videollamadas sin sostener el celular."],
+"brc":["Brillo atrás y cámara protegida","Funda con brillos y cubre cámaras incluido, para proteger también las lentes."],
+"g9d":["","Parte de atrás con acabado vidriado y bordes de silicona. Más brillante que la silicona clásica."],
+"mag":["Diseños especiales con imán","Diseños especiales con anillo magnético estilo MagSafe."],
+"bms":["Brillos más anillo magnético","Lo mejor de las dos: diseño con brillos y anillo magnético para cargadores y accesorios."],
+"imp":["","Diseños importados que entran en poca cantidad. Preguntame qué hay para tu modelo."],
+"jug":["Tu jugador en la funda","Diseños de jugadores de fútbol. Escribime cuál querés y te digo si está."],
+"sel":["Para bancar a la Scaloneta","Diseños de la Selección Argentina. Escribime el modelo y te muestro los que hay."],
+"msr":["Bordes reforzados y cámara cubierta","Colores con anillo magnético, bordes reforzados y cubre cámaras incluido."],
+"ven":["Con ventosa en forma de corazón","Silicona con ventosa corazón para pegarla a un espejo y grabar con las manos libres. Para línea 17."],
+"rfc":["","Reforzada, con anillo magnético y cubre cámaras incluido."],
+"bor":["Borde de color y cámara cubierta","Bordes de color, anillo magnético y cubre cámaras incluido. Preguntame los modelos disponibles."],
+"i17":["Diseños únicos para línea 17","Diseños importados para iPhone 17. Entran pocas unidades, preguntame cuáles hay."],
+"m15":["Para iPhone 13, 14 y 15","Funda con anillo magnético para cargadores y accesorios MagSafe."],
+"n_natbri":["Transparente, brillos y anillo magnético","Base natural con brillos y anillo magnético: se ve el color del celu y suma un detalle."],
+"n_fulldiam":["Toda con strass","Cubierta de strass, para el que quiere que brille en serio."],
+"n_bri":["Brillo y soporte en una","Con brillos y soporte incorporado para apoyarla y ver videos."],
+"n_fas":["Protección completa","Funda completa con diseño. Escribime tu modelo y te paso los colores."],
+"n_tra":["Esquinas reforzadas contra golpes","Transparente, flexible y con esquinas reforzadas que amortiguan los golpes. La opción simple y económica."],
+"ksop":["Celu protegido y con soporte","Funda transparente más soporte MagSafe para agarrar mejor el celular o apoyarlo en la mesa."],
+"kcz":["Funda nueva y cargador","Silicone Case del color que quieras más cabezal de 20W."],
+"pro2":["Con silicona, para calle y gimnasio","Entran en el oído con gomitas de silicona, que ayudan a tapar el ruido de afuera. Bluetooth, con estuche de carga. Andan con iPhone y Android. Son importados, no son originales de Apple."],
+"ap4":["Sin silicona, más livianos","Se apoyan en la oreja sin gomita: más cómodos para casa o el trabajo, y escuchás lo que pasa alrededor. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
+"ap3":["Sin silicona, el más accesible","Diseño clásico sin gomita, cómodo para usar muchas horas. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
+"n_app3":["Con silicona, el diseño más nuevo","Con gomitas de silicona y el diseño más nuevo de la línea. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
+"n_app2s":["La versión económica de los Pro 2","Mismo formato con gomitas de silicona, sin funciones avanzadas. Para el que solo quiere escuchar música y atender llamadas. Son importados, no son originales de Apple."],
+"max":["De vincha, cubren toda la oreja","Almohadillas grandes que cubren toda la oreja y ayudan a tapar el ruido de afuera. Bluetooth. Son importados, no son originales de Apple."],
+"a9s":["Bluetooth, con estuche de carga","Inalámbricos con estuche de carga, para iPhone y Android."],
+"gam":["Para jugar y hablar en partida","Estilo gamer para jugar y chatear. Escribime si los querés para celular, compu o consola y te digo si sirven."],
+"f9":["Bluetooth con sonido Hi-Res","Inalámbricos Bulltec con estuche de carga."],
+"m90":["Bluetooth con sonido Hi-Res","Inalámbricos Bulltec con estuche de carga."],
+"sei":["Con base de carga","Inalámbricos con su base de carga: los guardás y se cargan."],
+"jbl":["De vincha","De vincha, cómodos para usar un rato largo."],
+"p9g":["P9 con diseño graffiti","Los P9 de vincha en edición graffiti. Bluetooth."],
+"p9":["","De vincha, Bluetooth. Livianos y con varios colores para elegir."],
+"ear":["Con cable, sin batería que cargar","Con cable: los enchufás y andan, sin cargar batería. Fijate la ficha de tu celular antes de elegir."],
+"aci":["Con cable, sin batería que cargar","Con cable y control para volumen y llamadas. Decime tu modelo y te doy la ficha correcta."],
+"akc":["Con cable, ficha USB-C","Auriculares con cable, para celulares con entrada USB-C."],
+"akj":["Con cable, plug de 3,5 mm","Auriculares con cable, para celulares, compus y equipos con entrada de 3,5 mm."],
+"ejk":["Con cable, plug de 3,5 mm","Para celulares, compus y equipos con entrada de 3,5 mm."],
+"n_epacr":["Con cable, para iPhone 14 y anteriores","Ficha Lightning: para iPhone 14 y anteriores. Vienen en caja acrílica para guardarlos sin que se enreden."],
+"n_epp":["Con cable, plug de 3,5 mm","Para celulares, compus y equipos con entrada de 3,5 mm."],
+"n_jack":["Usá auriculares con cable en USB-C","Conectás auriculares o el auxiliar del auto (3,5 mm) a un celular con entrada USB-C."],
+"cap":["Con diseños para elegir","Protege el estuche de golpes y rayones. Decime qué AirPods tenés."],
+"n_fap":["Protege el estuche de golpes","Silicona blanda que protege el estuche de golpes y rayones. Decime qué AirPods tenés."],
+"n_silap":["","Silicona blanda que protege el estuche de golpes y rayones. Viene en cajita, lista para regalar."],
+"n_ecoap":["Estuche con look de cuero","Ecocuero que protege el estuche de rayones y le da otra presencia."],
+"n_ecoap4":["Estuche con look de cuero","Ecocuero que protege el estuche de rayones y le da otra presencia."],
+"n_fapa":["Personajes y diseños divertidos","Protector de silicona con diseños animados. Preguntame cuáles hay."],
+"tem":["","Cubre el frente completo. El antiespía oscurece la pantalla para el que mira de costado. Decime tu modelo y listo."],
+"cub":["","Protege los vidrios de las cámaras, que son lo primero que toca la mesa cuando apoyás el celular."],
+"cabc":["El de todos los días","Para cargar y pasar datos. Decime tu modelo y te doy la ficha correcta: Lightning hasta el iPhone 14, USB-C desde el 15."],
+"cabm":["","Forrado en tela, no se enreda y resiste mejor los tirones que el liso."],
+"c60":["","Forrado en tela y con carga de hasta 60W. Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
+"c60a":["USB-C a USB-C, 1 metro","Carga de hasta 60W. Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
+"n_cl2m":["2 metros: cargá sin pegarte al enchufe","Ficha Lightning: para iPhone 14 y anteriores. De 2 metros, ideal para la cama o el sillón."],
+"n_css":["USB-C a USB-C, para Samsung","Para celulares con entrada USB-C."],
+"czp":["Entrada USB-C, 20W","Para iPhone y Android, con cable de salida USB-C. No incluye cable."],
+"czc":["Entrada USB-C, 20W","Para iPhone y Android, con cable de salida USB-C. No incluye cable."],
+"n_ad25":["Entrada USB-C, 25W","Ficha americana. No incluye cable."],
+"n_ad25r":["Entrada USB-C, 25W","Pata redonda. No incluye cable."],
+"n_ad35":["Entrada USB-C, 35W","Ficha argentina: lo enchufás directo, sin adaptador. No incluye cable."],
+"n_ad35r":["Entrada USB-C, pata redonda","No incluye cable."],
+"n_add":["Dos salidas: cargá 2 equipos","Dos salidas USB-C para cargar dos equipos a la vez; la potencia se reparte. No incluye cable."],
+"n_sol45":["45W, entrada USB-C","Carga con Power Delivery. No incluye cable."],
+"n_s45":["","Para Samsung compatibles con carga de 45W; en otros equipos carga a la velocidad que soporten."],
+"n_cab5":["El cuadradito clásico USB","Entrada USB común, para cables de los de siempre. Carga estándar, buena para dejarlo de noche."],
+"car":["","Cabezal y cable en la misma caja. Ficha Lightning: para iPhone 14 y anteriores."],
+"c35":["Cabezal 35W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
+"n_cc20":["Cabezal 20W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
+"n_c40":["Cabezal 40W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
+"n_cl20":["Cabezal 20W + cable a Lightning","Ficha Lightning: para iPhone 14 y anteriores."],
+"n_cl20a":["Cabezal 20W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
+"n_cl25a":["Cabezal 25W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
+"n_cl35":["Cabezal 35W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
+"n_ctc":["Cabezal + cable, ficha argentina","Ficha USB-C: para iPhone 15 en adelante, Android y tablets. Lo enchufás directo, sin adaptador."],
+"n_s25":["Cabezal 25W + cable","Para Samsung y celulares con entrada USB-C."],
+"n_s120":["Cabezal + cable C a C","Para celulares con entrada USB-C. Cada equipo carga a la velocidad que soporte."],
+"msc":["Se pega solo atrás del iPhone","Lo apoyás y se acomoda solo con el imán. Para iPhone 12 en adelante o con funda con anillo magnético. Si usás funda, tiene que ser MagSafe."],
+"bat":["Batería extra sin cables","Se pega atrás del iPhone con imán y carga mientras lo usás. Para iPhone 12 en adelante, con funda MagSafe o sin funda."],
+"n_bp10":["Batería extra de 10.000 mAh","Batería portátil para llegar al final del día. Escribime tu modelo y te digo si carga por imán o por cable."],
+"n_bp20":["Batería extra de 20.000 mAh","La de mayor capacidad, para viajes o días largos afuera. Pesa más que la de 10.000."],
+"awc":["Para cargar tu Apple Watch","Cargador magnético para Apple Watch. Si tu reloj es de otra marca, preguntame antes."],
+"n_ms3en1":["","Cargás celular, reloj y auriculares en un solo lugar, con un solo enchufe. Para iPhone 12 en adelante."],
+"n_au20":["Cargá en el auto, 20W","Va al encendedor del auto. Entrada USB-C."],
+"n_au20b":["Cargá en el auto, 20W","Va al encendedor del auto."],
+"n_au45":["Cargá en el auto, 45W","Va al encendedor del auto. Entrada USB-C."],
+"n_turbo":["","Va al encendedor del auto. El cable V8 es micro USB, para celulares con esa entrada."],
+"corr":["Correa con brillos para la funda","Se engancha a la funda y la llevás en la muñeca. Queda linda y evita caídas."],
+"circ":["Agarre magnético de silicona","Se pega por imán a la funda MagSafe y te da mejor agarre."],
+"vent":["Pegá el celu y grabá sin manos","Se pega atrás de la funda y se adhiere a espejos y vidrios lisos. Probá que esté firme antes de soltarlo."],
+"tar":["","Se pega por imán y llevás la SUBE, el DNI y una tarjeta sin billetera. Para iPhone 12 en adelante o funda MagSafe."],
+"n_popbri":["Agarre y soporte, con brillo","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
+"n_popcor":["","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
+"n_pol":["Agarre y soporte, liso","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
+"n_pod":["Agarre y soporte, estilo diamante","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
+"n_poc":["Agarre y soporte, corazón de piedras","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
+"n_pegat":["Doble ventosa para grabar","Se pega a la funda y se adhiere a espejos y vidrios lisos."],
+"n_sopapa":["Ventosa con adhesivo","Se pega a la funda y se adhiere a espejos y vidrios lisos."],
+"n_venc":["Ventosas en forma de corazón","Se pegan a la funda y se adhieren a espejos y vidrios lisos."],
+"n_rt918":["El celu a la vista mientras manejás","Sostiene el celular con imán para usar el GPS sin tenerlo en la mano."],
+"n_standw":["Cargá el reloj parado","Base para apoyar el reloj mientras carga."],
+"n_sot":["Metálico, para tablet","Base metálica para apoyar la tablet y ver videos o trabajar."],
+"n_selfie":["Luz para fotos y videos","Se engancha al celular con un clip y suma luz para selfies y videos de noche."],
+"n_portac":["Llevá el celu colgado","Porta celular con correa: manos libres y todo a mano."],
+"n_corcorta":["Para la muñeca, con strass","Se engancha a la funda y la llevás en la muñeca."],
+"n_corcor":["Para colgar, ajuste corazón","Larga, para llevar el celular colgado. Se ajusta con una traba corazón."],
+"n_cormet":["Para colgar, ajuste de metal","Larga, para llevar el celular colgado. Se ajusta con traba de metal."],
+"n_sco":["Para llevar el celu colgado","Cordón para llevar el celular colgado y con las manos libres."],
+"n_snc":["Corta y reforzada","Cordón corto reforzado, para la muñeca."],
+"n_snl":["Larga y reforzada","Cordón largo reforzado, para llevar el celular colgado."],
+"n_snco":["Largo, para colgar","Cordón largo para llevar el celular colgado."],
+"n_sca":["Largo regulable","Correa regulable que se engancha a la funda."],
+"n_scs":["Larga, con strass","Para llevar el celular colgado, con detalle de strass."],
+"n_sst":["Reforzada, para la muñeca","Correa reforzada que se engancha a la funda y evita caídas."],
+"n_pca":["Cuidá el cabezal y el cable","Cubre el cabezal de 20W y refuerza la parte del cable que más se rompe."],
+"n_com":["Refuerza la punta del cable","Animalito que va en la punta del cable, justo donde se suele cortar."],
+"n_pin":["","Tapa la entrada de carga para que no junte pelusa ni polvo."]};
+/* Fotos grandes del proveedor; si alguna falla se ve la foto propia */
+const HDB="https://elbajoimportadora.com/wp-content/uploads/",HD={"n_silap":"2026/04/b_podrias_agrandarla_i-4_upscayl_1x_upscayl-standard-4x.webp","n_fap":"2026/09/D_651869-MLA75703463768_042024-O_upscayl_4x_upscayl-standard-4x_11zon.webp","n_ecoap":"2026/05/Funda-Eco-Cuero-Azul.webp","n_app3":"2026/09/apple-airpods-pro-3ra-gen_upscayl_1x_upscayl-standard-4x.png","n_epacr":"2026/05/apple-earpods-white-iphone-7-to-iphone-x1-be72104a6ea45ccdf416013966710772-640-0_upscayl_1x_upscayl-standard-4x_11zon.webp","n_cl20a":"2026/09/WhatsApp-Image-2026-08-31-at-3.11.02-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_c40":"2026/09/WhatsApp-Image-2026-08-31-at-3.05.26-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_ms3en1":"2026/06/ZEERA3-in-1FoldableTravelMagneticWirelessChargerMagSafeCompatibleforiPhone13_AppleWatch_AirPodsPro_33_upscayl_1x_upscayl-standard-4x_11zon-1.webp","n_bp10":"2025/06/BATP_11zon.webp","n_bp20":"2026/11/WhatsApp-Image-2026-11-23-at-1.49.02-PM_11zon-1.webp","n_turbo":"2026/11/Cargador-Turbo-Power-25-Motorola-Auto-Cable-V8-Entrada-USB_11zon.webp","n_popcor":"2026/09/popsocket-corazon_upscayl_1x_upscayl-standard-4x_11zon.webp","n_popbri":"2026/11/POPSOCKET-CORAZON-BRILLO.png","n_selfie":"2026/10/images-2_11zon.webp","n_standw":"2026/10/images-9_upscayl_4x_upscayl-standard-4x_11zon.webp","n_com":"2026/05/WhatsApp-Image-2026-05-20-at-2.14.12-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_jack":"2026/10/WhatsApp-Image-2026-10-21-at-11.13.12-AM_upscayl_4x_upscayl-standard-4x_11zon.webp","n_inpods":"2024/08/Auricular-Bluetooth-INPODS-12-Colores-Opaco.webp"};
+/* Videos: archivo en /video, título, texto, producto */
+const VIDS=[['pro2','Todo lo que hacen los Pro 2','34 segundos','pro2'],['max','Tu cerebro te miente: 3 pruebas','42 segundos, escuchalo con auriculares','max']];
+P.forEach(p=>{const i=INFO[p.id];if(i){if(!p.nt)p.nt=i[0];p.d=i[1]}if(HD[p.id])p.hd=HDB+HD[p.id]});
 /* ===================================================================== */
 </script>
 <script>
@@ -486,7 +622,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
 const src=i=>/^https?:/.test(i)?i:`img/${i}.jpg`;
 const plano=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pic=(p,cls='')=>p.img?`<img class="${cls}" src="${src(p.img)}" alt="${esc(p.n)}" loading="lazy"${p.fit?' style="object-fit:contain;background:#fff"':''}>`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
+const pic=(p,cls='')=>p.img||p.hd?`<img class="${cls}" src="${p.hd||src(p.img)}" alt="${esc(p.n)}" loading="lazy"${p.fit||p.hd?' style="object-fit:contain;background:#fff"':''}${p.hd?` data-alt="${p.img?src(p.img):''}" data-ico="${esc(p.n)}"`:''}>`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.dataset.ico===undefined)return;const a=i.dataset.alt;if(a&&!i.src.endsWith(a)){i.src=a}else{const d=document.createElement('div');d.className='ico '+i.className;d.textContent=i.dataset.ico;i.replaceWith(d)}},true);
+const vidBox=v=>`<figure class="vid"><video controls playsinline preload="none" poster="video/${v[0]}.jpg" src="video/${v[0]}.mp4"></video><figcaption><b>${esc(v[1])}</b><small>${esc(v[2])}</small><button type="button" class="ver" data-id="${v[3]}">Ver producto</button></figcaption></figure>`;
 /* Categorías: [código, nombre, foto, qué productos entran]. El código también sirve de link: .../lucas-tecno/#perfumes */
 const SEC=(...l)=>p=>l.includes(p.sec);
 const CATS=[
@@ -525,11 +663,11 @@ function render(){
   $('#home').hidden=!libre;$('#regalo').hidden=tab==='vapers';$('#mf').hidden=['auriculares','parlantes','smartwatch','perfumes','vapers'].includes(tab);
   let h='';
   if(libre){
-    const top=TOP.map(byId).filter(Boolean);h=`<h2 class="sh">Lo más pedido</h2>`+top.map(card).join('');
+    const top=TOP.map(byId).filter(Boolean);h=`<h2 class="sh">Lo más pedido</h2>`+top.map(card).join('')+`<h2 class="sh">Mirá cómo funcionan</h2><div class="vids">${VIDS.map(vidBox).join('')}</div>`;
     for(const [k,l,,f] of CATS){if(k==='vapers')continue;const L=VIVOS.filter(p=>f(p)&&!p.so),v=L.filter(p=>!TOP.includes(p.id)&&p.p&&p.img).slice(0,4);h+=`<h2 class="sh">${esc(l)}<button type="button" class="ver" data-t="${k}">Ver los ${L.length}</button></h2>`+v.map(card).join('')}
   }else{
     let list=VIVOS.filter(p=>(!c||c[3](p))&&(c||p.cat!=='v'||(mayor&&q.length))&&(!mf||!p.m||p.m.includes(mf))&&(!mf||c||p.m));
-    if(q.length)list=list.filter(p=>{const t=plano([p.n,p.nt,p.sec,(catOf(p)||[])[1],...(p.m||[]).map(m=>'iphone '+m)].join(' '));return q.every(w=>t.includes(w))});
+    if(q.length)list=list.filter(p=>{const t=plano([p.n,p.nt,p.d,p.sec,(catOf(p)||[])[1],...(p.m||[]).map(m=>'iphone '+m)].join(' '));return q.every(w=>t.includes(w))});
     if(or)list=[...list].sort((a,b)=>(!a.p)-(!b.p)||(or==='min'?a.p-b.p:b.p-a.p));else list=[...list].sort((a,b)=>!!a.so-!!b.so);
     const n=list.length,cut=!mas&&n>LIM+6;const vis=cut?list.slice(0,LIM):list;
     if(tab==='vapers'&&!mayor)h=`<div class="edad"><h2>Solo para mayores de 18 años</h2><p>Los vapers contienen nicotina, que es adictiva. No tienen garantía.</p><button type="button" class="main" data-mayor>Soy mayor de 18</button></div>`;
@@ -553,6 +691,8 @@ function openP(id){
   let h=`<div class="hd"><h2 id="pt" style="font-size:22px">${esc(p.n)}</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${pic(p,'big')}`;
   if(p.alt)h+=`<div class="collage" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">${p.alt.map(a=>`<img src="${src(a)}" alt="" loading="lazy" style="grid-row:auto;aspect-ratio:1">`).join('')}</div>`;
   if(p.nt)h+=`<p style="color:var(--mut);margin:0 0 6px">${esc(p.nt)}</p>`;
+  if(p.d)h+=`<p style="margin:0 0 8px">${esc(p.d)}</p>`;
+  const vd=VIDS.find(v=>v[3]===p.id);if(vd)h+=`<details class="dv"><summary>▶ Mirá el video (${esc(vd[2].split(',')[0])})</summary><video controls playsinline preload="none" poster="video/${vd[0]}.jpg" src="video/${vd[0]}.mp4"></video></details>`;
   if(p.so){h+=`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${waLink('Hola Lucas! Avisame cuando tengas: '+p.n)}" target="_blank" rel="noopener">Avisame cuando entre</a>`;
   }else if(!p.p){
     h+=p.link?`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${p.link}" target="_blank" rel="noopener">Ver catálogo</a>`:'';
@@ -572,6 +712,7 @@ function openP(id){
     if(p.add17)h+=`<p style="font-size:13px;color:var(--mut);margin:8px 0 0">Línea 17: ${money(p.add17)} más.</p>`;
     h+=`<p id="perr" style="color:var(--acc);margin:8px 0 0;min-height:1em;font-size:14px"></p><button class="main" type="button" id="padd">Agregar al pedido</button>`;
   }
+  const rel=VIVOS.filter(x=>x.id!==p.id&&x.sec===p.sec&&x.p&&!x.so&&(x.img||x.hd)).sort((x,y)=>Math.abs(x.p-p.p)-Math.abs(y.p-p.p)).slice(0,3);if(rel.length>1)h+=`<h3 style="font-size:18px;margin:22px 0 10px">También te puede gustar</h3><div class="rel">${rel.map(card).join('')}</div>`;
   h+=`<button type="button" class="comp" data-comp="${p.id}">Compartir este producto</button>`;
   $('#ppane').innerHTML=h;$('#ppane').scrollTop=0;$('#psheet').classList.add('on');
   if(lastMod)for(let i=0;i<n;i++){const s=$('#pm'+i);if(s&&[...s.options].some(o=>o.value==='iPhone '+lastMod))s.value='iPhone '+lastMod}
@@ -691,7 +832,7 @@ document.addEventListener('click',e=>{
   const up=t.closest('[data-up]');if(up){if(up.disabled)return;const [id,vi,lb]=UPS[+up.dataset.up],q=byId(id),mod=up.dataset.mod,det='iPhone '+mod,opt=vi>=0?q.v[vi][0]:'',key=q.id+'|'+opt+'|'+det,ex=cart.find(c=>c.key===key);
     if(ex)ex.q++;else cart.push({key,id:q.id,opt,det,q:1,price:priceOf(q,vi,mod,false)});save();updCart();up.textContent='Agregado';up.disabled=true;return}
   if(t.closest('[data-gocart]')){close();openCart();return}
-  const cd=t.closest('.card');if(cd){openP(cd.dataset.id);return}
+  const cd=t.closest('.card,.vid [data-id]');if(cd){openP(cd.dataset.id);return}
   if(t.closest('[data-close]')||t.classList.contains('sheet')){close();return}
   const qb=t.closest('[data-q]');if(qb){const o=$('#pq');o.value=o.textContent=Math.max(1,+o.textContent+ +qb.dataset.q);return}
   const ch=t.closest('[data-co]');if(ch){const box=ch.parentElement,inp=$('#'+box.dataset.for);box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===ch));inp.value=ch.dataset.co;return}
