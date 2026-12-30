@@ -39,7 +39,7 @@ dialog{border:0;padding:0;background:var(--n);color:var(--t);width:min(540px,100
 <script type="application/json" id="datos">{"modo": "duenio"}</script>
 <script>/* Reglas del sistema. Este mismo código corre en la demo y en la planilla de Google. */
 var CFG0 = {
-  nombre: 'iFlow Tech', frase: 'Entregá tu iPhone y llevate otro', wa: '', dir: 'San Miguel de Tucumán. Envíos a todo el país', alias: '', titular: '', garantia: '', dolar: 0, dias: 3,
+  nombre: 'iFlow Tech', frase: 'Entregá tu iPhone y llevate otro', wa: '3814774162', dir: 'San Miguel de Tucumán. Envíos a todo el país', alias: '', titular: '', garantia: '', dolar: 0, dias: 3,
   bat: [[95, 0], [90, 3], [85, 7], [80, 12], [75, 18], [0, 28]],
   est: [
     { id: 'pan', n: 'Pantalla', ops: [['Impecable', 0], ['Con rayas', 6], ['Rota o con manchas', 30]] },
@@ -137,7 +137,7 @@ const D = JSON.parse($('#datos').textContent), DEMO = !D.api, DUE = D.modo === '
 const mem = {}, ls = { get(k) { try { const v = localStorage.getItem('iflow-' + k); return v ? JSON.parse(v) : mem[k]; } catch { return mem[k]; } }, set(k, v) { mem[k] = v; try { localStorage.setItem('iflow-' + k, JSON.stringify(v)); } catch { } } };
 let C, ES = [], E = null;
 async function pedir(q) {
-  if (DEMO) { E = ls.get('demo2') || E || semilla(); if (q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.some(t => t.id === o.t.id)) E.ts.push(o.t); (o.es || []).forEach(p => { const i = E.es.findIndex(x => x.id === p.id); i < 0 ? E.es.push(p) : E.es[i] = p; }); if (o.borra) E.es = E.es.filter(p => p.id !== o.borra); ls.set('demo2', E); return copia(o.r); }
+  if (DEMO) { E = ls.get('demo3') || E || semilla(); if (q.pin !== undefined && q.pin !== CDEMO) throw new Error('Clave incorrecta.'); const o = api(E, copia(q), Date.now(), q.pin !== undefined); if (o.cfg) E.cfg = o.cfg; if (o.t && !E.ts.some(t => t.id === o.t.id)) E.ts.push(o.t); (o.es || []).forEach(p => { const i = E.es.findIndex(x => x.id === p.id); i < 0 ? E.es.push(p) : E.es[i] = p; }); if (o.borra) E.es = E.es.filter(p => p.id !== o.borra); ls.set('demo3', E); return copia(o.r); }
   let r; try { r = await (await fetch(D.api, { method: 'POST', body: JSON.stringify(q), signal: AbortSignal.timeout(30000) })).json(); } catch { throw new Error('No hay conexión con el cotizador. Probá de nuevo.'); } if (r.error) throw new Error(r.error); return r;
 }
 let tt; function avisar(t) { const e = $('#to'); ($('dialog[open]') || document.body).append(e); e.textContent = t; e.hidden = false; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 3200); }
@@ -251,7 +251,7 @@ document.addEventListener('click', async ev => {
     else if (b === 'todo') { C.tabla.forEach(t => t.g.forEach(g => g[1] = Math.round(g[1] * (1 + v / 100)))); panel(); guardar(1); } else if (b === 'mb') { const l = C.bat, u = l[l.length - 2]; l.splice(l.length - 1, 0, [Math.max(1, (u ? u[0] : 90) - 5), u ? u[1] : 0]); panel(); guardar(1); } else if (b === 'qb') { C.bat.splice(j, 1); panel(); guardar(1); }
     else if (b === 'mm') { C.tabla.push({ id: azarId(6), m: '', g: [[128, 0]] }); panel(); $(`[data-k="tabla.${C.tabla.length - 1}.m"]`).focus(); } else if (b === 'qm') { if (e.dataset.ok !== '1') { e.dataset.ok = '1'; e.textContent = '¿Eliminar?'; return; } C.tabla.splice(j, 1); panel(); guardar(1); } else if (b === 'mg') { const g = C.tabla[j].g, u = g[g.length - 1]; if (g.length < 6) g.push([Math.min(2048, (u ? u[0] : 64) * 2), 0]); panel(); }
     else if (b === 'mp') { C.pagos.push({ id: azarId(5), n: '', on: true, aj: 0, mon: 'ars' }); panel(); $(`[data-k="pagos.${C.pagos.length - 1}.n"]`).focus(); }
-    else if (b === 'reset') { E = null; mem.demo2 = null; ls.set('demo2', null); await entrar(); avisar('Demo reiniciada'); } else if (b === 'fuera') { P = null; pin = ''; clave(); }
+    else if (b === 'reset') { E = null; mem.demo2 = null; ls.set('demo3', null); await entrar(); avisar('Demo reiniciada'); } else if (b === 'fuera') { P = null; pin = ''; clave(); }
   } catch (x) { avisar(x.message); e.disabled = false; if (P) entrar().catch(() => { }); }
 });
 document.addEventListener('input', ev => {
