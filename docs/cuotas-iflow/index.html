@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iFlow Tech cuotas semanales</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.webp">
+<meta name="claude:search" content="Demo de iFlow Tech para vender iPhone en cuotas semanales. Se cargan ventas, se registran pagos, se avisa por WhatsApp y se simula el bloqueo del equipo por falta de pago, con desbloqueo por código. Muestra al lado el iPhone del cliente. Fondo blanco con azul, azul noche y rosa, y el logo del local. Control de cobranzas, financiación de celulares.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#050822);--ink:light-dark(#02041a,#eef2ff);--dim:light-dark(#4c556e,#a9b4d6);--line:light-dark(#d5dcec,#232c58);--em:#2f6bff;--emt:light-dark(#1449ea,#9dbaff);--pink:light-dark(#ffd6e0,#4a1626);--pinkt:light-dark(#8f0f35,#ffb3c6);--soft:light-dark(#eaf0ff,#0e1642);--blk:light-dark(#02041a,#eef2ff);--onblk:light-dark(#fff,#02041a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:16px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:#1449ea;border-color:#1449ea;color:#fff}.kill{background:var(--blk);border-color:var(--blk);color:var(--onblk)}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:#1449ea}
+label{display:block;font-size:14px;font-weight:500}label>input,label>select{margin-top:4px;font-size:16px}
+.dim{color:var(--dim);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(200deg,#1449ea,#02041a 62%);color:#fff;padding:20px max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:800;overflow-wrap:anywhere}
+header button{border-color:#fff;color:#fff}header .new{background:#fff;color:#02041a}.br{display:flex;align-items:center;gap:12px}.br img{width:60px;height:60px;border-radius:12px;flex:none}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1240px;margin:18px auto 0}
+.kpi div{border-top:2px solid #ffffff80;padding-top:8px;font-size:14px;line-height:1.3}
+.kpi b{display:block;font-size:clamp(18px,3vw,30px);font-weight:800;line-height:1.15;margin-bottom:2px}
+.sim{background:var(--pink);color:var(--pinkt);padding:8px max(4vw,16px);font-size:14px}
+.sim>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.sim button{border-color:currentColor;color:inherit;padding:4px 12px;font-size:14px}
+</style>
+<header>
+  <div class="top"><div class="br"><img src="logo.webp" alt="" width="60" height="60"><h1 id="store"></h1></div><div class="row"><button class="new" id="bnew" data-a="new">Nueva venta</button><button id="bset" data-a="set">Ajustes</button></div></div>
+  <div class="kpi" id="kpi"></div>
+</header>
+<div class="sim"><div><span><b>Demo con datos de ejemplo.</b> El bloqueo es simulado. Fecha: <b id="now"></b></span><span class="row"><button id="b1" data-a="d1">+1 día</button><button id="b7" data-a="d7">+1 semana</button></span></div></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 100px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+#tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+#tabs button{border:0;border-radius:0;min-height:54px}#tabs [aria-current=true]{background:var(--blk);color:var(--onblk)}
+main>section{display:none}main[data-v=list]>.l,main[data-v=sale]>.s,main[data-v=phone]>.p{display:block}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 310px;padding-bottom:40px}main>section{display:block!important}#tabs{display:none}}
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fil button{padding:4px 12px;font-size:14px;border-color:var(--line);font-weight:500}
+.fil [aria-pressed=true]{background:var(--blk);color:var(--onblk);border-color:var(--blk)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;justify-content:stretch;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:12px 10px;font-weight:400}
+.it[aria-pressed=true]{background:var(--soft)}.it b{font-weight:700}.it>:nth-child(even){text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:13px;font-weight:700;background:var(--soft);color:var(--emt)}
+.late{background:var(--pink);color:var(--pinkt)}.locked{background:var(--blk);color:var(--onblk)}
+</style>
+<main id="main" data-v="list">
+<section class="l" aria-label="Ventas">
+  <label for="q">Buscar cliente o modelo</label><input id="q" type="search" autocomplete="off">
+  <div class="fil" id="fil"></div><div id="list"></div>
+</section>
+<style>
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:end;margin:14px 0 8px}.big b{font-size:34px;font-weight:800;line-height:1}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}
+.box{background:var(--soft);padding:14px;border-radius:8px;margin:16px 0}.box.late{color:var(--pinkt);background:var(--pink)}.box.locked{background:var(--blk);color:var(--onblk)}
+.box .row{margin-top:10px}.box.locked button,.box.late button{border-color:currentColor;color:inherit}.code{font-size:34px;font-weight:800;letter-spacing:.12em}
+.sch{list-style:none;margin:8px 0 20px;padding:0}.sch li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.acts>button{flex:1 1 140px}
+</style>
+<section class="s" id="sale" aria-label="Detalle de la venta"></section>
+<style>
+.ph{width:min(300px,100%);margin:0 auto;background:#111;border-radius:46px;padding:11px;box-shadow:0 0 0 2px #4b514e}
+.sc{border-radius:36px;min-height:590px;padding:16px 18px 20px;display:flex;flex-direction:column;background:#f3f6ff;color:#02041a}
+.sc.lk{background:#02041a;color:#fff}.isl{width:86px;height:24px;border-radius:12px;background:#000;margin:0 auto 22px}.lk .isl{background:#1a2350}
+.sc h2{font-size:25px;margin-bottom:6px}.sc p{font-size:15px}.sc .n{font-size:38px;font-weight:800;line-height:1.1}
+.sc .bar{background:#cfd8f0;margin:14px 0 6px}.sc button{color:inherit;border-color:currentColor}.sc .go{color:#fff;border-color:#1449ea}
+.sc .w{background:#ffd6e0;color:#8f0f35;border-radius:10px;padding:10px 12px;margin-top:14px}
+.dots{display:flex;justify-content:center;gap:12px;margin:12px 0 8px}.dots i{width:13px;height:13px;border-radius:50%;border:2px solid #fff}.dots .on{background:#2f6bff;border-color:#2f6bff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sc .pad button{border:0;background:#1a2350;font-size:20px;padding:0}
+.lk svg{width:44px;height:44px;margin:0 auto 8px;display:block}.lk{text-align:center}.end{margin-top:auto}.pl{width:52px;height:52px;border-radius:12px;display:block;margin-bottom:10px}.sc a{color:inherit;font-weight:700;display:block;text-align:center;padding:12px 0 0}
+</style>
+<section class="p" aria-label="iPhone del cliente"><h3 id="pht" style="text-align:center;margin-bottom:12px"></h3><div class="ph"><div id="ph" class="sc"></div></div></section>
+</main>
+<nav id="tabs" aria-label="Secciones"></nav>
+
+<style>
+dialog{width:min(560px,calc(100vw - 24px));border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#000a}dialog form{display:grid;gap:14px;margin-top:0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.ck{display:flex;gap:10px;align-items:flex-start}.err{color:var(--pinkt);font-weight:700;min-height:1.5em}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--blk);color:var(--onblk);border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9}
+#toast[hidden]{display:none}#toast button{color:inherit;border-color:currentColor;min-height:36px}
+#toast button:not([data-a]){display:none}
+</style>
+<dialog id="dsale" aria-labelledby="dst"><form id="fsale" novalidate>
+  <h2 id="dst">Nueva venta</h2>
+  <div class="two"><label>Cliente<input id="f-name" autocomplete="off"></label><label>WhatsApp<input id="f-tel" inputmode="tel" autocomplete="off" placeholder="381 555 0100"></label></div>
+  <div class="two"><label>Modelo<input id="f-model" list="models" autocomplete="off" placeholder="iPhone 13 128 GB"></label><label>Últimos 4 del IMEI<input id="f-imei" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+  <datalist id="models"></datalist>
+  <div class="two"><label>Moneda<select id="f-cur"><option value="USD">Dólares</option><option value="ARS">Pesos</option></select></label><label>Precio<input id="f-price" type="number" min="1" inputmode="decimal"></label></div>
+  <div class="two"><label>Entrega inicial<input id="f-down" type="number" min="0" inputmode="decimal"></label><label>Recargo total %<input id="f-rate" type="number" min="0" inputmode="decimal"></label></div>
+  <div class="two"><label>Semanas<input id="f-weeks" type="number" min="1" max="104" inputmode="numeric"></label><label>Primera cuota<input id="f-first" type="date"></label></div>
+  <div class="box" style="margin:0" id="calc" aria-live="polite"></div>
+  <label class="ck"><input id="f-ok" type="checkbox"><span>El cliente firmó que el equipo puede bloquearse si se atrasa, y sabe con cuántos días.</span></label>
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="row"><button class="go" id="fsave">Guardar venta</button><button type="button" data-a="close" id="c1">Cancelar</button></div>
+</form></dialog>
+<dialog id="dlock" aria-labelledby="dlt"><form id="flock"><h2 id="dlt">Bloquear equipo</h2><p id="lockt"></p>
+  <label>Código del vendedor (en la demo: 2580)<input id="lockcode" type="text" inputmode="numeric" maxlength="4" autocomplete="off"></label><p class="err" id="lerr" role="alert"></p>
+  <div class="row"><button class="kill" id="lockgo">Bloquear iPhone</button><button type="button" data-a="close" id="c2">Cancelar</button></div></form></dialog>
+<dialog id="dmsg" aria-labelledby="dmt"><form id="fmsg"><h2 id="dmt">Mensaje para el cliente</h2><textarea id="msg" rows="7" aria-label="Mensaje"></textarea>
+  <div class="row"><a class="btn go" id="wa" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" data-a="copy" id="bcopy">Copiar</button><button type="button" data-a="close" id="c3">Cerrar</button></div></form></dialog>
+<dialog id="dset" aria-labelledby="dse"><form id="fset"><h2 id="dse">Ajustes</h2>
+  <label>Nombre del local<input id="s-store" maxlength="40"></label>
+  <label>Días de atraso antes de poder bloquear<input id="s-grace" type="number" min="1" max="60" inputmode="numeric"></label>
+  <label class="ck"><input id="s-auto" type="checkbox"><span>Bloquear solo al llegar a esos días</span></label>
+  <p class="dim">Para bloquear un iPhone real hay que inscribirlo en un sistema de gestión de dispositivos antes de entregarlo. Esta demo todavía no está conectada a uno.</p>
+  <div class="row"><button class="go" id="setgo">Guardar</button><button type="button" data-a="reset" id="breset">Reiniciar demo</button><button type="button" data-a="close" id="c4">Cancelar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Deshacer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='cuotas-iflow-v1',PIN='2580',WA='<a href="https://wa.me/5493814774162" target="_blank" rel="noopener">WhatsApp de iFlow Tech</a>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const par=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=par(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((par(a)-par(b))/864e5);
+const today=()=>add(iso(new Date()),S?S.off:0);
+const fd=s=>par(s).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
+const money=(n,c)=>(c==='USD'?'US$\u00a0':'$\u00a0')+Math.round(n).toLocaleString('es-AR');
+const quota=v=>Math.ceil((v.price-v.down)*(1+v.rate/100)/v.weeks);
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+
+let S=null,F='all',pin='',pmsg='',prev=null,edit=null,tt=0;
+const seed=()=>{
+  const t=iso(new Date());
+  const mk=(id,name,tel,model,imei,cur,price,down,rate,weeks,paid,next,x={})=>{
+    const first=add(t,next-7*paid);
+    return{id,name,tel,model,imei,cur,price,down,rate,weeks,first,ok:true,claim:false,ext:null,lock:null,paid:Array.from({length:paid},(_,i)=>add(first,7*i)),log:[],...x}};
+  return{store:'iFlow Tech',grace:3,auto:false,off:0,sel:1,view:'list',nid:7,sales:[
+    mk(1,'Sofía Medina','381 555 0101','iPhone 13 128 GB','4417','USD',430,130,20,12,4,-5),
+    mk(2,'Bruno Paz','381 555 0102','iPhone 14 128 GB','9032','USD',540,200,20,16,6,0,{claim:true}),
+    mk(3,'Carla Ibáñez','381 555 0103','iPhone 12 64 GB','2871','USD',310,100,20,10,3,-12,{lock:{date:add(t,-6),code:'640295'},log:[{d:add(t,-6),t:'Equipo bloqueado'}]}),
+    mk(4,'Nahuel Ríos','381 555 0104','iPhone 15 128 GB','6650','USD',680,280,25,20,8,4),
+    mk(5,'Julieta Sosa','381 555 0105','iPhone 11 64 GB','1208','ARS',380000,120000,20,8,2,-1),
+    mk(6,'Tomás Vega','381 555 0106','iPhone 12 128 GB','7743','USD',340,140,20,8,8,3)]}};
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.sales))S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cur=()=>S.sales.find(v=>v.id===S.sel);
+
+const info=v=>{
+  const n=v.paid.length,q=quota(v),done=n>=v.weeks,due=done?null:add(v.first,7*n),late=done?0:Math.max(0,diff(today(),due));
+  const owed=done?0:Math.min(v.weeks-n,late>0?Math.floor((late-1)/7)+1:0);
+  const ext=!!v.ext&&v.ext>=today();
+  const st=v.lock?'locked':done?'done':late?'late':due===today()?'today':'ok';
+  return{n,q,done,due,late,owed,ext,st,can:!v.lock&&v.ok&&late>=S.grace&&!ext,left:(v.weeks-n)*q}};
+const label=(v,i)=>i.st==='locked'?'Bloqueado':i.st==='done'?'Pagado':i.st==='late'?plural(i.late,'día','días')+' de atraso':i.st==='today'?'Vence hoy':'Al día';
+const sum=f=>{const o={};S.sales.forEach(v=>{const x=f(v,info(v));if(x)o[v.cur]=(o[v.cur]||0)+x});return Object.keys(o).sort().reverse().map(c=>money(o[c],c)).join('<br>')||'US$\u00a00'};
+const doLock=(v,how)=>{v.lock={date:today(),code:String(Math.floor(1e5+Math.random()*9e5))};v.log.push({d:today(),t:how})};
+const mark=()=>{prev=JSON.stringify(S)};
+const toast=(t,u)=>{const b=$('undo');$('toast').firstElementChild.textContent=t;u?b.dataset.a='undo':b.removeAttribute('data-a');$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)};
+const wide=()=>innerWidth>=1000;
+
+const draw=()=>{
+  save();
+  const act=document.activeElement?.id;
+  $('store').textContent=S.store;$('now').textContent=fd(today());
+  $('kpi').innerHTML=[[sum(v=>v.paid.filter(d=>{const x=diff(today(),d);return x>=0&&x<7}).length*quota(v)),'cobrado en 7 días'],[sum((v,i)=>i.owed*i.q),'atrasado'],[sum((v,i)=>i.left),'por cobrar en total']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+  const fs=[['all','Todas'],['today','Vencen hoy'],['late','Atrasadas'],['locked','Bloqueadas'],['done','Pagadas']];
+  $('fil').innerHTML=fs.map(f=>`<button id="fl-${f[0]}" data-a="fil" data-x="${f[0]}" aria-pressed="${F===f[0]}">${f[1]} ${f[0]==='all'?S.sales.length:S.sales.filter(v=>info(v).st===f[0]).length}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase(),ord={locked:1,late:0,today:2,ok:3,done:4};
+  const L=S.sales.filter(v=>(F==='all'||info(v).st===F)&&(v.name+' '+v.model).toLowerCase().includes(q)).sort((a,b)=>ord[info(a).st]-ord[info(b).st]||info(b).late-info(a).late);
+  $('list').innerHTML=L.map(v=>{const i=info(v);return`<button class="it" id="it-${v.id}" data-a="sel" data-x="${v.id}" aria-pressed="${v.id===S.sel}"><b>${esc(v.name)}</b><b>${money(i.q,v.cur)}</b><span class="dim">${esc(v.model)}, ${i.n} de ${v.weeks} cuotas${v.claim?'. Dice que pagó':''}</span><span><i class="tag ${i.st==='late'?'late':i.st==='locked'?'locked':''}" style="font-style:normal">${label(v,i)}</i></span></button>`}).join('')||'<p class="dim" style="padding:20px 0">No hay ventas con ese filtro.</p>';
+  sale();phone();
+  $('main').dataset.v=S.view;
+  $('tabs').innerHTML=[['list','Ventas'],['sale','Cobrar'],['phone','iPhone']].map(t=>`<button id="t-${t[0]}" data-a="view" data-x="${t[0]}" aria-current="${S.view===t[0]}">${t[1]}</button>`).join('');
+  if(act&&$(act)&&document.activeElement?.id!==act)$(act).focus({preventScroll:true});
+};
+
+const sale=()=>{
+  const v=cur();if(!v){$('sale').innerHTML='<h2>Elegí una venta</h2><p class="dim">O cargá una nueva para armar el plan de cuotas.</p>';return}
+  const i=info(v);let box='';
+  if(v.lock)box=i.owed?`<div class="box locked"><h3>Equipo bloqueado desde el ${fd(v.lock.date)}</h3><p>Debe ${plural(i.owed,'cuota','cuotas')}: ${money(i.owed*i.q,v.cur)}. El código de desbloqueo aparece cuando registrás el pago.</p><div class="row"><button id="bext" data-a="ext">Dar prórroga de 48 h</button></div></div>`
+    :`<div class="box"><h3>Se puso al día. Pasale este código</h3><p class="code">${v.lock.code}</p><p>Lo escribe en su iPhone y se desbloquea.</p><div class="row"><button class="go" id="bcode" data-a="msg" data-x="code">Enviar código</button><button id="brem" data-a="remote">Desbloquear a distancia</button></div></div>`;
+  else if(i.late)box=`<div class="box late"><h3>Debe ${plural(i.owed,'cuota','cuotas')}: ${money(i.owed*i.q,v.cur)}</h3><p>${!v.ok?'Sin autorización firmada: este equipo no se puede bloquear.':i.ext?'Tiene prórroga hasta el '+fd(v.ext)+'.':i.can?'Ya podés bloquear el equipo.':'Podés bloquearlo desde el '+fd(add(i.due,S.grace))+'.'}</p></div>`;
+  if(v.claim)box+=`<div class="box"><h3>El cliente avisó que pagó</h3><p>Revisá la transferencia y registrá la cuota.</p></div>`;
+  $('sale').innerHTML=`<h2>${esc(v.name)}</h2><p class="dim">${esc(v.model)}, ${v.imei?'IMEI terminado en '+esc(v.imei):'IMEI sin cargar'}. ${esc(v.tel)}</p>
+  <div class="big"><span><b>${i.done?'Pagado':money(i.q,v.cur)}</b><br><span class="dim">${i.done?'Plan terminado':'cuota '+(i.n+1)+', '+(i.late?'venció':'vence')+' el '+fd(i.due)}</span></span><span class="dim">${i.done?'':'Faltan '+money(i.left,v.cur)}</span></div>
+  <div class="bar" role="img" aria-label="${i.n} de ${v.weeks} cuotas pagadas"><i style="width:${i.n/v.weeks*100}%"></i></div>${box}
+  <div class="row acts" style="margin:16px 0">${i.done?'':`<button class="go" id="bpay" data-a="pay">Registrar pago</button><button id="bmsg" data-a="msg" data-x="due">Avisar por WhatsApp</button>`}${v.lock||i.done?'':`<button class="kill" id="block" data-a="lock" ${i.can?'':'disabled'}>Bloquear equipo</button>`}</div>
+  <h3>Plan de cuotas</h3><ol class="sch">${Array.from({length:v.weeks},(_,k)=>{const d=add(v.first,7*k),p=v.paid[k];return`<li><b>${k+1}</b><span>${fd(d)}</span><span>${p?'Pagada':d<today()?'<span class="tag late">Vencida</span>':money(i.q,v.cur)}</span></li>`}).join('')}</ol>
+  ${v.log.length?`<h3>Historial</h3><ul class="sch">${v.log.slice().reverse().map(l=>`<li style="grid-template-columns:minmax(0,1fr) auto"><span>${esc(l.t)}</span><span class="dim">${fd(l.d)}</span></li>`).join('')}</ul>`:''}
+  <div class="row"><button id="bedit" data-a="edit">Editar</button><button id="bdel" data-a="del">Eliminar venta</button></div>`;
+};
+
+const phone=()=>{
+  const v=cur(),p=$('ph');$('pht').textContent=v?'Lo que ve '+v.name.split(' ')[0]:'iPhone del cliente';
+  if(!v){p.className='sc';p.innerHTML='<div class="isl"></div>';return}
+  const i=info(v);p.className='sc'+(v.lock?' lk':'');
+  p.innerHTML='<div class="isl"></div>'+(v.lock?`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="10" rx="2.5" fill="#fff"/></svg><h2>Equipo bloqueado</h2><p>${i.owed?'Debés '+money(i.owed*i.q,v.cur)+' a '+esc(S.store)+'. Pagá y pedí tu código.':'Pago recibido. Ingresá tu código.'}</p>
+   <div class="dots" role="img" aria-label="${pin.length} de 6 números">${[0,1,2,3,4,5].map(k=>`<i class="${k<pin.length?'on':''}"></i>`).join('')}</div><p role="status" style="min-height:1.5em;color:#ffb3c6">${pmsg}</p>
+   <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'x'].map(k=>k===''?'<span></span>':`<button id="k${k}" data-a="key" data-x="${k}" aria-label="${k==='x'?'Borrar':k}">${k==='x'?'←':k}</button>`).join('')}</div><p class="end" style="padding-top:12px">Las llamadas de emergencia siguen funcionando.</p>${WA}`
+  :`<img class="pl" src="logo.webp" alt="${esc(S.store)}"><h2>${esc(v.model)}</h2>${i.done?'<p class="n">Es tuyo</p><p>Terminaste de pagar. El equipo quedó liberado y ya no se puede bloquear.</p>':`<p style="margin-top:14px">Próxima cuota</p><p class="n">${money(i.q,v.cur)}</p><p>${i.late?'Venció':'Vence'} el ${fd(i.due)}</p>`}
+   <div class="bar"><i style="width:${i.n/v.weeks*100}%"></i></div><p>${i.n} de ${v.weeks} cuotas pagadas</p>
+   ${i.late?`<div class="w"><b>Tenés ${plural(i.owed,'cuota vencida','cuotas vencidas')}</b><p>${!v.ok?'Hablá con el local para ponerte al día.':i.ext?'Tenés prórroga hasta el '+fd(v.ext)+'.':i.can?'El equipo puede bloquearse en cualquier momento.':'Si no pagás, puede bloquearse desde el '+fd(add(i.due,S.grace))+'.'}</p></div>`:''}
+   ${i.done?'':`<button class="go end" id="bclaim" data-a="claim" ${v.claim?'disabled':''}>${v.claim?'Aviso enviado':'Ya pagué, avisar'}</button>`}${WA}`);
+};
+
+const jump=n=>{mark();S.off+=n;let c=0;if(S.auto)S.sales.forEach(v=>{if(info(v).can){doLock(v,'Bloqueo automático');c++}});draw();toast('Hoy es '+fd(today())+(c?'. '+plural(c,'equipo bloqueado','equipos bloqueados'):''),1)};
+const unlock=(v,t)=>{v.lock=null;v.log.push({d:today(),t});pin='';pmsg=''};
+const text=k=>{const v=cur(),i=info(v),h='Hola '+v.name.split(' ')[0]+', te escribo de '+S.store+'. ';
+  if(k==='code')return h+'Ya registramos tu pago, gracias. El código para desbloquear tu '+v.model+' es '+v.lock.code+'.';
+  if(v.lock)return h+'Tu '+v.model+' está bloqueado porque debés '+plural(i.owed,'cuota','cuotas')+' ('+money(i.owed*i.q,v.cur)+'). Apenas pagues te paso el código para desbloquearlo. Si tenés un problema para pagar, avisame y lo vemos.';
+  if(i.late)return h+'Tu cuota '+(i.n+1)+' venció el '+fd(i.due)+'. Para ponerte al día son '+money(i.owed*i.q,v.cur)+'.'+(v.ok&&!i.ext?(i.can?' Según lo que firmamos, el equipo ya puede bloquearse.':' Según lo que firmamos, el equipo puede bloquearse desde el '+fd(add(i.due,S.grace))+'.'):'')+' Si tenés un problema para pagar, avisame y lo vemos.';
+  return h+'Te recuerdo que tu cuota '+(i.n+1)+' de '+v.weeks+' vence el '+fd(i.due)+': '+money(i.q,v.cur)+'.'};
+const link=()=>{let d=(cur()?.tel||'').replace(/\D/g,'').replace(/^0/,'');if(!d.startsWith('54'))d='549'+d;$('wa').href='https://wa.me/'+d+'?text='+encodeURIComponent($('msg').value)};
+const FI=['name','tel','model','imei','cur','price','down','rate','weeks','first'];
+const read=()=>{const o={};FI.forEach(k=>o[k]=$('f-'+k).value.trim());['price','down','rate','weeks'].forEach(k=>o[k]=Number(o[k])||0);o.weeks=Math.floor(o.weeks);return o};
+const calc=()=>{const o=read();$('calc').innerHTML=o.price>o.down&&o.weeks>0?`<b style="font-size:24px">${money(quota(o),o.cur)} por semana</b><br>${plural(o.weeks,'cuota','cuotas')}, el cliente paga ${money(quota(o)*o.weeks+o.down,o.cur)} en total`:'Completá precio y semanas para ver la cuota.'};
+const openSale=v=>{edit=v?v.id:null;const o=v||{name:'',tel:'',model:'',imei:'',cur:'USD',price:'',down:0,rate:20,weeks:12,first:add(today(),7),ok:false};
+  FI.forEach(k=>{$('f-'+k).value=o[k];$('f-'+k).disabled=!!v&&v.paid.length>0&&FI.indexOf(k)>3});$('f-ok').checked=o.ok;$('dst').textContent=v?'Editar venta':'Nueva venta';$('ferr').textContent='';calc();$('dsale').showModal()};
+
+const A={
+  d1:()=>jump(1),d7:()=>jump(7),fil:x=>{F=x;draw()},view:x=>{S.view=x;draw();scrollTo(0,0)},
+  sel:x=>{S.sel=+x;S.view='sale';pin='';pmsg='';draw();if(!wide())scrollTo(0,0)},
+  new:()=>openSale(),edit:()=>openSale(cur()),
+  set:()=>{$('s-store').value=S.store;$('s-grace').value=S.grace;$('s-auto').checked=S.auto;$('dset').showModal()},
+  close:(x,b)=>b.closest('dialog').close(),
+  reset:()=>{mark();const n=S.store;S=seed();S.store=n;F='all';$('dset').close();draw();toast('Demo reiniciada',1)},
+  pay:()=>{mark();const v=cur();v.paid.push(today());v.claim=false;v.log.push({d:today(),t:'Cuota '+v.paid.length+' pagada'});const i=info(v);
+    if(!v.lock&&!i.late)v.ext=null;draw();toast(i.done?'Plan terminado':'Pago registrado',1)},
+  del:()=>{mark();S.sales=S.sales.filter(v=>v.id!==S.sel);S.sel=S.sales[0]?.id;S.view='list';draw();toast('Venta eliminada',1)},
+  ext:()=>{mark();const v=cur();v.ext=add(today(),2);unlock(v,'Prórroga de 48 h');draw();toast('Desbloqueado hasta el '+fd(v.ext),1)},
+  remote:()=>{mark();unlock(cur(),'Desbloqueado a distancia');draw();toast('Equipo desbloqueado',1)},
+  claim:()=>{cur().claim=true;draw();toast('El vendedor recibió el aviso')},
+  lock:()=>{const v=cur();$('lockt').textContent='El '+v.model+' de '+v.name+' queda sin uso hasta que se ponga al día. Las emergencias siguen disponibles.';$('lockcode').value='';$('lerr').textContent='';$('dlock').showModal()},
+  msg:x=>{$('msg').value=text(x);link();$('dmsg').showModal()},
+  copy:async()=>{try{await navigator.clipboard.writeText($('msg').value);$('bcopy').textContent='Copiado'}catch(e){$('msg').select();$('bcopy').textContent='Copialo a mano'}setTimeout(()=>$('bcopy').textContent='Copiar',2000)},
+  undo:()=>{if(prev){S=JSON.parse(prev);prev=null;$('toast').hidden=true;draw()}},
+  key:x=>{pmsg='';if(x==='x')pin=pin.slice(0,-1);else if(pin.length<6)pin+=x;
+    if(pin.length===6){const v=cur();if(pin===v.lock.code){unlock(v,'Desbloqueado con código');draw();toast('iPhone desbloqueado');return}pin='';pmsg='Código incorrecto'}phone();$('k'+x)?.focus({preventScroll:true})}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x,b)});
+$('q').oninput=draw;$('msg').oninput=link;$('fsale').oninput=calc;$('fmsg').onsubmit=e=>e.preventDefault();
+$('fsale').onsubmit=e=>{e.preventDefault();const o=read();
+  const er=!o.name?'Falta el nombre del cliente.':o.tel.replace(/\D/g,'').length<8?'Revisá el WhatsApp.':!o.model?'Falta el modelo.':o.price<=0?'Falta el precio.':o.down<0||o.down>=o.price?'La entrega tiene que ser menor al precio.':o.rate<0?'El recargo no puede ser negativo.':o.weeks<1||o.weeks>104?'Las semanas van de 1 a 104.':!o.first?'Falta la fecha de la primera cuota.':'';
+  if(er){$('ferr').textContent=er;return}
+  o.ok=$('f-ok').checked;mark();
+  if(edit)Object.assign(S.sales.find(v=>v.id===edit),o);
+  else{o.id=S.nid++;Object.assign(o,{claim:false,ext:null,lock:null,paid:[],log:[{d:today(),t:'Venta cargada'}]});S.sales.push(o);S.sel=o.id;S.view='sale';F='all'}
+  $('dsale').close();draw();toast('Venta guardada',1)};
+$('flock').onsubmit=e=>{e.preventDefault();if($('lockcode').value!==PIN){$('lerr').textContent='Código incorrecto.';return}
+  const v=cur();mark();pin='';pmsg='';doLock(v,'Equipo bloqueado');S.view='phone';$('dlock').close();draw();if(!wide())scrollTo(0,0);toast('Equipo bloqueado',1)};
+$('fset').onsubmit=e=>{e.preventDefault();S.store=$('s-store').value.trim()||'iFlow Tech';S.grace=Math.min(60,Math.max(1,Math.floor(+$('s-grace').value)||3));S.auto=$('s-auto').checked;$('dset').close();draw();toast('Ajustes guardados')};
+$('models').innerHTML=['11 64 GB','12 64 GB','12 128 GB','13 128 GB','13 Pro 128 GB','14 128 GB','14 Pro 128 GB','15 128 GB','15 Pro 128 GB','16 128 GB','16 Pro 128 GB'].map(m=>`<option value="iPhone ${m}">`).join('');
+const hot=window.claude?.hot,ids=[...FI.map(k=>'f-'+k),'s-store','s-grace','msg'];
+hot?.snapshot?.(()=>({S,F,edit,open:['dsale','dmsg','dset'].find(d=>$(d).open)||'',ok:$('f-ok').checked,auto:$('s-auto').checked,f:ids.map(i=>[i,$(i).value])}));
+const start=d=>{if(d?.S){S=d.S;F=d.F||'all'}draw();
+  if(d?.open){if(d.open==='dsale')openSale(S.sales.find(v=>v.id===d.edit));else $(d.open).showModal();d.f.forEach(([i,x])=>{if($(i))$(i).value=x});$('f-ok').checked=d.ok;$('s-auto').checked=d.auto;calc();link()}};
+draw();hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
