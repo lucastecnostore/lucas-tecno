@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iFlow Tech cuotas</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo.webp">
+<meta name="theme-color" content="#02041a">
+<link rel="apple-touch-icon" href="logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#050822);--ink:light-dark(#02041a,#eef2ff);--dim:light-dark(#4c556e,#a9b4d6);--line:light-dark(#d5dcec,#232c58);--em:#2f6bff;--emt:light-dark(#1449ea,#9dbaff);--pink:light-dark(#ffd6e0,#4a1626);--pinkt:light-dark(#8f0f35,#ffb3c6);--soft:light-dark(#eaf0ff,#0e1642);--blk:light-dark(#02041a,#eef2ff);--onblk:light-dark(#fff,#02041a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.15;font-weight:800}h3{font-size:16px;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;border:1.5px solid var(--ink);background:transparent;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.go{background:#1449ea;border-color:#1449ea;color:#fff}.kill{background:var(--blk);border-color:var(--blk);color:var(--onblk)}
+button:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 12px}
+input[type=checkbox]{width:22px;min-height:22px;height:22px;flex:none;accent-color:#1449ea}
+label{display:block;font-size:14px;font-weight:500}label>input,label>select{margin-top:4px;font-size:16px}
+.dim{color:var(--dim);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>#gate{position:fixed;inset:0;z-index:20;background:linear-gradient(200deg,#1449ea,#02041a 62%);color:#fff;display:grid;place-items:center;padding:20px;overflow:auto}#gate form{width:min(360px,100%);display:grid;gap:14px}#gate img{width:110px;height:110px;border-radius:22px}#gate input{color:#02041a;background:#fff}#gate .err{color:#ffb3c6}#gate button{background:#fff;color:#02041a;border-color:#fff}#gate[hidden]{display:none}#sync{font-size:14px}</style>
+<div id="gate"><form id="fgate"><img src="logo.webp" alt="iFlow Tech" width="110" height="110"><h1 id="gt">Cargando</h1><p id="gp"></p><div id="gf" hidden><label for="g1">Clave</label><input id="g1" type="password" autocomplete="current-password" maxlength="200"><div id="g2w" hidden style="margin-top:12px"><label for="g2">Repetí la clave</label><input id="g2" type="password" autocomplete="new-password" maxlength="200"></div></div><p class="err" id="gerr" role="alert"></p><button id="gb">Entrar</button></form></div>
+<style>
+header{background:linear-gradient(200deg,#1449ea,#02041a 62%);color:#fff;padding:20px max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;max-width:1240px;margin:auto}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.05;font-weight:800;overflow-wrap:anywhere}
+header button{border-color:#fff;color:#fff}header .new{background:#fff;color:#02041a}.br{display:flex;align-items:center;gap:12px}.br img{width:60px;height:60px;border-radius:12px;flex:none}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1240px;margin:18px auto 0}
+.kpi div{border-top:2px solid #ffffff80;padding-top:8px;font-size:14px;line-height:1.3}
+.kpi b{display:block;font-size:clamp(18px,3vw,30px);font-weight:800;line-height:1.15;margin-bottom:2px}
+</style>
+<header>
+  <div class="top"><div class="br"><img src="logo.webp" alt="" width="60" height="60"><h1 id="store"></h1></div><div class="row"><button class="new" id="bnew" data-a="new">Nueva venta</button><button id="bset" data-a="set">Ajustes</button></div></div>
+  <div class="kpi" id="kpi"></div><div style="max-width:1240px;margin:8px auto 0"><span id="sync" role="status"></span></div>
+</header>
+
+
+<style>
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 100px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+#tabs{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1.5px solid var(--ink);display:grid;grid-template-columns:repeat(2,1fr);z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+#tabs button{border:0;border-radius:0;min-height:54px}#tabs [aria-current=true]{background:var(--blk);color:var(--onblk)}
+main>section{display:none}main[data-v=list]>.l,main[data-v=sale]>.s{display:block}
+@media(min-width:1000px){main{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding-bottom:40px}main>section{display:block!important}#tabs{display:none}}
+.fil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.fil button{padding:4px 12px;font-size:14px;border-color:var(--line);font-weight:500}
+.fil [aria-pressed=true]{background:var(--blk);color:var(--onblk);border-color:var(--blk)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;text-align:left;justify-content:stretch;border:0;border-top:1.5px solid var(--line);border-radius:0;padding:12px 10px;font-weight:400}
+.it[aria-pressed=true]{background:var(--soft)}.it b{font-weight:700}.it>:nth-child(even){text-align:right}
+.tag{display:inline-block;padding:1px 8px;border-radius:4px;font-size:13px;font-weight:700;background:var(--soft);color:var(--emt)}
+.late{background:var(--pink);color:var(--pinkt)}.locked{background:var(--blk);color:var(--onblk)}
+</style>
+<main id="main" data-v="list">
+<section class="l" aria-label="Ventas">
+  <label for="q">Buscar cliente o modelo</label><input id="q" type="search" autocomplete="off">
+  <div class="fil" id="fil"></div><div id="list"></div>
+</section>
+<style>
+.big{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:end;margin:14px 0 8px}.big b{font-size:34px;font-weight:800;line-height:1}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--em)}
+.box{background:var(--soft);padding:14px;border-radius:8px;margin:16px 0}.box.late{color:var(--pinkt);background:var(--pink)}.box.locked{background:var(--blk);color:var(--onblk)}
+.box .row{margin-top:10px}.box.locked button,.box.late button{border-color:currentColor;color:inherit}.code{font-size:34px;font-weight:800;letter-spacing:.12em}
+.sch{list-style:none;margin:8px 0 20px;padding:0}.sch li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.acts>button{flex:1 1 140px}
+</style>
+<section class="s" id="sale" aria-label="Detalle de la venta"></section>
+</main>
+<nav id="tabs" aria-label="Secciones"></nav>
+
+<style>
+dialog{width:min(560px,calc(100vw - 24px));border:0;border-radius:12px;background:var(--bg);color:var(--ink);padding:20px;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#000a}dialog form{display:grid;gap:14px;margin-top:0}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+.ck{display:flex;gap:10px;align-items:flex-start}.err{color:var(--pinkt);font-weight:700;min-height:1.5em}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:var(--blk);color:var(--onblk);border-radius:8px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;z-index:9}
+#toast[hidden]{display:none}#toast button{color:inherit;border-color:currentColor;min-height:36px}
+#toast button:not([data-a]){display:none}
+</style>
+<dialog id="dsale" aria-labelledby="dst"><form id="fsale" novalidate>
+  <h2 id="dst">Nueva venta</h2>
+  <div class="two"><label>Cliente<input id="f-name" autocomplete="off"></label><label>WhatsApp<input id="f-tel" inputmode="tel" autocomplete="off" placeholder="381 555 0100"></label></div>
+  <div class="two"><label>Modelo<input id="f-model" list="models" autocomplete="off" placeholder="iPhone 13 128 GB"></label><label>Últimos 4 del IMEI<input id="f-imei" inputmode="numeric" maxlength="4" autocomplete="off"></label></div>
+  <datalist id="models"></datalist>
+  <div class="two"><label>Moneda<select id="f-cur"><option value="USD">Dólares</option><option value="ARS">Pesos</option></select></label><label>Precio<input id="f-price" type="number" min="1" inputmode="decimal"></label></div>
+  <div class="two"><label>Entrega inicial<input id="f-down" type="number" min="0" inputmode="decimal"></label><label>Recargo total %<input id="f-rate" type="number" min="0" inputmode="decimal"></label></div>
+  <div class="two"><label>Semanas<input id="f-weeks" type="number" min="1" max="104" inputmode="numeric"></label><label>Primera cuota<input id="f-first" type="date"></label></div>
+  <div class="box" style="margin:0" id="calc" aria-live="polite"></div>
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="row"><button class="go" id="fsave">Guardar venta</button><button type="button" data-a="close" id="c1">Cancelar</button></div>
+</form></dialog>
+<dialog id="dmsg" aria-labelledby="dmt"><form id="fmsg"><h2 id="dmt">Mensaje para el cliente</h2><textarea id="msg" rows="7" aria-label="Mensaje"></textarea>
+  <div class="row"><a class="btn go" id="wa" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" data-a="copy" id="bcopy">Copiar</button><button type="button" data-a="close" id="c3">Cerrar</button></div></form></dialog>
+<dialog id="dset" aria-labelledby="dse"><form id="fset"><h2 id="dse">Ajustes</h2>
+  <label>Nombre del local<input id="s-store" maxlength="40"></label>
+<div class="row"><button class="go" id="setgo">Guardar</button><button type="button" data-a="csv" id="bcsv">Descargar planilla</button><button type="button" data-a="out" id="bout">Cerrar sesión</button><button type="button" data-a="close" id="c4">Cancelar</button></div></form></dialog>
+<div id="toast" role="status" hidden><span></span><button id="undo">Deshacer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),TK='iflow-cuotas-sesion';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const par=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(s,n)=>{const d=par(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((par(a)-par(b))/864e5);
+const today=()=>iso(new Date());
+const fd=s=>par(s).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
+const money=(n,c)=>(c==='USD'?'US$\u00a0':'$\u00a0')+Math.round(n).toLocaleString('es-AR');
+const quota=v=>Math.ceil((v.price-v.down)*(1+v.rate/100)/v.weeks);
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+const wide=()=>innerWidth>=1000;
+const blank=()=>({store:'iFlow Tech',nid:1,sales:[]});
+
+let S=blank(),sel=null,view='list',F='all',prev=null,edit=null,tt=0,token='',ver=0,isNew=false,dirty=false,busy=false,timer=0;
+try{token=localStorage.getItem(TK)||''}catch(e){}
+const setTok=t=>{token=t;try{t?localStorage.setItem(TK,t):localStorage.removeItem(TK)}catch(e){}};
+const api=async(op,method='GET',body)=>{const r=await fetch('/api/'+op,{method,headers:{'content-type':'application/json',...(token?{authorization:'Bearer '+token}:{})},body:body?JSON.stringify(body):undefined});let j={};try{j=await r.json()}catch(e){}return{ok:r.ok,status:r.status,...j}};
+const sync=t=>$('sync').textContent=t;
+
+const push=async()=>{
+  clearTimeout(timer);if(busy||!dirty||!token)return;busy=true;dirty=false;sync('Guardando');
+  try{const r=await api('datos','PUT',{datos:S,version:ver});
+    if(r.ok){ver=r.version;sync('Guardado')}
+    else if(r.status===401){dirty=true;setTok('');gate('Tu sesión venció. Entrá de nuevo.')}
+    else if(r.status===409){prev=null;await pull();toast('Había cambios de otro dispositivo. Revisá y repetí el último.')}
+    else throw 0}
+  catch(e){dirty=true;sync('Sin guardar. Reintentando');timer=setTimeout(push,5000)}
+  busy=false;if(dirty&&token&&!timer)push()};
+const save=()=>{dirty=true;timer=0;draw();push()};
+const pull=async()=>{const r=await api('datos');if(r.status===401){setTok('');gate();return false}if(!r.ok)throw 0;S=r.datos||blank();ver=r.version;if(!S.sales.some(v=>v.id===sel))sel=S.sales[0]?.id??null;draw();sync(ver?'Guardado':'');return true};
+addEventListener('beforeunload',e=>{if(dirty||busy)e.preventDefault()});
+addEventListener('online',push);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&token&&!dirty&&!busy&&!document.querySelector('dialog[open]'))pull().catch(()=>{})});
+
+const gate=async msg=>{
+  $('gate').hidden=false;$('gerr').textContent='';
+  try{const r=await api('estado');if(!r.ok)throw 0;isNew=!r.creado;
+    $('gt').textContent=isNew?'Creá tu clave':'Entrar';$('gp').textContent=msg||(isNew?'Es la primera vez que se abre. Elegí una clave de 8 caracteres o más y guardala bien: solo con ella se ven tus ventas.':'');
+    $('gf').hidden=false;$('g2w').hidden=!isNew;$('g1').autocomplete=isNew?'new-password':'current-password';$('gb').textContent=isNew?'Crear y entrar':'Entrar'}
+  catch(e){$('gt').textContent='Sin conexión';$('gp').textContent='No pudimos conectar. Revisá internet.';$('gf').hidden=true;$('gb').textContent='Reintentar'}};
+$('fgate').onsubmit=async e=>{e.preventDefault();if($('gf').hidden){boot();return}
+  const c=$('g1').value;
+  if(isNew&&c.length<8){$('gerr').textContent='Usá 8 caracteres o más.';return}
+  if(isNew&&c!==$('g2').value){$('gerr').textContent='Las claves no coinciden.';return}
+  $('gb').disabled=true;
+  try{const r=await api(isNew?'crear':'entrar','POST',{clave:c});
+    if(!r.ok)$('gerr').textContent=r.error||(r.status===429?'Muchos intentos. Esperá un minuto.':'No se pudo entrar.');
+    else{setTok(r.token);$('g1').value=$('g2').value='';if(dirty){$('gate').hidden=true;push()}else if(await pull())$('gate').hidden=true}}
+  catch(e){$('gerr').textContent='No pudimos conectar. Probá de nuevo.'}
+  $('gb').disabled=false};
+const boot=async()=>{if(!token)return gate();try{if(await pull())$('gate').hidden=true}catch(e){gate()}};
+
+const cur=()=>S.sales.find(v=>v.id===sel);
+const info=v=>{const n=v.paid.length,q=quota(v),done=n>=v.weeks,due=done?null:add(v.first,7*n),late=done?0:Math.max(0,diff(today(),due));
+  const owed=late>0?Math.min(v.weeks-n,Math.floor((late-1)/7)+1):0;
+  return{n,q,done,due,late,owed,st:done?'done':late?'late':due===today()?'today':'ok',left:(v.weeks-n)*q}};
+const label=i=>i.st==='done'?'Pagado':i.st==='late'?plural(i.late,'día','días')+' de atraso':i.st==='today'?'Vence hoy':'Al día';
+const sum=f=>{const o={};S.sales.forEach(v=>{const x=f(v,info(v));if(x)o[v.cur]=(o[v.cur]||0)+x});return Object.keys(o).sort().reverse().map(c=>money(o[c],c)).join('<br>')||'US$\u00a00'};
+const mark=()=>{prev=JSON.stringify(S)};
+const toast=(t,u)=>{const b=$('undo');$('toast').firstElementChild.textContent=t;u?b.dataset.a='undo':b.removeAttribute('data-a');$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)};
+
+const draw=()=>{
+  const act=document.activeElement?.id;
+  $('store').textContent=S.store;
+  $('kpi').innerHTML=[[sum(v=>v.paid.filter(d=>{const x=diff(today(),d);return x>=0&&x<7}).length*quota(v)),'cobrado en 7 días'],[sum((v,i)=>i.owed*i.q),'atrasado'],[sum((v,i)=>i.left),'por cobrar en total']].map(k=>`<div><b>${k[0]}</b>${k[1]}</div>`).join('');
+  $('fil').innerHTML=[['all','Todas'],['today','Vencen hoy'],['late','Atrasadas'],['done','Pagadas']].map(f=>`<button id="fl-${f[0]}" data-a="fil" data-x="${f[0]}" aria-pressed="${F===f[0]}">${f[1]} ${f[0]==='all'?S.sales.length:S.sales.filter(v=>info(v).st===f[0]).length}</button>`).join('');
+  const q=$('q').value.trim().toLowerCase(),ord={late:0,today:1,ok:2,done:3};
+  const L=S.sales.filter(v=>(F==='all'||info(v).st===F)&&(v.name+' '+v.model).toLowerCase().includes(q)).sort((a,b)=>ord[info(a).st]-ord[info(b).st]||info(b).late-info(a).late);
+  $('list').innerHTML=L.map(v=>{const i=info(v);return`<button class="it" id="it-${v.id}" data-a="sel" data-x="${v.id}" aria-pressed="${v.id===sel}"><b>${esc(v.name)}</b><b>${money(i.q,v.cur)}</b><span class="dim">${esc(v.model)}, ${i.n} de ${v.weeks} cuotas</span><span><i class="tag ${i.st==='late'?'late':''}" style="font-style:normal">${label(i)}</i></span></button>`}).join('')||(S.sales.length?'<p class="dim" style="padding:20px 0">No hay ventas con ese filtro.</p>':'<div class="box"><h3>Cargá tu primera venta</h3><p>Poné el equipo, el precio y las semanas. La cuota se calcula sola.</p><div class="row"><button class="go" id="bfirst" data-a="new">Nueva venta</button></div></div>');
+  sale();$('main').dataset.v=view;
+  $('tabs').innerHTML=[['list','Ventas'],['sale','Cobrar']].map(t=>`<button id="t-${t[0]}" data-a="view" data-x="${t[0]}" aria-current="${view===t[0]}">${t[1]}</button>`).join('');
+  if(act&&$(act)&&document.activeElement?.id!==act)$(act).focus({preventScroll:true})};
+
+const sale=()=>{
+  const v=cur();if(!v){$('sale').innerHTML='<h2>Elegí una venta</h2><p class="dim">Acá vas a ver las cuotas, los pagos y los avisos.</p>';return}
+  const i=info(v);
+  $('sale').innerHTML=`<h2>${esc(v.name)}</h2><p class="dim">${esc(v.model)}, ${v.imei?'IMEI terminado en '+esc(v.imei):'IMEI sin cargar'}. ${esc(v.tel)}</p>
+  <div class="big"><span><b>${i.done?'Pagado':money(i.q,v.cur)}</b><br><span class="dim">${i.done?'Plan terminado':'cuota '+(i.n+1)+', '+(i.late?'venció':'vence')+' el '+fd(i.due)}</span></span><span class="dim">${i.done?'':'Faltan '+money(i.left,v.cur)}</span></div>
+  <div class="bar" role="img" aria-label="${i.n} de ${v.weeks} cuotas pagadas"><i style="width:${i.n/v.weeks*100}%"></i></div>
+  ${i.late?`<div class="box late"><h3>Debe ${plural(i.owed,'cuota','cuotas')}: ${money(i.owed*i.q,v.cur)}</h3></div>`:''}
+  <div class="row acts" style="margin:16px 0">${i.done?'':`<button class="go" id="bpay" data-a="pay">Registrar pago</button><button id="bmsg" data-a="msg" data-x="due">Avisar por WhatsApp</button>`}<button id="bst" data-a="msg" data-x="state">Enviar estado de cuenta</button></div>
+  <h3>Plan de cuotas</h3><ol class="sch">${Array.from({length:v.weeks},(_,k)=>{const d=add(v.first,7*k),p=v.paid[k];return`<li><b>${k+1}</b><span>${fd(d)}</span><span>${p?'Pagada el '+fd(p):d<today()?'<span class="tag late">Vencida</span>':money(i.q,v.cur)}</span></li>`}).join('')}</ol>
+  <div class="row"><button id="bedit" data-a="edit">Editar</button><button id="bdel" data-a="del">Eliminar venta</button></div>`};
+
+const text=k=>{const v=cur(),i=info(v),h='Hola '+v.name.split(' ')[0]+', te escribo de '+S.store+'. ';
+  if(k==='state')return h+'Estado de tu '+v.model+': pagaste '+i.n+' de '+v.weeks+' cuotas.'+(i.done?' Terminaste de pagarlo, ¡gracias!':' Te faltan '+money(i.left,v.cur)+'. '+(i.late?'Tenés '+plural(i.owed,'cuota vencida','cuotas vencidas')+' por '+money(i.owed*i.q,v.cur)+'.':'La próxima es de '+money(i.q,v.cur)+' y vence el '+fd(i.due)+'.'));
+  if(i.late)return h+'Tu cuota '+(i.n+1)+' venció el '+fd(i.due)+'. Para ponerte al día son '+money(i.owed*i.q,v.cur)+'. Si tenés un problema para pagar, avisame y lo vemos.';
+  return h+'Te recuerdo que tu cuota '+(i.n+1)+' de '+v.weeks+' vence el '+fd(i.due)+': '+money(i.q,v.cur)+'.'};
+const link=()=>{let d=(cur()?.tel||'').replace(/\D/g,'').replace(/^0/,'');if(!d.startsWith('54'))d='549'+d;$('wa').href='https://wa.me/'+d+'?text='+encodeURIComponent($('msg').value)};
+const FI=['name','tel','model','imei','cur','price','down','rate','weeks','first'];
+const read=()=>{const o={};FI.forEach(k=>o[k]=$('f-'+k).value.trim());['price','down','rate','weeks'].forEach(k=>o[k]=Number(o[k])||0);o.weeks=Math.floor(o.weeks);return o};
+const calc=()=>{const o=read();$('calc').innerHTML=o.price>o.down&&o.weeks>0?`<b style="font-size:24px">${money(quota(o),o.cur)} por semana</b><br>${plural(o.weeks,'cuota','cuotas')}, el cliente paga ${money(quota(o)*o.weeks+o.down,o.cur)} en total`:'Completá precio y semanas para ver la cuota.'};
+const openSale=v=>{edit=v?v.id:null;const o=v||{name:'',tel:'',model:'',imei:'',cur:'USD',price:'',down:0,rate:0,weeks:'',first:add(today(),7)};
+  FI.forEach(k=>{$('f-'+k).value=o[k];$('f-'+k).disabled=!!v&&v.paid.length>0&&FI.indexOf(k)>3});$('dst').textContent=v?'Editar venta':'Nueva venta';$('ferr').textContent='';calc();$('dsale').showModal()};
+const csv=()=>{const c=x=>{x=String(x??'');if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
+  const rows=[['Cliente','WhatsApp','Modelo','IMEI','Moneda','Precio','Entrega','Recargo %','Cuota','Semanas','Pagadas','Falta','Próximo vencimiento','Estado'],...S.sales.map(v=>{const i=info(v);return[v.name,v.tel,v.model,v.imei,v.cur,v.price,v.down,v.rate,i.q,v.weeks,i.n,i.done?0:i.left,i.due||'',label(i)]})];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv'}));a.download='ventas-iflow-'+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+
+const A={
+  fil:x=>{F=x;draw()},view:x=>{view=x;draw();scrollTo(0,0)},
+  sel:x=>{sel=+x;view='sale';draw();if(!wide())scrollTo(0,0)},
+  new:()=>openSale(),edit:()=>openSale(cur()),
+  set:()=>{$('s-store').value=S.store;$('dset').showModal()},
+  close:(x,b)=>b.closest('dialog').close(),csv,
+  out:async()=>{if(dirty||busy){toast('Esperá a que termine de guardar');return}try{await api('salir','POST',{})}catch(e){}setTok('');S=blank();ver=0;sel=null;prev=null;$('dset').close();draw();gate()},
+  pay:()=>{mark();const v=cur();v.paid.push(today());save();toast(info(v).done?'Plan terminado':'Pago registrado',1)},
+  del:()=>{mark();S.sales=S.sales.filter(v=>v.id!==sel);sel=S.sales[0]?.id??null;view='list';save();toast('Venta eliminada',1)},
+  msg:x=>{$('msg').value=text(x);link();$('dmsg').showModal()},
+  copy:async()=>{try{await navigator.clipboard.writeText($('msg').value);$('bcopy').textContent='Copiado'}catch(e){$('msg').select();$('bcopy').textContent='Copialo a mano'}setTimeout(()=>$('bcopy').textContent='Copiar',2000)},
+  undo:()=>{if(prev){S=JSON.parse(prev);prev=null;$('toast').hidden=true;save()}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.x,b)});
+$('q').oninput=draw;$('msg').oninput=link;$('fsale').oninput=calc;$('fmsg').onsubmit=e=>e.preventDefault();
+$('fsale').onsubmit=e=>{e.preventDefault();const o=read();
+  const er=!o.name?'Falta el nombre del cliente.':o.tel.replace(/\D/g,'').length<10?'Poné el WhatsApp con característica.':!o.model?'Falta el modelo.':o.price<=0?'Falta el precio.':o.down<0||o.down>=o.price?'La entrega tiene que ser menor al precio.':o.rate<0?'El recargo no puede ser negativo.':o.weeks<1||o.weeks>104?'Las semanas van de 1 a 104.':!o.first?'Falta la fecha de la primera cuota.':'';
+  if(er){$('ferr').textContent=er;return}
+  mark();if(edit!==null){const v=S.sales.find(v=>v.id===edit);if(!v){$('ferr').textContent='Esa venta ya no existe.';return}Object.assign(v,o)}
+  else{o.id=S.nid++;o.paid=[];S.sales.push(o);sel=o.id;view='sale';F='all'}
+  $('dsale').close();save();toast('Venta guardada',1)};
+$('fset').onsubmit=e=>{e.preventDefault();mark();S.store=$('s-store').value.trim()||'iFlow Tech';$('dset').close();save()};
+$('models').innerHTML=['11 64 GB','12 64 GB','12 128 GB','13 128 GB','13 Pro 128 GB','14 128 GB','14 Pro 128 GB','15 128 GB','15 Pro 128 GB','16 128 GB','16 Pro 128 GB','17 256 GB','17 Pro 256 GB'].map(m=>`<option value="iPhone ${m}">`).join('');
+draw();boot();
+}
+</script>
+</body>
+</html>
