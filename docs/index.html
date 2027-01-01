@@ -8,10 +8,10 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Lucas Tecno Store"><meta property="og:description" content="Accesorios para iPhone, smartwatch y audio. Por menor y por mayor, con pedido por WhatsApp."><meta property="og:url" content="https://lucastecnostore.github.io/lucas-tecno/"><meta property="og:image" content="https://lucastecnostore.github.io/lucas-tecno/fotos/compartir.jpg">
 <meta name="theme-color" content="#0b0a10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a10'/%3E%3Cpath d='M8 7v18h7M14 7h12M20 7v18' stroke='%238b5cff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fotos/archivo.woff2" crossorigin>
 <link rel="preload" as="image" href="fotos/msfc.webp">
 <style>
+@font-face{font-family:Archivo;src:url(fotos/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 /* Negro, blanco y violeta. Por menor = fondo blanco. Por mayor = fondo negro. Así nunca se confunden los precios. */
 :root{--nk:#0b0a10;--v:#6b2cff;--vd:#a78bff;--wa:#128c4a;--r:18px;--pad:max(16px,calc((100vw - 1240px)/2))}
 html[data-m=min]{color-scheme:light;--bg:#fff;--ink:#121118;--mut:#625f6e;--line:#e6e4ec;--card:#f5f4f8;--ac:#6b2cff;--tint:#f0eaff}
@@ -146,10 +146,10 @@ footer{background:var(--nk);color:#c9c5d6;margin-top:54px;padding-block:34px;fon
 </nav>
 <div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="st"><div class="pn" id="pn"></div></div>
 <div class="ok" id="ok" role="status"></div>
-<script src="datos/minorista.js?v=mydl6ld7"></script>
-<script src="datos/mayorista.js?v=mydl6ld7"></script>
-<script src="datos/perfumes.js?v=mydl6ld7"></script>
+<script src="datos/minorista.js?v=mydl9fhe"></script>
+<script src="datos/mayorista.js?v=mydl9fhe"></script>
+<script src="datos/perfumes.js?v=mydl9fhe"></script>
 <script>const FOTO=new Set(["a9s","aci","akc","akj","ap3","ap4","awc","bat","bms","bor","brc","brr","bull","c-cbcarga","c-cbini","c-cbmag","c-cbmay","c-cbplus","c-cbpro","c-cbs1","c-cbs2","c-cbs3","c35","c60","c60a","cabc","cabm","cap","car","circ","clr","cor","corr","cub","cubm","czc","czp","ear","ejk","f9","g9d","gam","holo","i17","imp","jbl","jug","k2c","k3","kaur","kb1","kb2","kb3","kb4","kbri","kcab","kcar","kcub","kcz","kftc","kpar","kpre","ksop","ksw","ktem","m-ad20","m-cam","m-cam17","m-ccc","m-cccmt","m-ccl","m-cml","m-cul","m-rel","m-tpr","m15","m90","mag","max","met","msc","mse","msfc","msp","msr","n_ad25","n_ad25r","n_ad35","n_ad35r","n_add","n_app2s","n_app3","n_au20","n_au45","n_bp10","n_bp20","n_bri","n_butter","n_c40","n_cab5","n_cc20","n_cl20","n_cl25a","n_cl2m","n_cl35","n_cmcc","n_com","n_corcor","n_corcorta","n_cormet","n_css","n_ctc","n_ecoap","n_ecoap4","n_ecocuero","n_epacr","n_epp","n_fap","n_fapa","n_fas","n_frosty","n_fulldiam","n_glossy","n_glow","n_gucci","n_inpods","n_jack","n_jbl760","n_leon","n_macap4","n_ms3en1","n_msco","n_msdiam","n_msmate","n_msop","n_mssoft","n_mujiedi","n_natbri","n_neon","n_pca","n_pegat","n_pin","n_poc","n_pod","n_pol","n_popbri","n_popcor","n_portac","n_rt918","n_s120","n_s25","n_s45","n_s806","n_sca","n_sco","n_scs","n_selfie","n_silap","n_snc","n_snco","n_snl","n_sol45","n_sopapa","n_sot","n_sst","n_standw","n_surt","n_tra","n_tra17","n_turbo","n_venc","n_yx36","o_jbl0","o_jbl1","o_jbl2","o_jbl3","o_jbl4","o_jbl5","p9","p9g","p_clip5","p_go4","p_go5","pf1","pf11","pf14","pf16","pf2","pf24","pf26","pf28","pf31","pf37","pf38","pf39","pf4","pf40","pf41","pf42","pf43","pf44","pf46","pf47","pf48","pf49","pf50","pf6","pf61","pf62","pf63","pf64","pf65","pf68","pf69","pf70","pf71","pf72","pf74","pf75","pf76","pf78","pf80","pf81","pf82","pf86","pf88","pf89","pf90","pf91","pf92","pf93","pf95","pf96","pf99","pro2","puf","rfc","sei","sel","sil","sop","sw","tar","tem","tven","v_blacksheep","v_ebcreate","v_ebdesign","v_elf30k","v_elf40ktrio","v_elfbc5000","v_flavorbeast","v_funky","v_iceking","v_ignite2500","v_ignitemix","v_ignitevsweet","v_lenox15","v_lenox60","v_liquido","v_lostmary5000","v_lostmarymo","v_orion","v_palette_b","v_rabbeats","v_reign_b","v_smok","ven","vent","w_gt5","w_i8","w_s7u","w_s9","w_t500","w_z66","x-ac-cable-cc","x-ac-cable-usb-light","x-ac-lens-brillo","x-ac-lens-varios","x-au-earpods-light","x-au-p9-colores","x-magsafe-17","x-silicone-case","x-silicone-colores"]);</script>
-<script src="tienda.js?v=mydl6ld7"></script>
+<script src="tienda.js?v=mydl9fhe"></script>
 </body>
 </html>
