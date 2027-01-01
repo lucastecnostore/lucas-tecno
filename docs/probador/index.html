@@ -192,7 +192,7 @@ select{width:100%;font-size:16px;min-height:48px;padding:0 14px;border-radius:12
     <ul id="lines"></ul>
     <div class="tot"><span>Este diseño</span><b id="sub">$0</b></div>
     <button type="button" class="btn b1" id="add">Agregar al pedido</button>
-    <p class="note">Silicone Case y MagSafe transparente: 2 x $10.000 · 3 x $12.000 (línea 17 y 18: 2 x $12.000 · 3 x $16.000). La promo se aplica sola en el pedido.</p>
+    <p class="note">Silicone Case y MagSafe transparente: 2 x $10.000 · 3 x $12.000 (línea 17: 2 x $12.000 · 3 x $16.000). La promo se aplica sola en el pedido.</p>
   </div>
   <div class="ped">
     <h2>Tu pedido</h2>
@@ -297,7 +297,7 @@ for(const c of CASES)if(VIEWS[c.id])c.cols=VIEWS[c.id];
 const SUP={n_glossy:['14 Pro','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','18 Pro'],n_msco:['12 / 12 Pro','13','14','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max'],n_leon:['11','12 / 12 Pro','15','15 Pro','15 Pro Max','16','16 Pro'],n_butter:['11','13','15','15 Pro','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max'],n_frosty:['11','15','15 Pro','15 Pro Max','16','17','17 Pro','17 Pro Max'],n_glow:['11','13','15','16','16 Pro','16 Pro Max','17'],n_ecocuero:['15','16','16 Pro','17','17 Pro','18 Pro','17 Pro Max','18 Pro Max'],n_fulldiam:['11','15','15 Pro Max','16','16 Pro'],n_mssoft:['13','13 Pro','13 Pro Max','14','14 Pro','14 Pro Max','15','15 Pro','15 Pro Max','16','16 Pro','16 Pro Max','17','17 Pro','17 Pro Max']};
 for(const c of CASES)if(SUP[c.id])c.m=SUP[c.id];
 const FILT=[['','Todas'],['mag','MagSafe'],['sil','Silicona'],['bri','Brillos y strass'],['dis','Diseños'],['tra','Transparentes']];
-const LINE={a:[5500,10000,12000],b:[6500,12000,16000]};
+const LINE={a:[5500,10000,12000],b:[6500,12000,16000],c:[8500,17000,25500]};/* c: Silicone línea 18, sin promo */const lk=(c,m)=>isNew(m)?(/^18/.test(m)&&c.id==='sil'?'c':'b'):'a';
 const LENS=[['Negro','#18181a'],['Plateado','#c9ccd1'],['Dorado','#d6b25e'],['Rosa','#f19ac0'],['Con brillo','#eadcf2',1]];
 const MIDS=[
 {id:'',n:'Nada'},
@@ -323,7 +323,7 @@ const M=()=>MODELS[idx(S.m)]||MODELS[17];
 const shown=()=>CASES.filter(c=>!c.off);
 const caseO=()=>CASES.find(c=>c.id===S.c&&!c.off)||CASES[0];
 const avail=(c,m)=>!c.m||c.m.includes(m);
-const cprice=(c,m)=>{const n=isNew(m);if(c.line)return LINE[n?'b':'a'][0];if(c.v)return c.v[Math.min(S.cv,c.v.length-1)][1];if(c.p17&&L17.includes(m))return c.p17;return c.p};
+const cprice=(c,m)=>{const n=isNew(m);if(c.line)return LINE[lk(c,m)][0];if(c.v)return c.v[Math.min(S.cv,c.v.length-1)][1];if(c.p17&&L17.includes(m))return c.p17;return c.p};
 
 /* ================= COLOR ================= */
 const hasV=c=>!!VIEWS[c.id];const vsrc=(c,i,t)=>`f/${t?'t-':''}${c.id}-${Math.min(i,VIEWS[c.id].length-1)}.jpg`;
@@ -610,7 +610,7 @@ const swRow=(cols,sel,k)=>`<div class="sws">${cols.map((c,i)=>`<button type="but
 let showAll=false;
 function parts(){
  const m=S.m,l=isNew(m),c=caseO(),p=[];
- if(c.id!=='none'){const pr=cprice(c,m);p.push({n:c.n+(c.cols&&c.cols.length>1&&!NC.includes(c.id)?' '+c.cols[Math.min(S.cc,c.cols.length-1)][0].toLowerCase():'')+(c.v?' ('+c.v[Math.min(S.cv,c.v.length-1)][0].toLowerCase()+')':''),p:pr,promo:c.line?(l?'b':'a'):''})}
+ if(c.id!=='none'){const pr=cprice(c,m);p.push({n:c.n+(c.cols&&c.cols.length>1&&!NC.includes(c.id)?' '+c.cols[Math.min(S.cc,c.cols.length-1)][0].toLowerCase():'')+(c.v?' ('+c.v[Math.min(S.cv,c.v.length-1)][0].toLowerCase()+')':''),p:pr,promo:c.line?lk(c,m):''})}
  if(S.lens)p.push({n:'Cubre cámaras '+LENS[S.lc][0].toLowerCase(),p:l?4500:4000});
  const mi=MIDS.find(x=>x.id===S.mid);if(mi&&mi.id)p.push({n:mi.n+' '+mi.cols[Math.min(S.mc,mi.cols.length-1)][0].toLowerCase(),p:mi.p});
  if(S.strap)p.push({n:'Strap con strass '+STRAP[S.sc][0].toLowerCase(),p:5500});
@@ -619,7 +619,7 @@ function parts(){
  return p;
 }
 const consult=p=>p.some(x=>!x.p);
-function pedTotal(){let t=0;const cnt={a:0,b:0};ped.forEach(it=>it.parts.forEach(x=>{if(x.promo)cnt[x.promo]++;else t+=x.p}));for(const k of['a','b']){const n=cnt[k],P=LINE[k];t+=Math.floor(n/3)*P[2]+(n%3?P[n%3-1]:0)}return t}
+function pedTotal(){let t=0;const cnt={a:0,b:0,c:0};ped.forEach(it=>it.parts.forEach(x=>{if(x.promo)cnt[x.promo]++;else t+=x.p}));for(const k of['a','b','c']){const n=cnt[k],P=LINE[k];t+=Math.floor(n/3)*P[2]+(n%3?P[n%3-1]:0)}return t}
 const pname=()=>{const m=M();return`iPhone ${m[0]} ${C[m[2]][S.pc][0].toLowerCase()}`};
 let last3d='';
 function render(){
@@ -686,7 +686,7 @@ function rAcc(){
  const box=$('#acl'),sc=[...box.querySelectorAll('.vars')].map(e=>e.scrollLeft);
  box.innerHTML=ACG.map(([g,t,d])=>`<div class="acg"><h3>${t}</h3><div class="cap" style="padding:0">${g==='k'?'Con '+(/^1[5-8]/.test(S.m)?'ficha C':'ficha Lightning')+' para tu iPhone '+S.m:d}</div><div class="vars">${ACC[g].map((a,i)=>`<button type="button" class="${S.ac[g]===i?'on':''}" data-ag="${g}" data-ai="${i}" aria-pressed="${S.ac[g]===i}">${a[3]?'<i>Consultame colores</i>':`<img src="${aimg(g,i,1)}" alt="" loading="lazy">`}${a[0]}<small>${money(APR[a[2]])}</small></button>`).join('')}</div></div>`).join('');
  [...box.querySelectorAll('.vars')].forEach((e,i)=>{if(sc[i])e.scrollLeft=sc[i]});
- const T=(ped.length?pedTotal():0)+parts().reduce((a,x)=>a+x.p,0),nx=T<15000?15000:30000;$('#gift').innerHTML=T>=30000?'<b>Te ganaste 2 templados de regalo.</b><div><u style="width:100%"></u></div>':T>=15000?`<b>Te ganaste un templado de regalo.</b> Con ${money(nx-T)} más, son 2.<div><u style="width:${T/nx*100}%"></u></div>`:`Te faltan <b>${money(nx-T)}</b> para llevarte un templado de regalo.<div><u style="width:${T/nx*100}%"></u></div>`}
+ const T=(ped.length?pedTotal():0)+parts().reduce((a,x)=>a+x.p,0),F=8500-T;$('#gift').innerHTML=F>0?`Los envíos son desde <b>$8.500</b>: te faltan ${money(F)}. Si retirás, no hay mínimo.`:'Tu pedido ya llega al mínimo para envío.'}
 /* combina por color: mismo tono, contraste o brillo */
 const hsl=c=>{const[r,g,b]=hex(c).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d?d/(1-Math.abs(2*l-1)):0,l]};
 let mg=0;function magic(){const c=caseO(),cc=VIEWS[c.id]?VIEWS[c.id][S.cc][1]:'#6b2cff',A=hsl(cc),st=mg++%3;
