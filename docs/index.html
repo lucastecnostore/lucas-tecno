@@ -1,852 +1,155 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-m="min">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lucas Tecno Store | Fundas y accesorios en Tucumán</title><meta name="description" content="Fundas para iPhone, templados, cargadores, auriculares, parlantes, smartwatch y perfumes árabes. Armá tu pedido y mandalo por WhatsApp. Envíos a todo el país."><meta property="og:type" content="website"><meta property="og:title" content="Lucas Tecno Store"><meta property="og:description" content="Fundas, accesorios, audio, relojes y perfumes. Armá tu pedido y mandalo por WhatsApp."><meta property="og:url" content="https://lucastecnostore.github.io/lucas-tecno/"><meta property="og:image" content="https://lucastecnostore.github.io/lucas-tecno/img/compartir.jpg"><meta name="theme-color" content="#0d0d12"><meta name="claude:search" content="Tienda online de accesorios para celular con secciones por menor, por mayor, vapers, smartwatches y perfumes. Cada sección tiene fotos, precios y un carrito que arma el pedido para enviarlo por WhatsApp.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lucas Tecno Store | Accesorios para iPhone, smartwatch y audio</title>
+<meta name="description" content="Fundas y accesorios para iPhone, smartwatch, auriculares, parlantes y perfumes. Precios por menor y por mayor. Armás tu pedido y lo mandás por WhatsApp. Envíos a todo el país.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lucas Tecno Store"><meta property="og:description" content="Accesorios para iPhone, smartwatch y audio. Por menor y por mayor, con pedido por WhatsApp."><meta property="og:url" content="https://lucastecnostore.github.io/lucas-tecno/"><meta property="og:image" content="https://lucastecnostore.github.io/lucas-tecno/fotos/compartir.jpg">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a10'/%3E%3Cpath d='M8 7v18h7M14 7h12M20 7v18' stroke='%238b5cff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="fotos/msfc.webp">
 <style>
-/* VOICE: vendedor de barrio confiable, directo, precios claros
-   IDEA: la pared de fundas de colores del local, ordenada como una góndola
-   PICTURE: collage de fotos propias de las fundas en la mano
-   COLOUR and TYPE: blanco, tinta casi negra, magenta silicona; Archivo 800 + Inter
-   LAYOUT: góndola en grilla, carrito fijo abajo, pedido final por WhatsApp */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121214,#f3f3f5);--mut:light-dark(#62626c,#a3a3ad);--line:light-dark(#e7e7ec,#26262d);--card:light-dark(#f6f6f8,#18181d);--acc:#d6195f;--acc2:light-dark(#fde7ef,#3a1424);--ok:#0a8f5a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Negro, blanco y violeta. Por menor = fondo blanco. Por mayor = fondo negro. Así nunca se confunden los precios. */
+:root{--nk:#0b0a10;--v:#6b2cff;--vd:#a78bff;--wa:#128c4a;--r:18px;--pad:max(16px,calc((100vw - 1240px)/2))}
+html[data-m=min]{color-scheme:light;--bg:#fff;--ink:#121118;--mut:#625f6e;--line:#e6e4ec;--card:#f5f4f8;--ac:#6b2cff;--tint:#f0eaff}
+html[data-m=may]{color-scheme:dark;--bg:#0b0a10;--ink:#f6f5fa;--mut:#aaa6b8;--line:#2b2838;--card:#16141e;--ac:#a78bff;--tint:#221a3d}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:90px}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-a{color:inherit}
-button,input,select,textarea{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,14px)}
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.top{display:flex;align-items:center;gap:12px;min-height:62px}
-.logo{font:800 20px Archivo,sans-serif;letter-spacing:-.02em}.logo b{color:var(--acc)}
-.top .sp{flex:1}
-.wa{display:inline-flex;align-items:center;gap:6px;background:var(--ok);color:#fff;text-decoration:none;padding:9px 14px;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center;padding-block:clamp(20px,3vw,44px)}
-.hero h1{font-size:clamp(32px,5vw,52px)}
-.try{display:inline-flex;flex-direction:column;margin-top:14px;padding:12px 18px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none;font-size:17px;min-height:48px;justify-content:center}.try small{font-weight:500;font-size:13px;opacity:.9}
-.hero p{color:var(--mut);max-width:46ch;margin:14px 0 18px}
-.promo{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;background:var(--acc);color:#fff;border-radius:18px;padding:14px 18px;max-width:440px}
-.promo strong{font:800 28px Archivo,sans-serif;white-space:nowrap}
-.promo span{font-size:14px;line-height:1.3}
-.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.collage img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block}
-.collage img:first-child{grid-row:span 2;aspect-ratio:auto;height:100%}
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-bottom:24px}
-.trust div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:14px}
-.trust b{display:block;font-size:15px}
-.bar{position:sticky;top:62px;z-index:15;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}
-.tabs button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 13px;font-weight:600;font-size:14px;min-height:40px}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.filters{display:flex;gap:8px;margin-top:8px}
-.filters input,.filters select{flex:1;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;padding:20px 0 30px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:0;padding:0;text-align:left}
-.card .ph{position:relative;aspect-ratio:1;background:var(--line)}
-.card img{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;top:8px;left:8px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px}
-.card .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
-.card h3{font-size:15px;font-weight:700;line-height:1.2}
-.card .nt{font-size:13px;color:var(--mut)}
-.pr{display:flex;gap:6px;align-items:baseline;margin-top:auto;padding-top:4px}
-.pr b{font:800 18px Archivo,sans-serif;white-space:nowrap}
-.pr s{color:var(--mut);font-size:13px;white-space:nowrap}
-.pr .cs{color:var(--acc);font-weight:600;font-size:14px}
-.ico{display:grid;place-items:center;width:100%;height:100%;font:800 clamp(17px,2.4vw,22px)/1.1 Archivo,sans-serif;color:var(--acc);background:radial-gradient(circle at 30% 25%,#fff8 0,transparent 55%),var(--acc2);text-align:center;padding:12px;text-wrap:balance}
-.sh{grid-column:1/-1;font-size:clamp(20px,3vw,26px);padding-top:14px;display:flex;align-items:baseline;gap:10px}.sh small{font:500 14px Inter,sans-serif;color:var(--mut)}
-.sh:first-child{padding-top:0}
-.vids{grid-column:1/-1;display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}.vid{flex:0 0 min(250px,68vw);margin:0;background:var(--card);border-radius:18px;overflow:hidden}.vid video,.dv video{display:block;width:100%;aspect-ratio:9/16;background:#06070d}.vid figcaption{padding:10px 12px 12px}.vid b{display:block;font:700 15px/1.25 Archivo,sans-serif}.vid small{display:block;color:var(--mut);font-size:13px}.vid .ver{padding:8px 0 0;min-height:40px}.dv{margin:4px 0 10px}.dv summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}.dv video{max-width:300px;margin:auto;border-radius:16px}.rel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rel .nt,.rel .pr s{display:none}.rel .card h3{font-size:13px}.rel .pr b{font-size:15px}
-.empty{padding:40px 0;color:var(--mut);text-align:center}
-.cartbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:30;display:none;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:14px 22px;font-weight:600;box-shadow:0 10px 30px #0004;white-space:nowrap}
-.cartbtn.on{display:flex}
-.cartbtn i{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:2px 9px;font-size:14px}
-.sheet{position:fixed;inset:0;z-index:40;display:none;background:#0008;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.pane{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px 24px}
-@media(min-width:700px){.sheet{align-items:center}.pane{border-radius:22px}}
-.pane .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.x{border:0;background:var(--card);width:44px;height:44px;border-radius:50%;font-size:20px}
-.pane .big{width:100%;aspect-ratio:1;max-height:340px;object-fit:cover;border-radius:16px;display:block;margin-bottom:12px}
-label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
-.pane select,.pane input,.pane textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:16px}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px}
-.qty output{min-width:28px;text-align:center;font-weight:700}
-.main{width:100%;margin-top:16px;border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:14px;min-height:52px;font-size:16px}
-.main.wa2{background:var(--ok)}
-.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.line img,.line .ico{width:56px;height:56px;border-radius:10px;object-fit:cover;font-size:12px}
-.line small{display:block;color:var(--mut)}
-.up{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:999px;padding:10px 14px;min-height:44px;white-space:nowrap}.up:disabled{background:var(--ok)}
-.line .rm{border:0;background:none;color:var(--acc);font-size:13px;padding:4px 0;min-height:0}
-.tot{margin-top:12px;display:grid;gap:4px}
-.tot div{display:flex;justify-content:space-between}
-.tot .g{font:800 22px Archivo,sans-serif;padding-top:6px}
-.tot .d{color:var(--ok);font-weight:600}
-.meter{margin-top:12px;background:var(--acc2);border-radius:12px;padding:10px 12px;font-size:14px}
-.meter .tr{height:8px;background:var(--line);border-radius:9px;margin-top:6px;overflow:hidden}
-.meter .tr i{display:block;height:100%;background:var(--acc);transition:width .3s}
-.opts{display:grid;gap:8px}
-.opts label{display:flex;gap:10px;align-items:flex-start;margin:0;font-weight:500;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
-.opts input{width:auto;min-height:0;margin-top:4px}
-footer{background:var(--card);padding:28px 0 40px;margin-top:10px;font-size:14px;color:var(--mut)}
-footer h3{color:var(--ink);font-size:18px;margin-bottom:8px}
-footer .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-footer a{display:block;padding:4px 0}
-@media(max-width:800px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}footer .cols{grid-template-columns:1fr}.wa span{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}.chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px}.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
-.cq{display:inline-flex;align-items:center;gap:6px;margin:6px 10px 0 0}.cq button{width:34px;height:34px;min-height:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:700}.cq output{min-width:20px;text-align:center;font-weight:700}
-.cats{padding-bottom:22px}.cats h2{font-size:clamp(20px,3vw,26px);margin-bottom:12px}#cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.cat{border:0;padding:0;text-align:left;background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.cat img{width:100%;aspect-ratio:1.35;object-fit:cover;display:block;transition:transform .35s}.cat:hover img{transform:scale(1.04)}.cat span{padding:10px 12px 12px;background:var(--card);position:relative}.cat b{display:block;font:800 17px/1.15 Archivo,sans-serif}.cat small{color:var(--mut);font-size:13px}
-.bar .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px calc(-1*max(4vw,14px)) 0;padding:0 max(4vw,14px)}.tabs::-webkit-scrollbar{display:none}.bar .filters{margin-top:0}#or{flex:0 1 150px}#mf{flex:0 1 210px}.bar{scroll-margin-top:62px}[hidden]{display:none!important}
-.ver{border:0;background:none;color:var(--acc);font:700 15px Inter,sans-serif;padding:10px 0;margin-left:auto;text-decoration:underline;text-underline-offset:3px}.vermas{grid-column:1/-1;min-height:52px;border:1px solid var(--line);background:var(--card);border-radius:14px;font-weight:700}.nota{grid-column:1/-1;color:var(--mut);margin:6px 0}.nota a{color:var(--acc)}
-.tag.no{background:#55555f}.so .ph img{filter:grayscale(1);opacity:.55}.edad{grid-column:1/-1;max-width:420px;margin:30px auto;text-align:center}.edad p{color:var(--mut)}.comp{width:100%;min-height:46px;margin-top:6px;border:0;background:none;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
-@media(min-width:801px){.grid.ini{grid-template-columns:repeat(4,minmax(0,1fr))}.bar .tabs{flex-wrap:wrap}}
-@media(max-width:800px){#cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat img{aspect-ratio:1.6}}
-@media(max-width:600px){.bar .filters{flex-wrap:nowrap}.bar .filters input{flex:1 1 40%}#mf{flex:0 1 34%}#or{flex:0 1 26%}.bar select{padding:0 6px;font-size:15px}.collage img:nth-child(n+4){display:none}.collage{grid-template-columns:2fr 1fr}.trust{gap:8px}}
+html{scroll-padding-top:130px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(74px + env(safe-area-inset-bottom));overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+h1,h2{font-stretch:115%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+a{color:inherit}img{display:block;max-width:100%;height:auto}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{padding-inline:var(--pad)}
+/* cabecera */
+header{position:sticky;top:0;z-index:30;background:var(--nk);color:#fff;border-bottom:1px solid #2b2838}
+.h1{display:flex;align-items:center;gap:14px;min-height:60px}
+.logo{font-stretch:118%;font-weight:900;font-size:17px;letter-spacing:-.01em;line-height:1;text-align:left;white-space:nowrap}.logo i{font-style:normal;color:var(--vd)}
+.sw{display:flex;margin-left:auto;background:#211e2c;border-radius:99px;padding:4px}
+.sw button{min-height:40px;padding:0 14px;border-radius:99px;font-weight:700;font-size:14px;color:#c9c5d6}
+.sw button[aria-pressed=true]{background:#fff;color:#121118}.sw button[data-modo=may][aria-pressed=true]{background:var(--v);color:#fff}
+.h2{display:flex;gap:10px;padding-bottom:10px}
+.srch{flex:1;position:relative}.srch input{width:100%;height:46px;border-radius:13px;border:1px solid #34303f;background:#1b1824;color:#fff;padding:0 14px 0 42px;font-size:16px;appearance:none}.srch input::placeholder{color:#a09bb0}
+.srch svg{position:absolute;left:13px;top:13px;width:20px;color:#a09bb0;pointer-events:none}
+.b.dsk{display:none}
+/* portada */
+.hero{background:var(--nk);color:#fff;display:grid;gap:22px;padding-block:26px 0;overflow:hidden}
+.hero h1{font-size:clamp(34px,9.4vw,68px);font-weight:850}.hero h1 em{font-style:normal;color:var(--vd)}
+.hero p{color:#c9c5d6;font-size:17px;max-width:42ch;margin:14px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;font-weight:700;background:var(--v);color:#fff;text-decoration:none;text-align:center}
+.b.o{background:transparent;border:1.5px solid #5c566d}.b.g{background:var(--wa)}.b.full{width:100%}.b.l{background:var(--card);color:var(--ink);border:1px solid var(--line)}.b[aria-disabled=true]{opacity:.45}
+.hero .im{margin-inline:calc(var(--pad)*-1);position:relative}.hero .im img{width:100%;aspect-ratio:1.15;object-fit:cover}
+.hero.may .im{display:none}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2b2838;border:1px solid #2b2838;border-radius:var(--r);overflow:hidden;margin-bottom:26px}.datos div{background:#131119;padding:14px}.datos b{display:block;font-size:20px;font-stretch:112%;line-height:1.15}.datos span{color:#aaa6b8;font-size:14px;line-height:1.3;display:block;margin-top:3px}
+/* accesos rápidos */
+.rap{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-block:22px 6px;scroll-snap-type:x proximity;scroll-padding-inline:var(--pad)}.rap::-webkit-scrollbar,.fila::-webkit-scrollbar,.sub::-webkit-scrollbar{display:none}
+.rap button{flex:0 0 78px;text-align:center;font-size:13px;font-weight:600;line-height:1.2;scroll-snap-align:start}.rap img,.rap .nf{width:78px;height:78px;border-radius:50%;object-fit:cover;background:#fff;border:1px solid var(--line);margin-bottom:7px}
+section.s{padding-top:38px}.s>.t{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:16px}.t h2{font-size:clamp(25px,5vw,36px)}.t p{color:var(--mut);margin-top:6px}
+.mas{flex:none;font-weight:700;color:var(--ac);min-height:44px;white-space:nowrap}
+/* rubros */
+.gr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:1;background:#fff;color:#fff;isolation:isolate}.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .5s}.g::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,#0b0a10e8 86%)}.g span{position:absolute;inset:auto 14px 13px}.g b{display:block;font-size:19px;line-height:1.1;font-stretch:112%;font-weight:800}.g small{color:#d5d1e0;font-size:14px}
+.g.xl{grid-column:1/-1;aspect-ratio:1.7}.g.xl b{font-size:27px}
+/* promos */
+.pm{display:grid;gap:10px}.pm>*{border-radius:var(--r);padding:20px;min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;text-decoration:none}
+.pm strong{font-size:38px;line-height:1;font-weight:850;font-stretch:115%;letter-spacing:-.03em;margin-bottom:8px}.pm p{font-size:15.5px;line-height:1.4}
+.p1{background:var(--v);color:#fff}.p2{background:var(--nk);color:#fff}.p2 strong{color:var(--vd)}.p3{background:var(--tint);color:var(--ink)}.p3 strong{color:var(--ac)}
+/* productos por menor */
+.fila{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}.fila .c{flex:0 0 min(46vw,220px);scroll-snap-align:start}
+.gd{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 12px}
+.c{display:flex;flex-direction:column;text-align:left}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;background:#fff;aspect-ratio:1;border:1px solid var(--line)}.ph img{width:100%;height:100%;object-fit:cover}
+.nf{display:grid;place-items:center;align-content:center;gap:4px;width:100%;height:100%;padding:12px;text-align:center;background:#17151f;color:#fff;font-weight:700;font-size:15px;line-height:1.2}.nf small{color:#b9b4c9;font-weight:500;font-size:13px}
+.tg{position:absolute;left:8px;top:8px;background:var(--v);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px}.tg.k{background:#0b0a10}.so .ph img{filter:grayscale(1);opacity:.5}
+.c h3{font-size:15.5px;font-weight:650;line-height:1.25;margin-top:10px}.c .n{color:var(--mut);font-size:14px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{margin-top:auto;padding-top:6px;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}.pr b{font-size:20px;font-weight:800;font-stretch:108%}.pr s{color:var(--mut);font-size:14px}.pr em{font-style:normal;color:var(--ac);font-weight:700}
+/* productos por mayor */
+.gm{display:grid;gap:10px}
+.m{display:grid;grid-template-columns:104px 1fr;gap:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:start}.m.on{border-color:var(--ac)}
+.m .ph{border:0;border-radius:12px;width:104px}.m .nf{font-size:12.5px;padding:6px;background:#221f2d}.m h3{font-size:16px;font-weight:700;line-height:1.25}.m .n{color:var(--mut);font-size:14px;line-height:1.35;margin-top:3px}
+.es{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.es span{border:1px solid var(--line);border-radius:10px;padding:4px 9px;font-size:13px;line-height:1.25;color:var(--mut)}.es b{display:block;color:var(--ink);font-size:16px;font-weight:800;white-space:nowrap}.es .ac{background:var(--v);border-color:var(--v);color:#fff}.es .ac b{color:#fff}
+.mn{color:var(--ac);font-size:13.5px;font-weight:600;margin-top:7px}
+.pie{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px}.pie .st{text-align:right;font-size:13px;color:var(--mut);line-height:1.2}.pie .st b{display:block;color:var(--ink);font-size:18px}
+.q{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q button{width:46px;height:44px;text-align:center;font-size:21px;font-weight:700}.q input,.q output{width:50px;height:44px;border:0;background:none;text-align:center;font-weight:700;font-size:16px;display:grid;place-items:center}
+.m.cb{grid-template-columns:1fr}.m.cb .ph{width:100%;aspect-ratio:1.5}.m.cb h3{font-size:20px;font-stretch:110%}.m.cb .px{font-size:30px;font-weight:850;font-stretch:112%;margin:8px 0 2px}.m.cb .px s{font-size:16px;color:var(--mut);font-weight:500}.inc{margin-top:10px;display:grid;gap:5px;font-size:14.5px}.inc li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:5px}.inc span{color:var(--mut);text-align:right}.gan{margin-top:10px;background:var(--tint);border-radius:12px;padding:10px 12px;font-size:14.5px}.gan b{color:var(--ac)}
+details.ver summary{cursor:pointer;color:var(--ac);font-weight:700;min-height:44px;display:flex;align-items:center}
+/* listado */
+.cab{padding-top:22px}.cab h1{font-size:clamp(29px,7vw,46px)}.cab p{color:var(--mut);margin-top:8px;max-width:62ch}
+.volver{color:var(--mut);font-weight:600;min-height:44px}
+.sub{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding:14px var(--pad) 10px}
+.sub button,.op button{flex:none;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px}.sub button[aria-pressed=true],.op button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.fl{display:flex;gap:8px;margin-bottom:18px}.fl select,.f select,.f input,.f textarea{width:100%;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-size:16px;color:var(--ink)}
+.cu{color:var(--mut);font-size:15px;margin-bottom:12px}.vac{text-align:center;padding:44px 0;color:var(--mut);display:grid;gap:14px;justify-items:center}
+.nota{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:22px;font-size:15px;color:var(--mut)}.nota a{color:var(--ac);font-weight:600}
+/* confianza */
+.yo{display:grid;gap:18px;background:var(--card);border-radius:24px;padding:20px}.yo .l{display:flex;gap:15px;align-items:center}.yo .l img{width:84px;height:84px;border-radius:50%;object-fit:cover}.yo h2{font-size:25px}.yo li{padding:9px 0;border-bottom:1px solid var(--line)}.yo li:last-child{border:0}
+.ref{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.ref figure{flex:0 0 210px}.ref img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}.ref figcaption{font-size:14px;color:var(--mut);margin-top:7px;line-height:1.35}
+.cm{display:grid;gap:24px}.cm h3{font-size:19px;font-stretch:110%;margin-bottom:8px}.cm li{padding:5px 0;color:var(--mut)}.cm li b{color:var(--ink)}
+.vd{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}.vd figure{flex:0 0 min(240px,66vw)}.vd video{width:100%;aspect-ratio:9/16;border-radius:var(--r);background:#000}.vd b{display:block;margin-top:9px;line-height:1.3}.vd button{color:var(--ac);font-weight:700;min-height:44px}
+footer{background:var(--nk);color:#c9c5d6;margin-top:54px;padding-block:34px;font-size:15px}footer .logo{color:#fff;font-size:21px}footer .co{display:grid;gap:24px;margin-top:20px}footer a,footer .co button{display:block;min-height:40px;padding:7px 0;color:#fff;text-decoration:none}footer small{display:block;margin-top:24px;color:#9a95aa;font-size:13.5px;line-height:1.5}
+/* barra de abajo */
+.nv{position:fixed;inset:auto 0 0;z-index:35;background:#0b0a10;color:#c9c5d6;border-top:1px solid #2b2838;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;align-items:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}.nv>*{display:grid;justify-items:center;gap:2px;font-size:12.5px;font-weight:600;min-height:54px;align-content:center;text-decoration:none;border-radius:13px}.nv svg{width:23px;height:23px}.nv .pd{margin-inline:5px;background:#211e2c;color:#fff}.nv .pd.on{background:var(--v)}.nv .pd b{font-size:15.5px;line-height:1.1}
+/* hojas */
+.sh{position:fixed;inset:0;z-index:50;background:#0b0a10a6;display:none;align-items:flex-end;justify-content:center}.sh.on{display:flex}
+.pn{background:var(--bg);color:var(--ink);width:100%;max-height:92dvh;overflow:auto;overscroll-behavior:contain;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))}html[data-m=may] .pn{border-top:1px solid #3a3549}
+.pn .hd{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:12px}.pn .hd h2{font-size:24px;padding-top:7px}.x{flex:none;width:44px;height:44px;border-radius:50%;background:var(--card);text-align:center;font-size:22px;line-height:1}
+.pz .ph{border-radius:20px}.al{display:flex;gap:8px;margin-top:8px}.al button{width:64px;height:64px;border-radius:12px;overflow:hidden;border:2px solid var(--line)}.al button[aria-pressed=true]{border-color:var(--ac)}
+.pz .pr{margin:12px 0}.pz .pr b{font-size:32px}.pz .ds{color:var(--mut);margin-top:8px}.esc{background:var(--tint);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:10px}
+.f{margin-top:14px}.f>label,.f>.lb{display:block;font-weight:650;font-size:15px;margin-bottom:6px}.f textarea{padding:11px 12px;min-height:76px}.op{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}.er{color:#d22b4b;font-weight:600;min-height:24px;margin-top:8px;font-size:15px}html[data-m=may] .er{color:#ff8fa6}
+.li{display:grid;grid-template-columns:60px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}.li .ph{width:60px;border-radius:11px}.li .nf{font-size:9px;padding:3px}.li .nf small{display:none}.li b{line-height:1.25}.li small{display:block;color:var(--mut);font-size:14px}.li .q{width:max-content;margin-top:7px}.li .q button{width:40px;height:40px}.li .q input,.li .q output{width:42px;height:40px}.li>b{white-space:nowrap}
+.tt div{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.tt{margin-top:12px}.tt .dd{color:var(--ac);font-weight:650}.tt .gg{font-size:24px;font-weight:850;font-stretch:110%;padding-top:8px}
+.me{margin:12px 0;background:var(--tint);border-radius:14px;padding:12px 14px;font-size:15px}.me i{display:block;height:8px;border-radius:9px;background:var(--line);margin-top:8px;overflow:hidden}.me i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ac);border-radius:9px}
+.ra label{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px;margin-top:8px;cursor:pointer}.ra input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--v);flex:none}.ra small{color:var(--mut);display:block}
+.ar h3{font-size:17px;margin:18px 0 4px;font-stretch:110%}.ar button{display:flex;justify-content:space-between;width:100%;min-height:46px;align-items:center;border-bottom:1px solid var(--line)}.ar small{color:var(--mut);font-size:14px}
+.ok{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:60;background:#fff;color:#121118;border-radius:99px;padding:11px 18px;font-weight:700;box-shadow:0 8px 30px #0006;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}.ok.on{opacity:1;transform:translate(-50%,0)}
+@media(min-width:640px){.gd{grid-template-columns:repeat(3,1fr)}.gr{grid-template-columns:repeat(4,1fr)}.g.xl{grid-column:span 2;aspect-ratio:auto}.pm{grid-template-columns:repeat(2,1fr)}.datos{grid-template-columns:repeat(4,1fr)}.cm{grid-template-columns:1fr 1fr}.gm{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){
+ body{padding-bottom:0}html{scroll-padding-top:90px}.nv{display:none}.b.dsk{display:inline-flex}
+ header .in{display:flex;align-items:center;gap:22px;min-height:76px}.h1{display:contents}.h2{flex:1;padding:0;order:2}.logo{order:1;font-size:20px}.sw{order:3;margin:0}.dsk{order:4;min-height:46px;white-space:nowrap}
+ .hero{grid-template-columns:1.05fr 1fr;align-items:center;padding-block:0;min-height:520px;gap:50px}.hero .tx{padding-block:50px}.hero .im{margin:0 calc(var(--pad)*-1) 0 0;align-self:stretch}.hero .im img{height:100%;aspect-ratio:auto;position:absolute;inset:0}.hero.may{grid-template-columns:1fr 1fr;min-height:360px}.datos{grid-template-columns:1fr 1fr;margin:0}
+ .rap{padding-top:30px;gap:8px}.rap button{flex:1 1 76px}.rap img,.rap .nf{margin-inline:auto}.fl select{max-width:280px}.rap img,.rap .nf{width:88px;height:88px}
+ .gd{grid-template-columns:repeat(4,1fr);gap:30px 18px}.gm{grid-template-columns:repeat(3,1fr)}.pm{grid-template-columns:1.4fr 1fr 1fr 1fr}section.s{padding-top:60px}.cm{grid-template-columns:repeat(4,1fr)}.yo{grid-template-columns:1fr 1.2fr;padding:34px}footer .co{grid-template-columns:repeat(4,1fr)}
+ .g:hover img{transform:scale(1.04)}.c:hover h3{text-decoration:underline;text-underline-offset:3px}
+ .sh{align-items:center}.pn{width:min(560px,94vw);border-radius:24px;padding:24px}.pn.an{width:min(960px,94vw)}.pz{display:grid;grid-template-columns:1fr 1fr;gap:30px}.ok{bottom:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><style>#ltnav,#ltnav *{all:revert;box-sizing:border-box}#ltnav{display:block;background:#0d0d12;border-bottom:1px solid #26263a;margin:0;padding:0;position:relative;z-index:60}#ltnav .ltnav-in{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;max-width:1200px;margin:0 auto;padding:8px 12px;overflow-x:auto;scrollbar-width:none}#ltnav .ltnav-in::-webkit-scrollbar{display:none}#ltnav .ltnav-b{flex:none;color:#ffcc00;margin-right:6px;white-space:nowrap;font:800 13px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:.3px}#ltnav a.ltnav-a{flex:none;display:inline-block;position:static;color:#d6d6e6;background:transparent;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;border:1px solid #2c2c40;font:600 14px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;width:auto;height:auto;margin:0}#ltnav a.ltnav-a.on{background:#ffcc00;color:#111;border-color:#ffcc00}</style><nav id="ltnav" aria-label="Secciones de la tienda"><div class="ltnav-in"><span class="ltnav-b">LUCAS TECNO STORE</span><a class="ltnav-a on" href="index.html">Por menor</a><a class="ltnav-a" href="mayor/index.html">Por mayor</a><a class="ltnav-a" href="vapers/index.html">Vapers</a><a class="ltnav-a" href="smartwatch/index.html">Smartwatch</a><a class="ltnav-a" href="perfumes/index.html">Perfumes</a><a class="ltnav-a" href="parlantes/index.html">Parlantes</a></div></nav>
-<header><div class="wrap top">
-  <div class="logo">Lucas <b>Tecno</b> Store</div><div class="sp"></div>
-  <a class="wa" href="https://wa.me/5493815600218" target="_blank" rel="noopener">WhatsApp <span>381 560-0218</span></a>
+<body>
+<header><div class="w in">
+ <div class="h1"><button class="logo" type="button" data-ir="" aria-label="Lucas Tecno Store, inicio">LUCAS <i>TECNO</i><br>STORE</button>
+  <div class="sw" role="group" aria-label="Tipo de compra"><button type="button" data-modo="min">Minorista</button><button type="button" data-modo="may">Mayorista</button></div></div>
+ <div class="h2"><label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca" type="search" placeholder="Buscar funda, cargador, reloj…" aria-label="Buscar productos" autocomplete="off" enterkeyhint="search"></label></div>
+ <button class="b o dsk" type="button" data-arbol>Categorías</button><button class="b dsk" type="button" data-pedido id="pdd">Mi pedido</button>
 </div></header>
-
-<main>
-<section class="wrap hero">
-  <div>
-    <h1>Fundas, accesorios, audio, relojes y perfumes al mejor precio de Tucumán</h1>
-    <p>Elegí tus productos, armá tu combo y mandame el pedido por WhatsApp. <b>Fundas y accesorios: 3 o más 5% OFF · 6 o más 8% OFF · 10 o más 10% OFF.</b></p>
-    <div class="promo"><strong>3 x $12.000</strong><span>Silicone Case y MagSafe transparente del X al 16 Pro Max: $5.500 c/u · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 c/u · 2 x $12.000 · 3 x $16.000. Mezclá modelos y colores.</span></div>
-    <a class="try" href="probador/">Probá tu funda en tu iPhone →<small>Elegí modelo, color y accesorios y mirá cómo queda</small></a>
-  </div>
-  <div class="collage">
-    <img fetchpriority="high" src="img/silicone-premium.jpg" alt="Silicone Case de colores">
-    <img src="img/magsafe-full-color.jpg" alt="Fundas MagSafe de colores">
-    <img src="img/brillo-magsafe.jpg" alt="Fundas con brillo y MagSafe">
-    <img src="img/au-pro2.jpg" alt="Auriculares inalámbricos">
-    <img src="img/sw-z66.jpg" alt="Smartwatch">
-  </div>
-</section>
-
-<section class="wrap trust">
-  <div><b>Uber Flash</b>En el día, Tucumán Capital</div>
-  <div><b>Envíos a todo el país</b>Andreani o Vía Cargo, 2 a 5 días hábiles</div>
-  <div><b>Retiro en Plazoleta Mitre</b>Con pedido confirmado</div>
-  <div><b>Pagás por transferencia</b>Alias lucastecno.25</div>
-</section>
-
-<section class="wrap cats" id="home"><h2>¿Qué estás buscando?</h2><div id="cats"></div></section>
-
-<div id="lista"></div>
-<div class="bar"><div class="wrap">
-  <div class="filters">
-    <input id="q" type="search" placeholder="Buscar: MagSafe, 20W, Yara…" aria-label="Buscar productos">
-    <select id="mf" aria-label="Filtrar por modelo"></select>
-    <select id="or" aria-label="Ordenar"><option value="">Ordenar</option><option value="min">Menor precio</option><option value="max">Mayor precio</option></select>
-  </div>
-  <div class="tabs" id="tabs"></div>
-</div></div>
-<div class="wrap"><div class="meter" id="regalo" style="margin:14px 0 0">🎁 <b>Templado de regalo</b> comprando desde $15.000 · <b>2 templados</b> desde $30.000</div>
-</div></div>
-
-<section class="wrap"><div class="grid" id="grid"></div></section>
-</main>
-
-<footer><div class="wrap cols">
-  <div><h3>Lucas Tecno Store</h3>Atiendo yo, Lucas, de Tucumán Capital. Ventas por menor y por mayor.<br>Instagram: @lucas_tecno_store<br>WhatsApp: +54 9 381 560-0218</div>
-  <div><h3>Más catálogos</h3>
-    <a href="https://lucastecnostore.github.io/lucas-tecno/smartwatch/" target="_blank" rel="noopener">Smartwatches</a>
-    <a href="perfumes/index.html">Perfumes árabes, precio por cantidad</a>
-    <a href="mayor/index.html">Fundas y accesorios por mayor</a></div>
-  <div><h3>Cómo comprar</h3>1. Agregá productos al carrito.<br>2. Elegí cómo lo recibís.<br>3. Enviá el pedido por WhatsApp y te confirmo stock y total.</div>
+<main id="vista"></main>
+<footer><div class="w">
+ <div class="logo">LUCAS <i style="font-style:normal">TECNO</i> STORE</div>
+ <div class="co">
+  <div><p>Atiendo yo, Lucas, desde Tucumán Capital. Ventas por menor y por mayor a todo el país.</p></div>
+  <div><a href="https://wa.me/5493815600218" target="_blank" rel="noopener">WhatsApp 381 560-0218</a><a href="https://instagram.com/lucas_tecno_store" target="_blank" rel="noopener">Instagram @lucas_tecno_store</a></div>
+  <div><button type="button" data-modo="min">Comprar por menor</button><button type="button" data-modo="may">Comprar por mayor</button><a href="probador/">Probador de fundas</a></div>
+  <div><a href="smartwatch/">Página de smartwatch</a><a href="perfumes/">Página de perfumes</a><a href="vapers/">Página de vapers (+18)</a></div>
+ </div>
+ <small>Precios sujetos a cambio y a stock: te confirmo antes de que pagues. Cables, cargadores, templados y fundas no tienen cambio ni garantía. Las marcas nombradas indican compatibilidad o estilo; lo que es original de la marca está marcado como Original.</small>
 </div></footer>
-
-<button class="cartbtn" id="cartbtn" type="button">Ver mi pedido <i id="cc">0</i> <span id="ct"></span></button>
-
-<div class="sheet" id="psheet" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="pane" id="ppane"></div></div>
-<div class="sheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="ctt"><div class="pane" id="cpane"></div></div>
-
-<script>
-/* =========================================================
-   PRODUCTOS DE LUCAS TECNO STORE
-   Para sumar un producto: copiá una línea parecida y cambiá:
-   id (único), cat (f fundas, c combos, u auriculares, a accesorios), sec (subtítulo),
-   n (nombre), img (nombre de la foto en /img, sin .jpg),
-   p (precio; 0 = Consultar), old (precio tachado), nt (aclaración),
-   m (modelos que pide elegir), v (opciones con su precio)
-   ========================================================= */
-const WA='5493815600218';
-// Promo por cantidad en fundas y accesorios
-const TIERS=[{min:3,off:5},{min:6,off:8},{min:10,off:10}]; // Descuento por CANTIDAD de fundas y accesorios sueltos (no aplica a combos, promo Silicone, audio, smartwatch ni vapers)
-// Promos por línea: [1 unidad, 2 unidades, 3 unidades]. Se pueden mezclar Silicone y MagSafe transparente de la misma línea
-const LINES={a:{n:'X al 16 Pro Max',p:[5500,10000,12000]},b:{n:'Línea 17 y 18',p:[6500,12000,16000]}};
-const L17=['17','17 Air','17 Pro','17 Pro Max'],L18=['18 Pro','18 Pro Max'];
-const lineOf=m=>(L18.includes(m)||L17.includes(m))?'b':'a';
-const SILC=['Negro','Blanco','Rosa','Lila','Celeste','Azul','Verde','Rojo','Amarillo','Sorprendeme'];
-const ALL=['X / XS','XR','XS Max','11','11 Pro','11 Pro Max','12 / 12 Pro','12 Pro Max','13','13 Pro','13 Pro Max','14','14 Plus','14 Pro','14 Pro Max','15','15 Plus','15 Pro','15 Pro Max','16','16 Plus','16 Pro','16 Pro Max','17','17 Air','17 Pro','17 Pro Max'];
-const from=m=>ALL.slice(ALL.indexOf(m));
-const range=(a,b)=>ALL.slice(ALL.indexOf(a),ALL.indexOf(b)+1);
-const P=[
- // cat: f=fundas, c=combos, a=accesorios. price 0 = consultar. models: null = no pide modelo
- {id:'sil',cat:'f',co:SILC,sec:'Silicone Case y MagSafe · promo',n:'Silicone Case Premium',img:'silicone-premium',alt:['silicone-case','silicone-colores'],p:5500,old:8000,tag:'3 x $12.000',nt:'X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Todos los colores',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
- {id:'msp',cat:'f',sec:'Silicone Case y MagSafe · promo',n:'MagSafe transparente',img:'magsafe-premium',alt:['magsafe-17'],p:5500,tag:'3 x $12.000',nt:'Con anillo magnético. X al 16 Pro Max: $5.500 · 2 x $10.000 · 3 x $12.000. Línea 17 y 18: $6.500 · 2 x $12.000 · 3 x $16.000. Combinala con Silicone Case en la promo',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1},
- {id:'holo',cat:'f',sec:'Fundas',n:'Holográficas con brillo',img:'holografica',p:5500,old:8500,nt:'Nuevo ingreso',m:['12 Pro Max']},
- {id:'brr',cat:'f',sec:'Fundas',n:'Con brillos reforzadas',img:'brillos-reforzadas',p:5500,old:8500,nt:'Consultá modelos',m:from('11')},
- {id:'puf',cat:'f',sec:'Fundas',n:'Estilo puffer',img:'puffer',p:6500,old:8500,nt:'Consultá modelos disponibles',m:from('11')},
- {id:'mse',cat:'f',sec:'Fundas',n:'MagSafe colores especiales',img:'magsafe-especiales',p:7000,old:9000,m:from('11')},
- {id:'msfc',cat:'f',sec:'Fundas',n:'MagSafe full color',img:'magsafe-full-color',p:7000,m:from('11')},
- {id:'tven',cat:'f',sec:'Fundas',n:'Transparente + ventosa',img:'transparente-ventosa',p:7000,old:8500,nt:'Del 11 al 16 Pro Max',m:range('11','16 Pro Max')},
- {id:'clr',cat:'f',sec:'Fundas',n:'MagSafe Clear Case',img:'clear-13pro',p:7000,nt:'Sin cubre cámara $7.000 · con cubre cámara $8.000',m:from('11'),v:[['Sin cubre cámara',7000],['Con cubre cámara',8000]]},
- {id:'met',cat:'f',sec:'Fundas',n:'MagSafe estilo metal + cubre cámaras',img:'metal-case',p:8000,old:9500,m:from('11')},
- {id:'cor',cat:'f',sec:'Fundas',n:'Silicona estilo MagSafe + correa',img:'silicona-correa',p:8000,old:9300,m:from('11')},
- {id:'sop',cat:'f',sec:'Fundas',n:'MagSafe con soporte',img:'magsafe-soporte',p:8300,old:9500,m:from('11')},
- {id:'brc',cat:'f',sec:'Fundas',n:'Con brillos + cubre cámaras',img:'brillos-cubre',p:8500,m:from('11')},
- {id:'g9d',cat:'f',sec:'Fundas',n:'Silicone Case 9D glass',img:'silicona-9d',p:8500,old:10500,nt:'Disponible en ciertos modelos',m:from('11')},
- {id:'mag',cat:'f',sec:'Fundas',n:'Magnetic especiales estilo MagSafe',img:'magnetic-especiales',p:8500,old:10500,m:from('11')},
- {id:'bms',cat:'f',sec:'Fundas',n:'Con brillo y MagSafe',img:'brillo-magsafe',p:8500,m:from('11')},
- {id:'imp',cat:'f',sec:'Fundas',n:'Importadas, modelos únicos',img:'importadas-unicas',p:8500,nt:'Diseños que no vas a ver en otro lado',m:from('11')},
- {id:'jug',cat:'f',sec:'Fundas',n:'Jugadores de fútbol',img:'jugadores',p:8500,m:['13','14','14 Pro']},
- {id:'sel',cat:'f',sec:'Fundas',n:'Selección Argentina',img:'seleccion',p:8500,old:10000,m:from('11')},
- {id:'msr',cat:'f',sec:'Fundas',n:'MagSafe colores reforzadas + cubre cámaras',img:'magsafe-reforzada-color',p:9000,m:from('11')},
- {id:'ven',cat:'f',sec:'Fundas',n:'Silicona + ventosa corazón',img:'ventosa-corazon',p:9500,m:range('17','17 Pro Max')},
- {id:'rfc',cat:'f',sec:'Fundas',n:'MagSafe reforzadas + cubre cámaras',img:'magsafe-reforzada-cubre',p:0,nt:'Del 11 al 17 Pro Max'},
- {id:'bor',cat:'f',sec:'Fundas',n:'MagSafe bordes de colores + cubre cámaras',img:'bordes-color',p:0},
- {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
- {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
- {id:'k3',cat:'c',co:SILC,sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17 y 18: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17,...L18],line:1,units:3,as:'sil'},
- {id:'kb1',cat:'c',sec:'Combos de protección',n:'Combo protección básica',img:'mw-tra',p:7500,tag:'Básico',nt:'Funda transparente anti-shock + templado clásico',m:ALL},
- {id:'kb2',cat:'c',sec:'Combos de protección',n:'Combo básico mejorado',img:'mw-tra',p:10000,old:11000,p17:11000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado clásico + cubre cámara. Línea 17: $11.000',m:ALL},
- {id:'kb3',cat:'c',sec:'Combos de protección',n:'Combo privacidad',img:'mw-tra',p:11000,old:12000,p17:12000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado antiespía + cubre cámara. Línea 17: $12.000',m:ALL},
- {id:'kb4',cat:'c',co:SILC,sec:'Combos de protección',n:'Combo Silicone completo',img:'silicone-premium',p:11500,old:12500,p17:12500,tag:'Ahorrás $1.000',nt:'Silicone Case + templado clásico + cubre cámara. Línea 17 y 18: $12.500',m:[...ALL,...L18]},
- {id:'ktem',cat:'c',sec:'Combos',n:'Funda + templado',img:'magsafe-templado',p:8500,nt:'Silicona o MagSafe transparente + templado. Antiespía: $9.500',m:ALL,v:[['Templado clásico',8500],['Templado antiespía',9500]]},
- {id:'ksop',cat:'c',sec:'Combos',n:'Funda transparente + soporte MagSafe',img:'combo-accesorios',p:7000,m:from('11')},
- {id:'kcab',cat:'c',sec:'Combos',n:'Cable + funda de silicona',img:'cable-c-lightning',p:11000,nt:'Cable C a Lightning o USB a Lightning',m:ALL,v:[['Cable C a Lightning',11000],['Cable USB a Lightning',11000]]},
- {id:'kpre',cat:'c',sec:'Combos',n:'Combo premium: cable C a C 60W + MagSafe color',img:'magsafe-full-color',p:12500,nt:'Cable mallado de 60W',m:range('15','17 Pro Max')},
- {id:'kcz',cat:'c',sec:'Combos',n:'Silicona + cabezal 20W',img:'silicona-cabezal',p:14500,m:ALL},
- {id:'kcub',cat:'c',sec:'Combos',n:'Funda + cubre cámaras',img:'combo-silicona-cubre',p:8500,old:9500,p17:10000,tag:'Ahorrás $1.000',nt:'Silicona o MagSafe transparente + cubre cámaras con brillo o de color. Línea 17: $10.000',m:from('11')},
- {id:'kftc',cat:'c',sec:'Combos',n:'Funda + templado + cubre cámaras',img:'combo-accesorios',p:11000,old:12500,p17:12500,tag:'Ahorrás $1.500',nt:'Protección completa: funda de silicona o MagSafe transparente, templado y cubre cámaras. Línea 17: $12.500',m:from('11')},
- {id:'kcar',cat:'c',sec:'Combos',n:'Cargador completo 20W + funda de silicona',img:'cargador-2en1',p:16000,old:17500,tag:'Ahorrás $1.500',nt:'Cabezal + cable + funda',m:ALL,v:[['Cable C a Lightning',16000],['Cable C a C (iPhone 15 en adelante)',16000]]},
- {id:'kpar',cat:'c',sec:'Combos',n:'Parlante estilo JBL + auriculares P9',img:'ex-go4',p:33500,old:36900,tag:'Ahorrás $3.400',nt:'Ideal para regalar',v:[['Go 4 Pro + P9',33500],['Clip 5 + P9',33500],['Go 5 + P9',33500]]},
- {id:'ksw',cat:'c',sec:'Combos',n:'Smartwatch i8 Pro Max + auriculares Inpods 12',img:'sw-i8',p:26000,old:28500,tag:'Ahorrás $2.500',nt:'El combo más pedido para regalar'},
- {id:'kaur',cat:'c',sec:'Combos',n:'Auriculares con cable + funda',img:'au-cable-iphone',p:15000,nt:'Ficha Lightning o C + silicona o MagSafe transparente',m:ALL,v:[['Ficha Lightning',15000],['Ficha C',15000]]},
- {id:'kbri',cat:'c',sec:'Combos',n:'Combo brillos protección total',img:'combo-brillos',p:18000,nt:'Funda con brillos + nice cord + templado',m:from('11')},
- {id:'k2c',cat:'c',sec:'Combos',n:'Promo amigos: 2 cargadores completos',img:'cable-cargador',p:23000,nt:'Cabezal + cable, x2'},
- // ---------- AURICULARES ----------
- {id:'pro2',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2',img:'au-pro2',p:25000,old:35000,nt:'Calidad premium'},
- {id:'ap4',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods 4ta generación',img:'au-airpods4',p:27900},
- {id:'ap3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods 3ra generación',img:'au-airpods3',p:19000,old:21000},
- {id:'bull',cat:'u',co:['Rosa','Azul'],sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth Bulltec',img:'au-bulltec',p:13000,nt:'Colores rosa y azul'},
- {id:'a9s',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth A9S Pro',img:'au-a9s',p:12000},
- {id:'gam',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares gaming',img:'au-gaming',p:12000,old:17000},
- {id:'f9',cat:'u',sec:'Auriculares inalámbricos',n:'Bulltec F9 Pro Hi-Res',img:'au-f9pro',p:0},
- {id:'m90',cat:'u',sec:'Auriculares inalámbricos',n:'Bulltec M90 Pro Hi-Res',img:'au-m90pro',p:0},
- {id:'sei',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Seisa con base de carga',img:'au-seisa',p:0},
- {id:'max',cat:'u',sec:'Auriculares de vincha',n:'AirPods Max',img:'au-max',p:41500,old:55000,nt:'Calidad premium'},
- {id:'jbl',cat:'u',sec:'Auriculares de vincha',n:'JBL ZMJ-510',img:'au-jbl',p:23000,old:30000},
- {id:'p9g',cat:'u',sec:'Auriculares de vincha',n:'P9 Edición Graffiti',img:'au-p9-graffiti',p:14900,old:21000},
- {id:'p9',cat:'u',sec:'Auriculares de vincha',n:'Auriculares P9',img:'au-p9',alt:['au-p9-colores'],p:13000,old:20000,nt:'Varios colores',v:[['Rosa',13000],['Azul',13000],['Negro',13000],['Blanco',13000],['Verde',13000]]},
- {id:'ear',cat:'u',sec:'Auriculares con cable',n:'EarPods',img:'au-earpods-c',alt:['au-earpods-light'],p:10500,old:14500,v:[['Ficha C',10500],['Ficha Lightning',10500]]},
- {id:'aci',cat:'u',sec:'Auriculares con cable',n:'Auriculares con cable para iPhone',img:'au-cable-iphone',p:10000,old:15000},
- {id:'akc',cat:'u',sec:'Auriculares con cable',n:'Samsung AKG tipo C',img:'au-akg-c',p:8900},
- {id:'akj',cat:'u',sec:'Auriculares con cable',n:'Samsung AKG jack 3.5 mm',img:'au-akg-jack',p:0},
- {id:'ejk',cat:'u',sec:'Auriculares con cable',n:'EarPods jack 3.5 mm',img:'au-earpods-jack',p:5900},
- {id:'cap',cat:'u',sec:'Para tus AirPods',n:'Cubre AirPods con diseño',img:'au-cubre-airpods',p:9500},
- // ---------- ACCESORIOS ----------
- // sec = subtítulo donde aparece. p17 = precio distinto para la línea 17
- {id:'tem',cat:'a',sec:'Templados',n:'Templado 9D clásico o antiespía',img:'ac-templado-9d',p:3000,nt:'Clásico $3.000 · antiespía $4.000',m:[...ALL,...L18],v:[['Clásico',3000],['Antiespía',4000]]},
- {id:'cub',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras',img:'ac-lens-11-17',alt:['ac-lens-brillo','ac-lens-varios'],p:4000,old:5500,p17:4500,nt:'Con brillos y de colores, del 11 al 17 Pro Max. Línea 17: $4.500',m:from('11')},
- {id:'cubm',cat:'a',sec:'Cubre cámaras',n:'Cubre cámaras completo metalizado',img:'mw-camm',p:7500,nt:'Línea 17',m:L17},
- {id:'cabc',cat:'a',sec:'Cables',n:'Cable clásico',img:'ac-cable-c-light',alt:['ac-cable-usb-light','ac-cable-cc'],p:5500,old:7500,v:[['USB-C a Lightning',5500],['USB a Lightning',5500],['USB-C a USB-C',5500]]},
- {id:'cabm',cat:'a',sec:'Cables',n:'Cable mallado de colores',img:'mw-cmcc',p:5500,nt:'Mismo precio que el clásico',v:[['USB-C a Lightning',5500],['USB a Lightning',5500],['USB-C a USB-C',5500]]},
- {id:'c60',cat:'a',sec:'Cables',n:'Cable mallado carga rápida 60W',img:'ac-cable-60w',p:6900,nt:'USB-C a USB-C, para iPhone 15 en adelante'},
- {id:'c60a',cat:'a',sec:'Cables',n:'Cable USB-C Apple 60W, 1 metro',img:'ac-cable-60w',p:7500},
- {id:'czp',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha punto',img:'ac-cabezal-punto',p:8500,old:10500},
- {id:'czc',cat:'a',sec:'Cargadores',n:'Cabezal 20W ficha cruzada',img:'ac-cabezal-20w',p:9000,old:10500},
- {id:'car',cat:'a',sec:'Cargadores',n:'Cargador 25W + cable C a Lightning',img:'cargador-2en1',p:12000,old:18000,nt:'2 en 1, caja cerrada'},
- {id:'c35',cat:'a',sec:'Cargadores',n:'Cargador completo 35W C a C',img:'ac-cargador-35w',p:14000},
- {id:'msc',cat:'a',sec:'Cargadores',n:'Cargador magnético MagSafe',img:'ac-magsafe-charger',p:14500,old:16200},
- {id:'bat',cat:'a',sec:'Cargadores',n:'Battery pack magnético 5.000 mAh',img:'ac-battery',p:19500,old:25000},
- {id:'awc',cat:'a',sec:'Cargadores',n:'Cargador magnético Apple Watch',img:'ac-watch-charger',p:18000},
- {id:'corr',cat:'a',sec:'Para tu celu',n:'Strap luxury con strass',img:'ac-strap',p:5500},
- {id:'circ',cat:'a',sec:'Para tu celu',n:'Soporte MagSafe de silicona',img:'ac-soporte-magsafe',p:2500},
- {id:'vent',cat:'a',sec:'Para tu celu',n:'Ventosa para celular',img:'ac-ventosas',p:2500,old:3500},
- {id:'aro',cat:'a',sec:'Para tu celu',n:'Aro de luz para el celu',ico:'Aro de luz',p:7000,nt:'Se pega atrás del celular'},
- {id:'tar',cat:'a',sec:'Para tu celu',n:'Tarjetero MagSafe de cuero',img:'ac-tarjetero',p:11000,nt:'Varios colores'},
- {id:'w_z66',cat:'s',sec:'Smartwatches',n:"Smartwatch Watch 8 Z66 Ultra",img:'sw-z66',p:15000,nt:'Estilo Ultra · 4 colores'},
- {id:'sw',cat:'s',sec:'Smartwatches',n:'Catálogo completo de smartwatches',img:'smartwatch',p:0,link:'https://lucastecnostore.github.io/lucas-tecno/smartwatch/',nt:'Mirá todos los modelos en el catálogo'},
- // ---------- NUEVOS (desde la web mayorista, precio sugerido) ----------
- {id:'n_msop',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Opaca de colores',img:'mw-msop',p:7000,nt:'Acabado mate con anillo MagSafe y protector de cámara.',m:from('11')},
- {id:'n_frosty',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Frosty',img:'r-frosty',fit:1,p:7000,nt:'Diseño escarchado con anillo MagSafe.',m:from('11')},
- {id:'n_glow',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glow',img:'mw-glow',p:7000,nt:'Brillos con anillo MagSafe de color.',m:from('11')},
- {id:'n_natbri',cat:'f',sec:'Fundas MagSafe',n:'MagSafe natural con brillos',img:'mw-natbri',p:7000,m:from('11')},
- {id:'n_msdiam',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Diamante',img:'r-msdiam',fit:1,p:7000,nt:'Textura diamante, colores pastel.',m:from('11')},
- {id:'n_glossy',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Glossy en caja',img:'mw-glossy',p:7000,nt:'Viene en caja, ideal para reventa.',m:from('11')},
- {id:'n_msmate',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Mate',img:'mw-msmate',p:7000,nt:'Traslúcida mate con anillo MagSafe.',m:from('11')},
- {id:'n_mssoft',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Soft Ecocuero',img:'mw-mssoft',p:8500,nt:'Ecocuero suave con anillo MagSafe. Para ciertos modelos: consultá por el tuyo.',m:from('11')},
- {id:'n_fulldiam',cat:'f',sec:'Fundas',n:'Full Diamante',img:'mw-fulldiam',p:7000,m:from('11')},
- {id:'n_butter',cat:'f',sec:'Fundas',n:'Butterfly',img:'mw-butter',p:7000,nt:'Strass con mariposa.',m:from('11')},
- {id:'n_leon',cat:'f',sec:'Fundas',n:'León Strass',img:'mw-leon',p:7000,nt:'Animal print con strass.',m:from('11')},
- {id:'n_ecocuero',cat:'f',sec:'Fundas',n:'Ecocuero con tarjetero',img:'mw-ecocuero',p:7000,nt:'Con bolsillo para tarjetas.',m:from('11')},
- {id:'n_bri',cat:'f',sec:'Fundas',n:'Con brillo y soporte',img:'r-bri',fit:1,p:11000,m:from('11')},
- {id:'n_fas',cat:'f',sec:'Fundas',n:'Fashion Case Beautiful Completa',img:'r-fas',fit:1,p:11000,m:from('11')},
- {id:'n_tra',cat:'f',sec:'Fundas',n:'Transparente clásica anti-shock',img:'mw-tra',p:4000,m:ALL},
- {id:'n_tra17',cat:'f',sec:'Fundas',n:'Transparente clásica anti-shock línea 17',img:'mw-tra17',p:4500,nt:'Para iPhone 17, 17 Pro y 17 Pro Max.',m:L17},
- {id:'n_surt',cat:'f',sec:'Fundas',n:'Fundas surtidas en oferta',img:'ex-surt',p:4000,nt:'Modelos y diseños surtidos, ideal para liquidar a buen precio.',m:ALL},
- {id:'n_fap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona para AirPods',img:'r-fap',fit:1,p:7500},
- {id:'n_silap',cat:'u',sec:'Para tus AirPods',n:'Funda de silicona AirPods Pro 2 (en cajita)',img:'r-silap',fit:1,p:9000,nt:'Colores surtidos.'},
- {id:'n_ecoap',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods Pro 2',img:'r-ecoap',fit:1,p:9500},
- {id:'n_ecoap4',cat:'u',sec:'Para tus AirPods',n:'Funda ecocuero AirPods 4',img:'ex-ecoap4',p:9500},
- {id:'n_fapa',cat:'u',sec:'Para tus AirPods',n:'Protector AirPods animado',img:'ex-fapa',p:8500},
- {id:'n_app3',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 3ra generación',img:'mw-app3',p:31000},
- {id:'n_app2s',cat:'u',sec:'Auriculares inalámbricos',n:'AirPods Pro 2 (sin funciones avanzadas)',img:'ex-app2s',p:19000},
- {id:'n_yx36',cat:'u',sec:'Auriculares inalámbricos',n:'Auricular Bluetooth YX36 gamer',img:'r-yx36',fit:1,p:20500,nt:'Estilo gamer con luces.'},
- {id:'n_epacr',cat:'u',sec:'Auriculares con cable',n:'EarPods ficha Lightning (caja acrílica)',img:'r-epacr',fit:1,p:7000},
- {id:'n_epp',cat:'u',sec:'Auriculares con cable',n:'EarPods con plug 3.5 mm',img:'r-epp',fit:1,p:6500},
- {id:'n_jack',cat:'u',sec:'Auriculares con cable',n:'Adaptador headphone jack (Tipo C a auxiliar)',img:'mw-jack',p:6500},
- {id:'n_neon',cat:'a',sec:'Templados',n:'Templado neón',img:'ex-neon',p:2500,nt:'Borde de color neón.'},
- {id:'n_cl2m',cat:'a',sec:'Cables',n:'Cable USB a Lightning 2 metros',img:'r-cl2m',fit:1,p:6500},
- {id:'n_mujiedi',cat:'a',sec:'Cables',n:'Cable USB a C Mujiedi',img:'r-mujiedi',fit:1,p:5500,nt:'Carcasa transparente.'},
- {id:'n_cmcc',cat:'a',sec:'Cables',n:'Cable mallado pastel C a C 1m',img:'mw-cmcc',p:5500,nt:'Colores surtidos.'},
- {id:'n_css',cat:'a',sec:'Cables',n:'Cable C a C Samsung carga rápida',img:'r-css',fit:1,p:7000},
- {id:'n_ad25',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C (ficha americana)',img:'r-ad25',fit:1,p:8500},
- {id:'n_ad35',cat:'a',sec:'Cargadores',n:'Cabezal 35W Tipo C Apple (ficha argentina)',img:'r-ad35',fit:1,p:9500},
- {id:'n_ad35r',cat:'a',sec:'Cargadores',n:'Cabezal Tipo C redondo',img:'r-ad35r',fit:1,p:8500},
- {id:'n_s45',cat:'a',sec:'Cargadores',n:'Cabezal Samsung 45W Super Fast',img:'ex-s45',p:10000,nt:'Carga súper rápida para Samsung'},
- {id:'n_sol45',cat:'a',sec:'Cargadores',n:'Cabezal Solma 45W PD',img:'ex-sol45',p:6500},
- {id:'n_add',cat:'a',sec:'Cargadores',n:'Cabezal 35W Dual patas rectas',img:'r-add',fit:1,p:10000},
- {id:'n_cab5',cat:'a',sec:'Cargadores',n:'Cabezal 5W entrada USB',img:'mw-cab5',p:7500},
- {id:'n_cc20',cat:'a',sec:'Cargadores',n:'Cargador completo C a C 20W',img:'r-cc20',fit:1,p:12000},
- {id:'n_cl20',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 20W',img:'mw-cl20',p:12000},
- {id:'n_cl35',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 35W (ficha argentina)',img:'r-cl35',fit:1,p:14000},
- {id:'n_ctc',cat:'a',sec:'Cargadores',n:'Cargador completo Tipo C (ficha argentina)',img:'r-ctc',fit:1,p:14000},
- {id:'n_c40',cat:'a',sec:'Cargadores',n:'Cargador completo 40W C a C',img:'mw-c40',p:14000},
- {id:'n_cl25a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 25W (ficha argentina)',img:'ex-cl25a',p:14000},
- {id:'n_ms3en1',cat:'a',sec:'Cargadores',n:'Cargador MagSafe 3 en 1',img:'r-ms3en1',fit:1,p:19000,nt:'Celular, reloj y auriculares.'},
- {id:'n_s25',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo 25W',img:'r-s25',fit:1,p:14000},
- {id:'n_s120',cat:'a',sec:'Cargadores',n:'Cargador Samsung completo C a C 120W',img:'r-s120',fit:1,p:15000},
- {id:'n_bp10',cat:'a',sec:'Cargadores',n:'Battery Pack 10.000 mAh',img:'mw-bp10',p:23500},
- {id:'n_bp20',cat:'a',sec:'Cargadores',n:'Battery Pack 20.000 mAh',img:'r-bp20',fit:1,p:29000},
- {id:'n_turbo',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Motorola TurboPower 25',img:'r-turbo',fit:1,p:7000,nt:'Entrada USB, cable V8.'},
- {id:'n_au20',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto USB-C Apple 20W',img:'r-au20',fit:1,p:13500},
- {id:'n_au45',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto Tipo C Samsung 45W',img:'r-au45',fit:1,p:14500},
- {id:'n_popcor',cat:'a',sec:'Para tu celu',n:'Popsocket corazón',img:'r-popcor',fit:1,p:4000,nt:'Colores surtidos.'},
- {id:'n_popbri',cat:'a',sec:'Para tu celu',n:'Popsocket corazón con brillo',img:'r-popbri',fit:1,p:4000},
- {id:'n_pol',cat:'a',sec:'Para tu celu',n:'Popsocket soporte liso',img:'r-pol',fit:1,p:4000},
- {id:'n_pod',cat:'a',sec:'Para tu celu',n:'Popsocket soporte diamante',img:'r-pod',fit:1,p:4000},
- {id:'n_poc',cat:'a',sec:'Para tu celu',n:'Popsocket piedra corazón',img:'r-poc',fit:1,p:4000},
- {id:'n_pegat',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa doble círculo',img:'mw-pegat',p:3000},
- {id:'n_sopapa',cat:'a',sec:'Para tu celu',n:'Pegatina ventosa rectangular con adhesivo',img:'mw-sopapa',p:3500},
- {id:'n_venc',cat:'a',sec:'Para tu celu',n:'Ventosas corazón',img:'r-venc',fit:1,p:2500},
- {id:'n_s806',cat:'a',sec:'Soportes',n:'Soporte de mesa plegable S806',img:'r-s806',fit:1,p:5000,nt:'Plegable.'},
- {id:'n_rt918',cat:'a',sec:'Soportes',n:'Soporte magnético para auto RT918',img:'r-rt918',fit:1,p:7000},
- {id:'n_standw',cat:'a',sec:'Soportes',n:'Soporte stand para smartwatch',img:'r-standw',fit:1,p:4000},
- {id:'n_sot',cat:'a',sec:'Soportes',n:'Soporte metálico para tablet',img:'r-sot',fit:1,p:45500},
- {id:'n_selfie',cat:'a',sec:'Para tu celu',n:'Mini luz selfie clip',img:'r-selfie',fit:1,p:7000},
- {id:'n_portac',cat:'a',sec:'Correas y sogas',n:'Porta celular con correa',img:'r-portac',fit:1,p:7000},
- {id:'n_corcorta',cat:'a',sec:'Correas y sogas',n:'Correa corta con brillos strass',img:'mw-corcorta',p:5500},
- {id:'n_corcor',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste corazón',img:'mw-corcor',p:9000},
- {id:'n_cormet',cat:'a',sec:'Correas y sogas',n:'Correa larga ajuste metal',img:'ex-cormet',p:8500},
- {id:'n_sco',cat:'a',sec:'Correas y sogas',n:'Soga de cordón',img:'r-sco',fit:1,p:5500},
- {id:'n_snc',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada corta',img:'mw-snc',p:5500},
- {id:'n_snl',cat:'a',sec:'Correas y sogas',n:'Soga cordón Nice reforzada larga',img:'mw-snl',p:9500},
- {id:'n_snco',cat:'a',sec:'Correas y sogas',n:'Nice cordón largo',img:'mw-snco',p:9500},
- {id:'n_sca',cat:'a',sec:'Correas y sogas',n:'Soga correa ajustable para funda',img:'r-sca',fit:1,p:7500},
- {id:'n_scs',cat:'a',sec:'Correas y sogas',n:'Soga correa larga con strass',img:'mw-scs',p:9500},
- {id:'n_sst',cat:'a',sec:'Correas y sogas',n:'Soga iPhone Strap reforzada',img:'r-sst',fit:1,p:16500},
- {id:'n_pca',cat:'a',sec:'Protectores',n:'Protector de cargador 20W',img:'r-pca',fit:1,p:7000},
- {id:'n_com',cat:'a',sec:'Protectores',n:'Protector de cable (animalitos)',img:'mw-com',p:4000},
- {id:'n_pin',cat:'a',sec:'Protectores',n:'Protector de pin de carga (C y Lightning)',img:'ex-pin',p:2500,nt:'Diseños surtidos.'},
- {id:'n_ad25r',cat:'a',sec:'Cargadores',n:'Cabezal 25W Tipo C pata redonda',img:'ex-ad25r',p:8500},
- {id:'n_cl20a',cat:'a',sec:'Cargadores',n:'Cargador completo C a Lightning 20W (ficha argentina)',ico:'Cargador completo C a Lightning 20W (ficha argentina)',p:14000},
- {id:'n_au20b',cat:'a',sec:'Cargadores para auto',n:'Cargador de auto 20W Bulltec carga rápida',ico:'Cargador de auto 20W Bulltec carga rápida',p:8500},
- {id:'n_p9pm',cat:'u',sec:'Auriculares de vincha',n:'Auricular vincha Bluetooth P9 Plus Max',ico:'Auricular vincha Bluetooth P9 Plus Max',p:14000,nt:'Nuevo ingreso'},
- {id:'n_jbl760',cat:'u',sec:'Auriculares de vincha',n:'JBL Tune 760',img:'ex-jbl760',p:24000,nt:'Vincha Bluetooth. Nuevo ingreso'},
- {id:'n_inpods',cat:'u',sec:'Auriculares inalámbricos',n:'Auriculares Bluetooth Inpods 12',img:'ex-inpods',p:12000,nt:'Colores surtidos. Nuevo ingreso'},
- {id:'n_macap4',cat:'u',sec:'Para tus AirPods',n:'Funda Macaron AirPods 4',img:'ex-macap4',p:9500,nt:'Colores pastel. Nuevo ingreso'},
- {id:'n_msco',cat:'f',sec:'Fundas MagSafe',n:'MagSafe Colors',img:'mw-msco',p:7000,nt:'Con anillo MagSafe, colores.',m:from('11')},
- {id:'n_gucci',cat:'f',sec:'Fundas',n:'Funda Gucci',img:'ex-gucci',p:7000,m:from('11')},
- {id:'p_go4',cat:'u',sec:'Parlantes portátiles',n:'Parlante estilo JBL Go 4 Pro',img:'ex-go4',p:23900,nt:'Bluetooth. No es original de JBL. Consultá colores'},
- {id:'p_clip5',cat:'u',sec:'Parlantes portátiles',n:'Parlante estilo JBL Clip 5',img:'ex-clip5',p:23900,nt:'Bluetooth. No es original de JBL. Consultá colores'},
- {id:'p_go5',cat:'u',sec:'Parlantes portátiles',n:'Parlante estilo JBL Go 5',img:'ex-go5',p:23900,nt:'Bluetooth. No es original de JBL. Consultá colores'},
- {id:'v_ignite2500',cat:'v',sec:'Vapers',n:"Ignite 2500",img:'ex-ignite2500',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_ebdesign',cat:'v',sec:'Vapers',n:"EB Design TE6000",img:'vp-ebdesign',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_lostmary5000',cat:'v',sec:'Vapers',n:"Lost Mary 5000",img:'vp-lostmary5000',p:9500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_blacksheep',cat:'v',sec:'Vapers',n:"The Black Sheep 25K",img:'ex-blacksheep',p:28000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_ebc5000',cat:'v',sec:'Vapers',n:"EBCreate BC5000",ico:"EBCreate BC5000",p:9500,nt:'Nuevo. Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_elfte5000',cat:'v',sec:'Vapers',n:"Elf Bar TE5000",ico:"Elf Bar TE5000",p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_lostmarymo',cat:'v',sec:'Vapers',n:"Lost Mary MO5000",img:'vp-lostmarymo',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_elfbc5000',cat:'v',sec:'Vapers',n:"Elf Bar BC 5000",img:'vp-elfbc5000',p:11000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_funky',cat:'v',sec:'Vapers',n:"Funky Lands",img:'vp-funky',p:11000,nt:'Última unidad. Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_orion',cat:'v',sec:'Vapers',n:"Lost Vape Orion Bar",img:'vp-orion',p:12500,nt:'Últimas 5 unidades. Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_liquido',cat:'v',sec:'Vapers',n:"Líquido Ignite 100 ml",img:'vp-liquido',p:13000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_lenox15',cat:'v',sec:'Vapers',n:"Lenox Kit 15K",img:'vp-lenox15',p:16000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_flavorbeast',cat:'v',sec:'Vapers',n:"Flavor Beast 50K",img:'vp-flavorbeast',p:24500,nt:'Últimas 5 unidades. Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_ebcreate',cat:'v',sec:'Vapers',n:"EBCreate BC Pro 40K",img:'ex-ebcreate',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_reign_b',cat:'v',sec:'Vapers',n:"Reign Bar 50K",img:'vp-reign_b',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_palette_b',cat:'v',sec:'Vapers',n:"Reign Bar Palette 50K",img:'vp-palette_b',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_lenox60',cat:'v',sec:'Vapers',n:"Lenox Kit 60K",img:'vp-lenox60',p:25000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_elf30k',cat:'v',sec:'Vapers',n:"Elf Bar TE 30K",img:'vp-elf30k',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_smok',cat:'v',sec:'Vapers',n:"Combo Smok Pen V2 Kit",img:'vp-smok',p:30000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_elf40ktrio',cat:'v',sec:'Vapers',n:"Elf Bar 40K Trio",img:'ex-elf40ktrio',p:36000,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'v_ignitevsweet',cat:'v',sec:'Vapers',n:"Ignite V-Sweet 40K",img:'vp-ignitevsweet',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_iceking',cat:'v',sec:'Vapers',n:"Elfbar Ice King 40K",img:'vp-iceking',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_ignitemix',cat:'v',sec:'Vapers',n:"Ignite Mix 40K",img:'vp-ignitemix',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_v400',cat:'v',sec:'Vapers',n:"Ignite Boost V400 40K",img:'vp-v400',p:0,so:1,nt:'Solo mayores de 18'},
- {id:'v_rabbeats',cat:'v',sec:'Vapers',n:"RabBeats RC 50K",img:'ex-rabbeats',p:36500,nt:'Solo mayores de 18. Sin garantía (uso personal). Consultá sabores'},
- {id:'w_i8',cat:'s',sec:'Smartwatches',n:"i8 Pro Max",img:'sw-i8',p:16500,nt:"El más pedido. Consultá colores"},
- {id:'w_t500',cat:'s',sec:'Smartwatches',n:"T500",img:'sw-t500',p:11500,nt:"Consultá colores"},
- {id:'w_s9',cat:'s',sec:'Smartwatches',n:"S9 Ultra blanco",img:'sw-s9',p:13000,nt:"Estilo Ultra, malla blanca"},
- {id:'w_gt5',cat:'s',sec:'Smartwatches',n:"GT5",img:'sw-gt5',p:30000,nt:"Consultá colores"},
- {id:'w_ultra3',cat:'s',sec:'Smartwatches',n:"Ultra 3 con 7 mallas",ico:"Ultra 3 con 7 mallas",p:27900,nt:"Viene con 7 mallas para combinar"},
- {id:'w_xmax',cat:'s',sec:'Smartwatches',n:"Watch X Max con 7 mallas",ico:"Watch X Max con 7 mallas",p:27900,nt:"Viene con 7 mallas para combinar"},
- {id:'w_s7u',cat:'s',sec:'Smartwatches',n:"S7 Ultra naranja",img:'sw-s7u',p:30000,nt:"Estilo Ultra, malla naranja"},
- {id:'w_gw',cat:'s',sec:'Smartwatches',n:"G-Watch estilo Ultra",ico:"G-Watch estilo Ultra",p:18000,nt:"Estilo Ultra"},
- {id:'w_lax',cat:'s',sec:'Smartwatches',n:"Laxasfit pantalla curva",ico:"Laxasfit pantalla curva",p:27000,nt:"Pantalla curva"},
- {id:'w_t900',cat:'s',sec:'Smartwatches',n:"T900 negro",ico:"T900 negro",p:20000,nt:"Malla negra"},
- {id:'w_sbr',cat:'s',sec:'Smartwatches',n:"Smart Bracelet",ico:"Smart Bracelet",p:9000,nt:"Pulsera inteligente. Negro o blanco"},
- {id:'w_sbh',cat:'s',sec:'Smartwatches',n:"Smart Bracelet Your Health Steward",ico:"Smart Bracelet Your Health Steward",p:9500,nt:"Pulsera inteligente en caja. Negro o blanco"},
- // ---------- PARLANTES JBL ORIGINALES ----------
- {id:'o_jbl0',cat:'u',sec:'Parlantes JBL originales',n:'JBL Go 4',img:'ex-ojbl0',fit:1,p:79000,tag:'Original',nt:'Ultra portátil, resistente al agua y al polvo. Consultá stock'},
- {id:'o_jbl1',cat:'u',sec:'Parlantes JBL originales',n:'JBL Flip 7',img:'ex-ojbl1',fit:1,p:199000,tag:'Original',nt:'Portátil, resistente al agua y al polvo'},
- {id:'o_jbl2',cat:'u',sec:'Parlantes JBL originales',n:'JBL PartyBox Encore',img:'ex-ojbl2',fit:1,p:669000,tag:'Original',nt:'Para fiestas, con luces y micrófonos'},
- {id:'o_jbl3',cat:'u',sec:'Parlantes JBL originales',n:'JBL PartyBox 130',img:'ex-ojbl3',fit:1,p:759000,tag:'Original',nt:'Para fiestas, con luces. 110 y 220 V'},
- {id:'o_jbl4',cat:'u',sec:'Parlantes JBL originales',n:'JBL Boombox 4',img:'ex-ojbl4',fit:1,p:899000,tag:'Original',nt:'210 W, hasta 34 h de batería, IP68'},
- {id:'o_jbl5',cat:'u',sec:'Parlantes JBL originales',n:'JBL PartyBox On The Go 2 Plus',img:'ex-ojbl5',fit:1,p:949000,tag:'Original',nt:'Para fiestas, portátil, con luces y micrófono'},
- // ---------- PERFUMES ECONÓMICOS ----------
- {id:'pe_splash',cat:'p',sec:'Perfumes económicos',n:'Body splash',ico:'Body splash',p:9500,nt:'Consultá aromas'},
- // ---------- PERFUMES ÁRABES ORIGINALES (mismo precio por unidad que la web de perfumes) ----------
- {id:'pf99',cat:'p',sec:'Perfumes árabes originales',n:'Zikrayat',img:'pf-99',fit:1,p:40000,nt:'Original'},
- {id:'pf80',cat:'p',sec:'Perfumes árabes originales',n:'Narissa for Her',img:'pf-80',fit:1,p:46000,nt:'Maison Alhambra'},
- {id:'pf48',cat:'p',sec:'Perfumes árabes originales',n:'Evolution',img:'pf-48',fit:1,p:51500,nt:'Zimaya'},
- {id:'pf78',cat:'p',sec:'Perfumes árabes originales',n:'Chant’s Tenderina',img:'pf-78',fit:1,p:51500,nt:'Maison Alhambra · 100 ml'},
- {id:'pf14',cat:'p',sec:'Perfumes árabes originales',n:'Ameerat Al Arab',img:'pf-14',fit:1,p:54500,nt:'Asdaaf · 100 ml'},
- {id:'pf44',cat:'p',sec:'Perfumes árabes originales',n:'Como Moiselle',img:'pf-44',fit:1,p:56000,nt:'Maison Alhambra'},
- {id:'pf46',cat:'p',sec:'Perfumes árabes originales',n:'Emaan',img:'pf-46',fit:1,p:56000,nt:'Lattafa'},
- {id:'pf69',cat:'p',sec:'Perfumes árabes originales',n:'Mayar',img:'pf-69',fit:1,p:58000,nt:'Lattafa'},
- {id:'pf70',cat:'p',sec:'Perfumes árabes originales',n:'Mayar Cherry',img:'pf-70',fit:1,p:59500,nt:'Lattafa'},
- {id:'pf76',cat:'p',sec:'Perfumes árabes originales',n:'Yara Tous',img:'pf-76',fit:1,p:61000,nt:'Lattafa'},
- {id:'pf89',cat:'p',sec:'Perfumes árabes originales',n:'Sakeena',so:1,img:'pf-89',fit:1,p:61000,nt:'Lattafa · 100 ml'},
- {id:'pf49',cat:'p',sec:'Perfumes árabes originales',n:'Fakhar Platin',img:'pf-49',fit:1,p:62000,nt:'Lattafa'},
- {id:'pf68',cat:'p',sec:'Perfumes árabes originales',n:'Khamrah Qahwa',img:'pf-68',fit:1,p:63500,nt:'Lattafa'},
- {id:'pf65',cat:'p',sec:'Perfumes árabes originales',n:'Gharam',img:'pf-65',fit:1,p:70500,nt:'Lattafa'},
- {id:'pf74',cat:'p',sec:'Perfumes árabes originales',n:'The Kingdom Woman',img:'pf-74',fit:1,p:71500,nt:'Lattafa'},
- {id:'pf2',cat:'p',sec:'Perfumes árabes originales',n:'9pm',so:1,img:'pf-2',fit:1,p:74000,nt:'Afnan'},
- {id:'pf1',cat:'p',sec:'Perfumes árabes originales',n:'9pm Pour Femme',img:'pf-1',fit:1,p:77000,nt:'Afnan'},
- {id:'pf43',cat:'p',sec:'Perfumes árabes originales',n:'Breeze',img:'pf-43',fit:1,p:82000,nt:'Lattafa · 100 ml'},
- {id:'pf86',cat:'p',sec:'Perfumes árabes originales',n:'Sabah Al Ward Delilah',img:'pf-86',fit:1,p:82000,nt:'Al Wataniah'},
- {id:'pf88',cat:'p',sec:'Perfumes árabes originales',n:'Sabah Al Ward Valentine',img:'pf-88',fit:1,p:82000,nt:'Al Wataniah'},
- {id:'pf75',cat:'p',sec:'Perfumes árabes originales',n:'Yara Pink',img:'pf-75',fit:1,p:86000,nt:'Lattafa'},
- {id:'pf93',cat:'p',sec:'Perfumes árabes originales',n:'Vulcan Baie',img:'pf-93',fit:1,p:88000,nt:'French Avenue'},
- {id:'pf81',cat:'p',sec:'Perfumes árabes originales',n:'Nebras',img:'pf-81',fit:1,p:96000,nt:'Lattafa'},
- {id:'pf16',cat:'p',sec:'Perfumes árabes originales',n:'Yum Yum',img:'pf-16',fit:1,p:98000,nt:'Armaf'},
- {id:'pf95',cat:'p',sec:'Perfumes árabes originales',n:'Vulcan Feu',img:'pf-95',fit:1,p:114000,nt:'French Avenue'},
- {id:'pf50',cat:'p',sec:'Perfumes árabes originales',n:'Hawas Black',img:'pf-50',fit:1,p:119500,nt:'Rasasi · 100 ml'},
- {id:'pf92',cat:'p',sec:'Perfumes árabes originales',n:'Veneno Scarlet',img:'pf-92',fit:1,p:120000,nt:'French Avenue'},
- {id:'pf26',cat:'p',sec:'Perfumes árabes originales',n:'Club de Nuit Imperiale',img:'pf-26',fit:1,p:125500,nt:'Armaf'},
- {id:'pf4',cat:'p',sec:'Perfumes árabes originales',n:'Amber Oud Aqua Dubai',img:'pf-4',fit:1,p:130000,nt:'Al Haramain'},
- {id:'pf37',cat:'p',sec:'Perfumes árabes originales',n:'Bharara Bleu',img:'pf-37',fit:1,p:131500,nt:'Bharara · 100 ml'},
- {id:'pf40',cat:'p',sec:'Perfumes árabes originales',n:'Bharara Niche Femme',img:'pf-40',fit:1,p:138500,nt:'Bharara · 100 ml'},
- {id:'pf41',cat:'p',sec:'Perfumes árabes originales',n:'Bharara Queen',img:'pf-41',fit:1,p:138500,nt:'Bharara · 100 ml'},
- {id:'pf82',cat:'p',sec:'Perfumes árabes originales',n:'Atheeri',img:'pf-82',fit:1,p:142500,nt:'Lattafa · 100 ml'},
- {id:'pf38',cat:'p',sec:'Perfumes árabes originales',n:'Bharara Goddess',img:'pf-38',fit:1,p:144000,nt:'Bharara · 100 ml'},
- {id:'pf6',cat:'p',sec:'Perfumes árabes originales',n:'Amber Oud Gold Edition',img:'pf-6',fit:1,p:154000,nt:'Al Haramain · 120 ml'},
- {id:'pf39',cat:'p',sec:'Perfumes árabes originales',n:'Bharara King',img:'pf-39',fit:1,p:157000,nt:'Bharara'},
- {id:'pf42',cat:'p',sec:'Perfumes árabes originales',n:'Bharara Scarlet',img:'pf-42',fit:1,p:168000,nt:'Bharara · 100 ml'},
- {id:'pf61',cat:'p',sec:'Perfumes árabes originales',n:'Khamrah WAHA',img:'pf-61',fit:1,p:169000,nt:'Lattafa'},
- {id:'pf96',cat:'p',sec:'Perfumes árabes originales',n:'World Cup VIP',img:'pf-96',fit:1,p:191500,nt:'Fragrance World'},
- {id:'pf11',cat:'p',sec:'Perfumes árabes originales',n:'Amber Rouge',img:'pf-11',fit:1,p:194000,nt:'Orientica'},
- {id:'pf47',cat:'p',sec:'Perfumes árabes originales',n:'Erba Pura',img:'pf-47',fit:1,p:576000,nt:'Xerjoff · 100 ml'},
- {id:'pf71',cat:'p',sec:'Perfumes árabes originales',n:'Mayar Natural Intense',img:'pf-71',fit:1,p:58000,nt:'Lattafa · Consultá stock'},
- {id:'pf64',cat:'p',sec:'Perfumes árabes originales',n:'Fakhar Silver',img:'pf-64',fit:1,p:69000,nt:'Lattafa · Consultá stock'},
- {id:'pf90',cat:'p',sec:'Perfumes árabes originales',n:'Sharaf Blend',img:'pf-90',fit:1,p:75500,nt:'Zimaya · Consultá stock'},
- {id:'pf24',cat:'p',sec:'Perfumes árabes originales',n:'Odyssey Tyrant',img:'pf-24',fit:1,p:78000,nt:'Armaf · Consultá stock'},
- {id:'pf63',cat:'p',sec:'Perfumes árabes originales',n:'Fakhar Rose',img:'pf-63',fit:1,p:86000,nt:'Lattafa · Consultá stock'},
- {id:'pf31',cat:'p',sec:'Perfumes árabes originales',n:'Club de Nuit Urban Man',img:'pf-31',fit:1,p:94000,nt:'Armaf · Consultá stock'},
- {id:'pf62',cat:'p',sec:'Perfumes árabes originales',n:'Eclaire Pistache',img:'pf-62',fit:1,p:94500,nt:'Lattafa · Consultá stock'},
- {id:'pf91',cat:'p',sec:'Perfumes árabes originales',n:'Toleen Niche Emarati',img:'pf-91',fit:1,p:101500,nt:'Lattafa · Consultá stock'},
- {id:'pf72',cat:'p',sec:'Perfumes árabes originales',n:'Musamam White Intense',img:'pf-72',fit:1,p:111000,nt:'Lattafa · Consultá stock'},
- {id:'pf28',cat:'p',sec:'Perfumes árabes originales',n:'Club de Nuit Oud',img:'pf-28',fit:1,p:132000,nt:'Armaf · Consultá stock'},
- {id:'w_su30',cat:'s',sec:'Smartwatches',n:'Smartwatch SU30',ico:'SU30',p:0}
-];
-/* Descripciones: id:[texto corto de la tarjeta, texto de la ficha] */
-const INFO={"sil":["","Suave al tacto y con buen agarre. Es la que más se vende: cubre los bordes y viene en muchos colores. Podés mezclar modelos y colores en la promo."],
-"msp":["","Transparente, para que se vea el color de tu iPhone, con anillo magnético para cargadores, tarjeteros y soportes MagSafe."],
-"holo":["Cambia de color con la luz","Acabado holográfico con brillo: cambia de color según cómo le pega la luz."],
-"brr":["Brillo y bordes reforzados","Diseño con brillos y bordes reforzados, para el que quiere que se luzca sin dejar de proteger."],
-"puf":["Acolchada, estilo campera","Textura acolchada estilo campera puffer. Es blandita y cómoda de agarrar."],
-"mse":["Colores que no son los de siempre","Con anillo magnético y colores especiales. Sirve con cargadores y accesorios MagSafe."],
-"msfc":["Color pleno con anillo magnético","Color parejo en toda la funda, con anillo magnético para cargadores y accesorios MagSafe."],
-"tven":["Se pega a espejos y vidrios","Funda transparente con ventosa: la pegás a un espejo o un vidrio liso y grabás con las manos libres. Probá que esté firme antes de soltarla."],
-"clr":["","Transparente con anillo magnético a la vista. Elegís con o sin protección para las cámaras."],
-"met":["Look metalizado y cámara protegida","Terminación estilo metal, anillo magnético y cubre cámaras incluido."],
-"cor":["Con correa para llevarla colgada","Funda de silicona con correa: la llevás en la mano o colgada y no se te cae."],
-"sop":["Se para sola para ver videos","Trae soporte incorporado: la apoyás en la mesa y ves videos o hacés videollamadas sin sostener el celular."],
-"brc":["Brillo atrás y cámara protegida","Funda con brillos y cubre cámaras incluido, para proteger también las lentes."],
-"g9d":["","Parte de atrás con acabado vidriado y bordes de silicona. Más brillante que la silicona clásica."],
-"mag":["Diseños especiales con imán","Diseños especiales con anillo magnético estilo MagSafe."],
-"bms":["Brillos más anillo magnético","Lo mejor de las dos: diseño con brillos y anillo magnético para cargadores y accesorios."],
-"imp":["","Diseños importados que entran en poca cantidad. Preguntame qué hay para tu modelo."],
-"jug":["Tu jugador en la funda","Diseños de jugadores de fútbol. Escribime cuál querés y te digo si está."],
-"sel":["Para bancar a la Scaloneta","Diseños de la Selección Argentina. Escribime el modelo y te muestro los que hay."],
-"msr":["Bordes reforzados y cámara cubierta","Colores con anillo magnético, bordes reforzados y cubre cámaras incluido."],
-"ven":["Con ventosa en forma de corazón","Silicona con ventosa corazón para pegarla a un espejo y grabar con las manos libres. Para línea 17."],
-"rfc":["","Reforzada, con anillo magnético y cubre cámaras incluido."],
-"bor":["Borde de color y cámara cubierta","Bordes de color, anillo magnético y cubre cámaras incluido. Preguntame los modelos disponibles."],
-"i17":["Diseños únicos para línea 17","Diseños importados para iPhone 17. Entran pocas unidades, preguntame cuáles hay."],
-"m15":["Para iPhone 13, 14 y 15","Funda con anillo magnético para cargadores y accesorios MagSafe."],
-"n_natbri":["Transparente, brillos y anillo magnético","Base natural con brillos y anillo magnético: se ve el color del celu y suma un detalle."],
-"n_fulldiam":["Toda con strass","Cubierta de strass, para el que quiere que brille en serio."],
-"n_bri":["Brillo y soporte en una","Con brillos y soporte incorporado para apoyarla y ver videos."],
-"n_fas":["Protección completa","Funda completa con diseño. Escribime tu modelo y te paso los colores."],
-"n_tra":["Esquinas reforzadas contra golpes","Transparente, flexible y con esquinas reforzadas que amortiguan los golpes. La opción simple y económica."],
-"ksop":["Celu protegido y con soporte","Funda transparente más soporte MagSafe para agarrar mejor el celular o apoyarlo en la mesa."],
-"kcz":["Funda nueva y cargador","Silicone Case del color que quieras más cabezal de 20W."],
-"pro2":["Con silicona, para calle y gimnasio","Entran en el oído con gomitas de silicona, que ayudan a tapar el ruido de afuera. Bluetooth, con estuche de carga. Andan con iPhone y Android. Son importados, no son originales de Apple."],
-"ap4":["Sin silicona, más livianos","Se apoyan en la oreja sin gomita: más cómodos para casa o el trabajo, y escuchás lo que pasa alrededor. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
-"ap3":["Sin silicona, el más accesible","Diseño clásico sin gomita, cómodo para usar muchas horas. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
-"n_app3":["Con silicona, el diseño más nuevo","Con gomitas de silicona y el diseño más nuevo de la línea. Bluetooth, con estuche de carga. Son importados, no son originales de Apple."],
-"n_app2s":["La versión económica de los Pro 2","Mismo formato con gomitas de silicona, sin funciones avanzadas. Para el que solo quiere escuchar música y atender llamadas. Son importados, no son originales de Apple."],
-"max":["De vincha, cubren toda la oreja","Almohadillas grandes que cubren toda la oreja y ayudan a tapar el ruido de afuera. Bluetooth. Son importados, no son originales de Apple."],
-"a9s":["Bluetooth, con estuche de carga","Inalámbricos con estuche de carga, para iPhone y Android."],
-"gam":["Para jugar y hablar en partida","Estilo gamer para jugar y chatear. Escribime si los querés para celular, compu o consola y te digo si sirven."],
-"f9":["Bluetooth con sonido Hi-Res","Inalámbricos Bulltec con estuche de carga."],
-"m90":["Bluetooth con sonido Hi-Res","Inalámbricos Bulltec con estuche de carga."],
-"sei":["Con base de carga","Inalámbricos con su base de carga: los guardás y se cargan."],
-"jbl":["De vincha","De vincha, cómodos para usar un rato largo."],
-"p9g":["P9 con diseño graffiti","Los P9 de vincha en edición graffiti. Bluetooth."],
-"p9":["","De vincha, Bluetooth. Livianos y con varios colores para elegir."],
-"ear":["Con cable, sin batería que cargar","Con cable: los enchufás y andan, sin cargar batería. Fijate la ficha de tu celular antes de elegir."],
-"aci":["Con cable, sin batería que cargar","Con cable y control para volumen y llamadas. Decime tu modelo y te doy la ficha correcta."],
-"akc":["Con cable, ficha USB-C","Auriculares con cable, para celulares con entrada USB-C."],
-"akj":["Con cable, plug de 3,5 mm","Auriculares con cable, para celulares, compus y equipos con entrada de 3,5 mm."],
-"ejk":["Con cable, plug de 3,5 mm","Para celulares, compus y equipos con entrada de 3,5 mm."],
-"n_epacr":["Con cable, para iPhone 14 y anteriores","Ficha Lightning: para iPhone 14 y anteriores. Vienen en caja acrílica para guardarlos sin que se enreden."],
-"n_epp":["Con cable, plug de 3,5 mm","Para celulares, compus y equipos con entrada de 3,5 mm."],
-"n_jack":["Usá auriculares con cable en USB-C","Conectás auriculares o el auxiliar del auto (3,5 mm) a un celular con entrada USB-C."],
-"cap":["Con diseños para elegir","Protege el estuche de golpes y rayones. Decime qué AirPods tenés."],
-"n_fap":["Protege el estuche de golpes","Silicona blanda que protege el estuche de golpes y rayones. Decime qué AirPods tenés."],
-"n_silap":["","Silicona blanda que protege el estuche de golpes y rayones. Viene en cajita, lista para regalar."],
-"n_ecoap":["Estuche con look de cuero","Ecocuero que protege el estuche de rayones y le da otra presencia."],
-"n_ecoap4":["Estuche con look de cuero","Ecocuero que protege el estuche de rayones y le da otra presencia."],
-"n_fapa":["Personajes y diseños divertidos","Protector de silicona con diseños animados. Preguntame cuáles hay."],
-"tem":["","Cubre el frente completo. El antiespía oscurece la pantalla para el que mira de costado. Decime tu modelo y listo."],
-"cub":["","Protege los vidrios de las cámaras, que son lo primero que toca la mesa cuando apoyás el celular."],
-"cabc":["El de todos los días","Para cargar y pasar datos. Decime tu modelo y te doy la ficha correcta: Lightning hasta el iPhone 14, USB-C desde el 15."],
-"cabm":["","Forrado en tela, no se enreda y resiste mejor los tirones que el liso."],
-"c60":["","Forrado en tela y con carga de hasta 60W. Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
-"c60a":["USB-C a USB-C, 1 metro","Carga de hasta 60W. Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
-"n_cl2m":["2 metros: cargá sin pegarte al enchufe","Ficha Lightning: para iPhone 14 y anteriores. De 2 metros, ideal para la cama o el sillón."],
-"n_css":["USB-C a USB-C, para Samsung","Para celulares con entrada USB-C."],
-"czp":["Entrada USB-C, 20W","Para iPhone y Android, con cable de salida USB-C. No incluye cable."],
-"czc":["Entrada USB-C, 20W","Para iPhone y Android, con cable de salida USB-C. No incluye cable."],
-"n_ad25":["Entrada USB-C, 25W","Ficha americana. No incluye cable."],
-"n_ad25r":["Entrada USB-C, 25W","Pata redonda. No incluye cable."],
-"n_ad35":["Entrada USB-C, 35W","Ficha argentina: lo enchufás directo, sin adaptador. No incluye cable."],
-"n_ad35r":["Entrada USB-C, pata redonda","No incluye cable."],
-"n_add":["Dos salidas: cargá 2 equipos","Dos salidas USB-C para cargar dos equipos a la vez; la potencia se reparte. No incluye cable."],
-"n_sol45":["45W, entrada USB-C","Carga con Power Delivery. No incluye cable."],
-"n_s45":["","Para Samsung compatibles con carga de 45W; en otros equipos carga a la velocidad que soporten."],
-"n_cab5":["El cuadradito clásico USB","Entrada USB común, para cables de los de siempre. Carga estándar, buena para dejarlo de noche."],
-"car":["","Cabezal y cable en la misma caja. Ficha Lightning: para iPhone 14 y anteriores."],
-"c35":["Cabezal 35W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
-"n_cc20":["Cabezal 20W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
-"n_c40":["Cabezal 40W + cable C a C","Ficha USB-C: para iPhone 15 en adelante, Android y tablets."],
-"n_cl20":["Cabezal 20W + cable a Lightning","Ficha Lightning: para iPhone 14 y anteriores."],
-"n_cl20a":["Cabezal 20W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
-"n_cl25a":["Cabezal 25W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
-"n_cl35":["Cabezal 35W + cable, ficha argentina","Ficha Lightning: para iPhone 14 y anteriores. Lo enchufás directo, sin adaptador."],
-"n_ctc":["Cabezal + cable, ficha argentina","Ficha USB-C: para iPhone 15 en adelante, Android y tablets. Lo enchufás directo, sin adaptador."],
-"n_s25":["Cabezal 25W + cable","Para Samsung y celulares con entrada USB-C."],
-"n_s120":["Cabezal + cable C a C","Para celulares con entrada USB-C. Cada equipo carga a la velocidad que soporte."],
-"msc":["Se pega solo atrás del iPhone","Lo apoyás y se acomoda solo con el imán. Para iPhone 12 en adelante o con funda con anillo magnético. Si usás funda, tiene que ser MagSafe."],
-"bat":["Batería extra sin cables","Se pega atrás del iPhone con imán y carga mientras lo usás. Para iPhone 12 en adelante, con funda MagSafe o sin funda."],
-"n_bp10":["Batería extra de 10.000 mAh","Batería portátil para llegar al final del día. Escribime tu modelo y te digo si carga por imán o por cable."],
-"n_bp20":["Batería extra de 20.000 mAh","La de mayor capacidad, para viajes o días largos afuera. Pesa más que la de 10.000."],
-"awc":["Para cargar tu Apple Watch","Cargador magnético para Apple Watch. Si tu reloj es de otra marca, preguntame antes."],
-"n_ms3en1":["","Cargás celular, reloj y auriculares en un solo lugar, con un solo enchufe. Para iPhone 12 en adelante."],
-"n_au20":["Cargá en el auto, 20W","Va al encendedor del auto. Entrada USB-C."],
-"n_au20b":["Cargá en el auto, 20W","Va al encendedor del auto."],
-"n_au45":["Cargá en el auto, 45W","Va al encendedor del auto. Entrada USB-C."],
-"n_turbo":["","Va al encendedor del auto. El cable V8 es micro USB, para celulares con esa entrada."],
-"corr":["Correa con brillos para la funda","Se engancha a la funda y la llevás en la muñeca. Queda linda y evita caídas."],
-"circ":["Agarre magnético de silicona","Se pega por imán a la funda MagSafe y te da mejor agarre."],
-"vent":["Pegá el celu y grabá sin manos","Se pega atrás de la funda y se adhiere a espejos y vidrios lisos. Probá que esté firme antes de soltarlo."],
-"tar":["","Se pega por imán y llevás la SUBE, el DNI y una tarjeta sin billetera. Para iPhone 12 en adelante o funda MagSafe."],
-"n_popbri":["Agarre y soporte, con brillo","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
-"n_popcor":["","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
-"n_pol":["Agarre y soporte, liso","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
-"n_pod":["Agarre y soporte, estilo diamante","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
-"n_poc":["Agarre y soporte, corazón de piedras","Se pega a la funda: te da agarre y lo usás de soporte para ver videos."],
-"n_pegat":["Doble ventosa para grabar","Se pega a la funda y se adhiere a espejos y vidrios lisos."],
-"n_sopapa":["Ventosa con adhesivo","Se pega a la funda y se adhiere a espejos y vidrios lisos."],
-"n_venc":["Ventosas en forma de corazón","Se pegan a la funda y se adhieren a espejos y vidrios lisos."],
-"n_rt918":["El celu a la vista mientras manejás","Sostiene el celular con imán para usar el GPS sin tenerlo en la mano."],
-"n_standw":["Cargá el reloj parado","Base para apoyar el reloj mientras carga."],
-"n_sot":["Metálico, para tablet","Base metálica para apoyar la tablet y ver videos o trabajar."],
-"n_selfie":["Luz para fotos y videos","Se engancha al celular con un clip y suma luz para selfies y videos de noche."],
-"n_portac":["Llevá el celu colgado","Porta celular con correa: manos libres y todo a mano."],
-"n_corcorta":["Para la muñeca, con strass","Se engancha a la funda y la llevás en la muñeca."],
-"n_corcor":["Para colgar, ajuste corazón","Larga, para llevar el celular colgado. Se ajusta con una traba corazón."],
-"n_cormet":["Para colgar, ajuste de metal","Larga, para llevar el celular colgado. Se ajusta con traba de metal."],
-"n_sco":["Para llevar el celu colgado","Cordón para llevar el celular colgado y con las manos libres."],
-"n_snc":["Corta y reforzada","Cordón corto reforzado, para la muñeca."],
-"n_snl":["Larga y reforzada","Cordón largo reforzado, para llevar el celular colgado."],
-"n_snco":["Largo, para colgar","Cordón largo para llevar el celular colgado."],
-"n_sca":["Largo regulable","Correa regulable que se engancha a la funda."],
-"n_scs":["Larga, con strass","Para llevar el celular colgado, con detalle de strass."],
-"n_sst":["Reforzada, para la muñeca","Correa reforzada que se engancha a la funda y evita caídas."],
-"n_pca":["Cuidá el cabezal y el cable","Cubre el cabezal de 20W y refuerza la parte del cable que más se rompe."],
-"n_com":["Refuerza la punta del cable","Animalito que va en la punta del cable, justo donde se suele cortar."],
-"n_pin":["","Tapa la entrada de carga para que no junte pelusa ni polvo."]};
-/* Fotos grandes del proveedor; si alguna falla se ve la foto propia */
-const HDB="https://elbajoimportadora.com/wp-content/uploads/",HD={"n_silap":"2026/04/b_podrias_agrandarla_i-4_upscayl_1x_upscayl-standard-4x.webp","n_fap":"2026/09/D_651869-MLA75703463768_042024-O_upscayl_4x_upscayl-standard-4x_11zon.webp","n_ecoap":"2026/05/Funda-Eco-Cuero-Azul.webp","n_app3":"2026/09/apple-airpods-pro-3ra-gen_upscayl_1x_upscayl-standard-4x.png","n_epacr":"2026/05/apple-earpods-white-iphone-7-to-iphone-x1-be72104a6ea45ccdf416013966710772-640-0_upscayl_1x_upscayl-standard-4x_11zon.webp","n_cl20a":"2026/09/WhatsApp-Image-2026-08-31-at-3.11.02-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_c40":"2026/09/WhatsApp-Image-2026-08-31-at-3.05.26-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_ms3en1":"2026/06/ZEERA3-in-1FoldableTravelMagneticWirelessChargerMagSafeCompatibleforiPhone13_AppleWatch_AirPodsPro_33_upscayl_1x_upscayl-standard-4x_11zon-1.webp","n_bp10":"2025/06/BATP_11zon.webp","n_bp20":"2026/11/WhatsApp-Image-2026-11-23-at-1.49.02-PM_11zon-1.webp","n_turbo":"2026/11/Cargador-Turbo-Power-25-Motorola-Auto-Cable-V8-Entrada-USB_11zon.webp","n_popcor":"2026/09/popsocket-corazon_upscayl_1x_upscayl-standard-4x_11zon.webp","n_popbri":"2026/11/POPSOCKET-CORAZON-BRILLO.png","n_selfie":"2026/10/images-2_11zon.webp","n_standw":"2026/10/images-9_upscayl_4x_upscayl-standard-4x_11zon.webp","n_com":"2026/05/WhatsApp-Image-2026-05-20-at-2.14.12-PM_upscayl_1x_upscayl-standard-4x_11zon.webp","n_jack":"2026/10/WhatsApp-Image-2026-10-21-at-11.13.12-AM_upscayl_4x_upscayl-standard-4x_11zon.webp","n_inpods":"2024/08/Auricular-Bluetooth-INPODS-12-Colores-Opaco.webp"};
-/* Videos: archivo en /video, título, texto, producto */
-const VIDS=[['pro2','Todo lo que hacen los Pro 2','34 segundos','pro2'],['max','Tu cerebro te miente: 3 pruebas','42 segundos, escuchalo con auriculares','max']];
-P.forEach(p=>{const i=INFO[p.id];if(i){if(!p.nt)p.nt=i[0];p.d=i[1]}if(HD[p.id])p.hd=HDB+HD[p.id]});
-/* ===================================================================== */
-</script>
-<script>
-{
-
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
-const src=i=>/^https?:/.test(i)?i:`img/${i}.jpg`;
-const plano=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const pic=(p,cls='')=>p.img||p.hd?`<img class="${cls}" src="${p.hd||src(p.img)}" alt="${esc(p.n)}" loading="lazy"${p.fit||p.hd?' style="object-fit:contain;background:#fff"':''}${p.hd?` data-alt="${p.img?src(p.img):''}" data-ico="${esc(p.n)}"`:''}>`:`<div class="ico ${cls}">${esc(p.ico)}</div>`;
-document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||i.dataset.ico===undefined)return;const a=i.dataset.alt;if(a&&!i.src.endsWith(a)){i.src=a}else{const d=document.createElement('div');d.className='ico '+i.className;d.textContent=i.dataset.ico;i.replaceWith(d)}},true);
-const vidBox=v=>`<figure class="vid"><video controls playsinline preload="none" poster="video/${v[0]}.jpg" src="video/${v[0]}.mp4"></video><figcaption><b>${esc(v[1])}</b><small>${esc(v[2])}</small><button type="button" class="ver" data-id="${v[3]}">Ver producto</button></figcaption></figure>`;
-/* Categorías: [código, nombre, foto, qué productos entran]. El código también sirve de link: .../lucas-tecno/#perfumes */
-const SEC=(...l)=>p=>l.includes(p.sec);
-const CATS=[
- ['fundas','Fundas','silicone-premium',p=>p.cat==='f'],
- ['combos','Combos','combo-3-fundas',p=>p.cat==='c'],
- ['proteccion','Templados y cámara','ac-templado-9d',SEC('Templados','Cubre cámaras','Protectores')],
- ['cargadores','Cargadores y cables','cargador-2en1',SEC('Cargadores','Cargadores para auto','Cables')],
- ['accesorios','Correas y soportes','ac-strap',SEC('Para tu celu','Soportes','Correas y sogas')],
- ['auriculares','Auriculares','au-p9',p=>p.cat==='u'&&!p.sec.startsWith('Parlantes')],
- ['parlantes','Parlantes','ex-go5',p=>p.sec.startsWith('Parlantes')],
- ['smartwatch','Smartwatch','sw-z66',p=>p.cat==='s'],
- ['perfumes','Perfumes','pf-26',p=>p.cat==='p'],
- ['vapers','Vapers +18','vp-reign_b',p=>p.cat==='v']];
-const catOf=p=>CATS.find(c=>c[3](p));
-const VIVOS=P.filter(p=>!p.link);
-const TOP=['sil','msp','n_mssoft','tem','car','pro2','w_i8','p_go4'];
-// Templado de regalo según el total (sin contar templados): [desde $, cantidad]
-const GIFTS=[[15000,1],[30000,2]];
-const giftOf=k=>{const base=k.total-cart.filter(c=>byId(c.id).sec==='Templados').reduce((a,c)=>a+c.price*c.q,0);const g=[...GIFTS].reverse().find(x=>base>=x[0]);const nx=GIFTS.find(x=>base<x[0]);return{n:g?g[1]:0,base,nx}};
-let tab='all',cart=[],mas=false,mayor=false;
-try{mayor=sessionStorage.getItem('lt-18')==='1'}catch(e){}
-try{cart=JSON.parse(localStorage.getItem('lt-cart')||'[]')}catch(e){cart=[]}
-let lastMod='';try{lastMod=localStorage.getItem('lt-mod')||''}catch(e){}
-const save=()=>{try{localStorage.setItem('lt-cart',JSON.stringify(cart))}catch(e){}};
-const byId=id=>P.find(p=>p.id===id);
-
-$('#tabs').innerHTML=[['all','Inicio'],...CATS].map(([k,l])=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}">${l}</button>`).join('');
-$('#mf').innerHTML='<option value="">Todos los modelos</option>'+[...ALL,...L18].map(m=>`<option>iPhone ${m}</option>`).join('');
-$('#cats').innerHTML=CATS.map(([k,l,im,f])=>{const L=VIVOS.filter(f),pr=L.filter(p=>p.p).map(p=>p.p);return`<button type="button" class="cat" data-t="${k}"><img src="${src(im)}" alt="" loading="lazy"><span><b>${esc(l)}</b><small>${L.length} productos · desde ${money(Math.min(...pr))}</small></span></button>`}).join('');
-
-const card=p=>`<button type="button" class="card${p.so?' so':''}" data-id="${p.id}"><div class="ph">${pic(p)}${p.so?'<span class="tag no">Sin stock</span>':p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div><div class="bd"><h3>${esc(p.n)}</h3>${p.nt?`<div class="nt">${esc(p.nt)}</div>`:''}<div class="pr">${p.p?`<b>${money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}`:`<span class="cs">${p.so?'Avisame cuando entre':'Consultar precio'}</span>`}</div></div></button>`;
-const LIM=24;
-function render(){
-  const q=plano($('#q').value.trim()).split(/\s+/).filter(Boolean),mf=$('#mf').value.replace('iPhone ',''),or=$('#or').value,c=CATS.find(x=>x[0]===tab),libre=tab==='all'&&!q.length&&!mf&&!or;
-  document.querySelectorAll('#tabs [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tab));
-  $('#home').hidden=!libre;$('#regalo').hidden=tab==='vapers';$('#mf').hidden=['auriculares','parlantes','smartwatch','perfumes','vapers'].includes(tab);
-  let h='';
-  if(libre){
-    const top=TOP.map(byId).filter(Boolean);h=`<h2 class="sh">Lo más pedido</h2>`+top.map(card).join('')+`<h2 class="sh">Mirá cómo funcionan</h2><div class="vids">${VIDS.map(vidBox).join('')}</div>`;
-    for(const [k,l,,f] of CATS){if(k==='vapers')continue;const L=VIVOS.filter(p=>f(p)&&!p.so),v=L.filter(p=>!TOP.includes(p.id)&&p.p&&p.img).slice(0,4);h+=`<h2 class="sh">${esc(l)}<button type="button" class="ver" data-t="${k}">Ver los ${L.length}</button></h2>`+v.map(card).join('')}
-  }else{
-    let list=VIVOS.filter(p=>(!c||c[3](p))&&(c||p.cat!=='v'||(mayor&&q.length))&&(!mf||!p.m||p.m.includes(mf))&&(!mf||c||p.m));
-    if(q.length)list=list.filter(p=>{const t=plano([p.n,p.nt,p.d,p.sec,(catOf(p)||[])[1],...(p.m||[]).map(m=>'iphone '+m)].join(' '));return q.every(w=>t.includes(w))});
-    if(or)list=[...list].sort((a,b)=>(!a.p)-(!b.p)||(or==='min'?a.p-b.p:b.p-a.p));else list=[...list].sort((a,b)=>!!a.so-!!b.so);
-    const n=list.length,cut=!mas&&n>LIM+6;const vis=cut?list.slice(0,LIM):list;
-    if(tab==='vapers'&&!mayor)h=`<div class="edad"><h2>Solo para mayores de 18 años</h2><p>Los vapers contienen nicotina, que es adictiva. No tienen garantía.</p><button type="button" class="main" data-mayor>Soy mayor de 18</button></div>`;
-    else if(!n&&!c&&!mayor&&VIVOS.some(p=>p.cat==='v'&&q.every(w=>plano(p.n+' vaper vapers vape').includes(w))))h=`<div class="empty">Eso está en la sección de vapers, solo para mayores de 18.<br><button type="button" class="main" data-t="vapers" style="width:auto;padding:0 22px">Ir a vapers</button></div>`;
-    else if(!n)h=`<div class="empty">No encontré productos con ese filtro.<br><a class="main wa2" style="display:inline-grid;place-items:center;text-decoration:none;width:auto;padding:0 22px" target="_blank" rel="noopener" href="${waLink('Hola Lucas! Busco: '+($('#q').value.trim()||mf))}">Preguntame por WhatsApp</a></div>`;
-    else{const T=c?c[1]:q.length?`Resultados de “${esc($('#q').value.trim())}”`:'Todos los productos';
-      if(or||!c)h=`<h2 class="sh">${T}<small>${n} ${n>1?'productos':'producto'}</small></h2>`+vis.map(card).join('');
-      else h=[...new Set(vis.map(p=>p.sec))].map(sc=>{const it=vis.filter(p=>p.sec===sc),all=list.filter(p=>p.sec===sc).length;return`<h2 class="sh">${esc(sc)}<small>${all} ${all>1?'productos':'producto'}</small></h2>`+it.map(card).join('')}).join('');
-      if(cut)h+=`<button type="button" class="vermas" data-mas>Ver ${n-LIM} más</button>`;
-      if(tab==='perfumes')h+=`<p class="nota">Consultá disponibilidad antes de pagar. Llevando 3 o más originales baja el precio: <a href="perfumes/index.html">mirá la página de perfumes</a>.</p>`}
-  }
-  $('#grid').classList.toggle('ini',libre);$('#grid').innerHTML=h;
-}
-function irA(k,subir){tab=CATS.some(c=>c[0]===k)?k:'all';mas=false;$('#q').value='';$('#or').value='';if($('#mf').hidden||tab==='all')$('#mf').value='';render();const b=$(`#tabs [data-t="${tab}"]`);b.parentElement.scrollLeft=b.offsetLeft-b.parentElement.clientWidth/2+b.offsetWidth/2;if(subir)scrollTo({top:tab==='all'?0:$('#lista').offsetTop-56});try{history.replaceState(null,'',tab==='all'?location.pathname+location.search:'#'+tab)}catch(e){}}
-
-function priceOf(p,vi,mod,ex){const n17=L17.includes(mod)||L18.includes(mod);let v=vi>=0?p.v[vi][1]:(p.p17&&n17?p.p17:p.p);if(p.add17&&L17.includes(mod))v+=p.add17;if(ex&&p.ex)v+=p.ex[1];return v}
-function waLink(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
-
-function openP(id){
-  const p=byId(id),n=p.units||1;
-  let h=`<div class="hd"><h2 id="pt" style="font-size:22px">${esc(p.n)}</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>${pic(p,'big')}`;
-  if(p.alt)h+=`<div class="collage" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px">${p.alt.map(a=>`<img src="${src(a)}" alt="" loading="lazy" style="grid-row:auto;aspect-ratio:1">`).join('')}</div>`;
-  if(p.nt)h+=`<p style="color:var(--mut);margin:0 0 6px">${esc(p.nt)}</p>`;
-  if(p.d)h+=`<p style="margin:0 0 8px">${esc(p.d)}</p>`;
-  const vd=VIDS.find(v=>v[3]===p.id);if(vd)h+=`<details class="dv"><summary>▶ Mirá el video (${esc(vd[2].split(',')[0])})</summary><video controls playsinline preload="none" poster="video/${vd[0]}.jpg" src="video/${vd[0]}.mp4"></video></details>`;
-  if(p.so){h+=`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${waLink('Hola Lucas! Avisame cuando tengas: '+p.n)}" target="_blank" rel="noopener">Avisame cuando entre</a>`;
-  }else if(!p.p){
-    h+=p.link?`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${p.link}" target="_blank" rel="noopener">Ver catálogo</a>`:'';
-    h+=`<a class="main wa2" style="display:grid;place-items:center;text-decoration:none" href="${waLink('Hola Lucas! Quiero consultar precio y modelos de: '+p.n)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>`;
-  }else{
-    h+=`<div class="pr" style="margin:6px 0"><b style="font-size:26px" id="pp">${money(p.p)}</b>${p.old?`<s>${money(p.old)}</s>`:''}</div>`;
-    if(p.v)h+=`<label for="pv">Opción</label><select id="pv">${p.v.map((v,i)=>`<option value="${i}">${esc(v[0])} · ${money(v[1])}</option>`).join('')}</select>`;
-    if(p.line)h+=`<div class="meter" id="pli">${Object.values(LINES).map(l=>`<b>${l.n}:</b> ${money(l.p[0])} c/u · 2 x ${money(l.p[1])} · 3 x ${money(l.p[2])}`).join('<br>')}</div>`;
-    for(let i=0;i<n;i++){
-      if(p.m)h+=`<label for="pm${i}">Modelo de iPhone${n>1?' (funda '+(i+1)+')':''}</label><select id="pm${i}"><option value="">Elegí tu modelo</option>${p.m.map(m=>`<option>iPhone ${m}</option>`).join('')}</select>`;
-      h+=`<label for="pc${i}">${p.cat==='v'?'Sabor':p.cat==='p'?'Comentario':p.m?'Color o diseño':'Color'}${n>1?' (funda '+(i+1)+')':''} <span style="font-weight:400;color:var(--mut)">${p.co?'tocá uno':'opcional'}</span></label>`;
-      if(p.co)h+=`<div class="chips" data-for="pc${i}">${p.co.map(c=>`<button type="button" class="chip" data-co="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
-      h+=`<input id="pc${i}" placeholder="${p.co?'O escribí otro color o diseño':p.cat==='p'?'Ej: es para regalo':p.cat==='v'?'Ej: frutilla, menta, el que tengas':'Ej: rosa, negro, el que tengas'}">`;
-    }
-    if(n===1)h+=`<label>Cantidad</label><div class="qty"><button type="button" data-q="-1" aria-label="Menos">−</button><output id="pq">1</output><button type="button" data-q="1" aria-label="Más">+</button></div>`;
-    if(p.ex)h+=`<label style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);font-weight:500;margin-top:14px"><input type="checkbox" id="pex" style="width:22px;height:22px;min-height:0"><span>${esc(p.ex[0])} por <b>${money(p.ex[1])}</b> más <s style="color:var(--mut)">${money(p.ex[2])}</s></span></label>`;
-    if(p.add17)h+=`<p style="font-size:13px;color:var(--mut);margin:8px 0 0">Línea 17: ${money(p.add17)} más.</p>`;
-    h+=`<p id="perr" style="color:var(--acc);margin:8px 0 0;min-height:1em;font-size:14px"></p><button class="main" type="button" id="padd">Agregar al pedido</button>`;
-  }
-  const rel=VIVOS.filter(x=>x.id!==p.id&&x.sec===p.sec&&x.p&&!x.so&&(x.img||x.hd)).sort((x,y)=>Math.abs(x.p-p.p)-Math.abs(y.p-p.p)).slice(0,3);if(rel.length>1)h+=`<h3 style="font-size:18px;margin:22px 0 10px">También te puede gustar</h3><div class="rel">${rel.map(card).join('')}</div>`;
-  h+=`<button type="button" class="comp" data-comp="${p.id}">Compartir este producto</button>`;
-  $('#ppane').innerHTML=h;$('#ppane').scrollTop=0;$('#psheet').classList.add('on');
-  if(lastMod)for(let i=0;i<n;i++){const s=$('#pm'+i);if(s&&[...s.options].some(o=>o.value==='iPhone '+lastMod))s.value='iPhone '+lastMod}
-  const pv=$('#pv');
-  if(!p.line&&p.p){const upd=()=>{const s=$('#pm0'),e=$('#pex');$('#pp').textContent=money(priceOf(p,pv?+pv.value:-1,s?s.value.replace('iPhone ',''):'',e&&e.checked))};
-    [pv,$('#pm0'),$('#pex')].forEach(el=>{if(el)el.addEventListener('change',upd)})}
-  if(p.line&&n===1){const s=$('#pm0');s.onchange=()=>{if(s.value)$('#pp').textContent=money(LINES[lineOf(s.value.replace('iPhone ',''))].p[0])}}
-  const s0=$('#pm0');if(s0&&s0.value)s0.dispatchEvent(new Event('change'));
-  const add=$('#padd');if(add)add.onclick=()=>{
-    const items=[],mods=[];
-    for(let i=0;i<n;i++){
-      const m=p.m?$('#pm'+i).value:'';
-      if(p.m&&!m){$('#perr').textContent='Elegí el modelo de iPhone'+(n>1?' de cada funda':'');return}
-      if(m){lastMod=m.replace('iPhone ','');try{localStorage.setItem('lt-mod',lastMod)}catch(e){}}
-      mods.push(m.replace('iPhone ',''));
-      items.push([m,$('#pc'+i).value.trim()].filter(Boolean).join(' · '));
-    }
-    if(p.line){
-      const q=n===1?+$('#pq').value:1,pid=p.as||p.id;
-      items.forEach((d,i)=>{const ln=lineOf(mods[i]),key=pid+'||'+d,ex=cart.find(c=>c.key===key);
-        if(ex)ex.q+=q;else cart.push({key,id:pid,opt:'',det:d,q,price:LINES[ln].p[0],ln})});
-      save();updCart();afterAdd(p,mods[0]);return;
-    }
-    const vi=pv?+pv.value:-1,q=n===1?+$('#pq').value:1;
-    const exOn=!!($('#pex')&&$('#pex').checked);
-    const opt=[vi>=0?p.v[vi][0]:'',exOn?'+ correa con brillos':''].filter(Boolean).join(' ');
-    const key=p.id+'|'+opt+'|'+items.join('/');
-    const ex=cart.find(c=>c.key===key);
-    if(ex)ex.q+=q;else cart.push({key,id:p.id,opt,det:items.join(' / '),q,price:priceOf(p,vi,mods[0],exOn)});
-    save();updCart();afterAdd(p,mods[0]);
-  };
-}
-const UPS=[['tem',0,'Templado clásico'],['tem',1,'Templado antiespía'],['cub',-1,'Cubre cámaras'],['corr',-1,'Correa con brillos']];
-function afterAdd(p,mod){
-  if(!(p.cat==='f'||p.as)||!mod){close();return}
-  const list=UPS.map(([id,vi,lb],i)=>{const q=byId(id);if(!q||(q.m&&!q.m.includes(mod)))return'';const pr=priceOf(q,vi,mod,false);
-    return`<div class="line">${pic(q)}<div><b>${esc(lb)}</b><small>Para iPhone ${esc(mod)}</small></div><button type="button" class="up" data-up="${i}" data-mod="${esc(mod)}">+ ${money(pr)}</button></div>`}).join('');
-  $('#ppane').innerHTML=`<div class="hd"><h2 id="pt" style="font-size:22px">¡Listo, agregado!</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
-  <p style="margin:0 0 6px;color:var(--mut)">Completá la protección de tu iPhone ${esc(mod)}:</p>${list}
-  <button class="main" type="button" data-gocart>Ver mi pedido</button>
-  <button type="button" data-close style="width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);background:var(--bg);border-radius:14px;font-weight:600">Seguir comprando</button>`;
-  $('#psheet').classList.add('on');
-}
-function close(){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
-
-function calc(){
-  let combos=0,loose=0,fa=0,faU=0;const lu={a:0,b:0};
-  for(const c of cart){const p=byId(c.id);
-    if(c.ln)lu[c.ln]+=c.q;
-    else if(p.cat==='c')combos+=c.price*c.q;
-    else{loose+=c.price*c.q;if(p.cat==='f'||p.cat==='a'){fa+=c.price*c.q;faU+=c.q}}}
-  const lt={};let sil=0,silU=0;
-  for(const k in lu){const u=lu[k],P3=LINES[k].p,r=u%3;lt[k]=Math.floor(u/3)*P3[2]+(r===2?P3[1]:r===1?P3[0]:0);sil+=lt[k];silU+=u}
-  const tier=[...TIERS].reverse().find(t=>faU>=t.min);
-  const off=tier?Math.round(fa*tier.off/100):0;
-  const next=TIERS.find(t=>faU<t.min);
-  const full=cart.reduce((a,c)=>a+c.price*c.q,0);
-  return{lu,lt,silU,sil,combos,loose,fa,faU,off,tier,next,total:sil+combos+loose-off,full,count:cart.reduce((a,c)=>a+c.q*(byId(c.id).units||1),0)};
-}
-function updCart(){
-  const k=calc();
-  $('#cartbtn').classList.toggle('on',cart.length>0);
-  $('#cc').textContent=k.count;$('#ct').textContent=money(k.total);
-  if($('#csheet').classList.contains('on'))openCart();
-}
-function openCart(){
-  const k=calc();
-  if(!cart.length){close();return}
-  let h=`<div class="hd"><h2 id="ctt" style="font-size:22px">Mi pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>`;
-  h+=cart.map((c,i)=>{const p=byId(c.id);return`<div class="line">${pic(p)}<div><b>${c.q>1?c.q+' × ':''}${esc(p.n)}</b><small>${esc([c.opt,c.det].filter(Boolean).join(' · '))}</small><span class="cq"><button type="button" data-cq="${i}" data-d="-1" aria-label="Uno menos">−</button><output>${c.q}</output><button type="button" data-cq="${i}" data-d="1" aria-label="Uno más">+</button></span><button class="rm" type="button" data-rm="${i}">Quitar</button></div><b>${c.ln?'':money(c.price*c.q)}</b></div>`}).join('');
-  h+='<div class="tot">';
-  for(const l in k.lu)if(k.lu[l])h+=`<div><span>Fundas ${LINES[l].n} × ${k.lu[l]}${k.lu[l]>1?' (promo)':''}</span><span>${money(k.lt[l])}</span></div>`;
-  if(k.combos)h+=`<div><span>Combos</span><span>${money(k.combos)}</span></div>`;
-  if(k.loose)h+=`<div><span>Productos sueltos</span><span>${money(k.loose)}</span></div>`;
-  if(k.off)h+=`<div class="d"><span>Descuento ${k.tier.off}% por cantidad</span><span>−${money(k.off)}</span></div>`;
-  if(k.full>k.total)h+=`<div class="d"><span>Estás ahorrando</span><span>${money(k.full-k.total)}</span></div>`;
-  const G=giftOf(k);if(G.n)h+=`<div class="d"><span>🎁 ${G.n} templado${G.n>1?'s':''} de regalo</span><span>$0</span></div>`;
-  h+=`<div class="g"><span>Total</span><span>${money(k.total)}</span></div></div>`;
-  if(G.nx){const pct=Math.min(100,G.base/G.nx[0]*100);h+=`<div class="meter">🎁 Sumá <b>${money(G.nx[0]-G.base)}</b> más y te llevás <b>${G.nx[1]>1?G.nx[1]+' templados':'un templado'} de regalo</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}else h+=`<div class="meter">🎁 ¡Ganaste ${G.n} templados de regalo! Decime el modelo de iPhone en el comentario.</div>`;
-  for(const l in k.lu)if(k.lu[l]%3===2){const P3=LINES[l].p;h+=`<div class="meter">Sumá 1 funda más de ${LINES[l].n} y te llevás 3 por ${money(P3[2])} (pagás solo ${money(P3[2]-P3[1])} más).</div>`}
-  if(k.next){const pct=Math.min(100,k.faU/k.next.min*100);h+=`<div class="meter">Sumá <b>${k.next.min-k.faU}</b> ${k.next.min-k.faU>1?'productos':'producto'} más de fundas o accesorios y tenés <b>${k.next.off}% de descuento</b>.<div class="tr"><i style="width:${pct}%"></i></div></div>`}
-  h+=`<label for="cn">Tu nombre</label><input id="cn" autocomplete="name" placeholder="Nombre y apellido">
-  <label>¿Cómo lo recibís?</label><div class="opts">
-  <label><input type="radio" name="en" value="Uber Flash (Tucumán Capital)" checked><span><b>Uber Flash</b><br><small>Tucumán Capital, el envío lo pagás aparte</small></span></label>
-  <label><input type="radio" name="en" value="Envío a otra ciudad (Andreani / Vía Cargo)"><span><b>Envío a todo el país</b><br><small>Andreani o Vía Cargo, 2 a 5 días hábiles</small></span></label>
-  <label><input type="radio" name="en" value="Retiro en zona Plazoleta Mitre"><span><b>Retiro en Plazoleta Mitre</b><br><small>Coordinamos día y hora por WhatsApp</small></span></label></div>
-  <label for="cd">Dirección o ciudad <span style="font-weight:400;color:var(--mut)">si es envío</span></label><input id="cd" autocomplete="street-address">
-  <label for="co">Comentario <span style="font-weight:400;color:var(--mut)">opcional</span></label><textarea id="co" rows="2"></textarea>
-  <p style="font-size:14px;color:var(--mut);margin:12px 0 0">Te confirmo stock por WhatsApp antes de que pagues. Pago por transferencia al alias <b>lucastecno.25</b>.</p>
-  <p id="cerr" style="color:var(--acc);margin:6px 0 0;min-height:1em;font-size:14px"></p>
-  <a class="main wa2" id="send" href="https://wa.me/${WA}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Enviar pedido por WhatsApp</a>`;
-  $('#cpane').innerHTML=h;$('#csheet').classList.add('on');
-  $('#send').onclick=e=>{
-    const nm=$('#cn').value.trim(),en=document.querySelector('input[name=en]:checked').value,dir=$('#cd').value.trim();
-    if(!nm){e.preventDefault();$('#cerr').textContent='Poné tu nombre así sé quién sos';return}
-    if(!en.startsWith('Retiro')&&!dir){e.preventDefault();$('#cerr').textContent='Poné tu dirección o ciudad para el envío';return}
-    let t=`Hola Lucas! Soy ${nm} 👋 Te hago este pedido desde la web:\n\n`;
-    t+=cart.map(c=>{const p=byId(c.id);return`• ${c.q>1?c.q+' x ':''}${p.n}${c.opt?' ('+c.opt+')':''}${c.det?'\n   '+c.det:''}`}).join('\n');
-    t+='\n\n';
-    for(const l in k.lu)if(k.lu[l])t+=`Fundas ${LINES[l].n} x${k.lu[l]}: ${money(k.lt[l])}\n`;
-    if(k.combos)t+=`Combos: ${money(k.combos)}\n`;
-    if(k.loose)t+=`Productos sueltos: ${money(k.loose)}\n`;
-    if(k.off)t+=`Descuento ${k.tier.off}%: -${money(k.off)}\n`;
-    {const G=giftOf(k);if(G.n)t+=`🎁 Regalo: ${G.n} templado${G.n>1?'s':''} (te paso el modelo)\n`;}
-    t+=`*TOTAL: ${money(k.total)}*\n\nEntrega: ${en}${dir?'\nDirección: '+dir:''}`;
-    const co=$('#co').value.trim();if(co)t+=`\nComentario: ${co}`;
-    e.currentTarget.href=waLink(t);
-  };
-}
-
-document.addEventListener('click',e=>{
-  const t=e.target;
-  const tb=t.closest('[data-t]');if(tb){irA(tb.dataset.t,true);return}
-  if(t.closest('[data-mas]')){mas=true;render();return}
-  if(t.closest('[data-mayor]')){mayor=true;try{sessionStorage.setItem('lt-18','1')}catch(e){}render();return}
-  const cp=t.closest('[data-comp]');if(cp){const p=byId(cp.dataset.comp),u=location.origin+location.pathname+'#'+p.id,tx=p.n+(p.p?' · '+money(p.p):'');(navigator.share?navigator.share({title:p.n,text:tx,url:u}):navigator.clipboard.writeText(tx+'\n'+u).then(()=>{cp.textContent='Link copiado'})).catch(()=>{});return}
-  const up=t.closest('[data-up]');if(up){if(up.disabled)return;const [id,vi,lb]=UPS[+up.dataset.up],q=byId(id),mod=up.dataset.mod,det='iPhone '+mod,opt=vi>=0?q.v[vi][0]:'',key=q.id+'|'+opt+'|'+det,ex=cart.find(c=>c.key===key);
-    if(ex)ex.q++;else cart.push({key,id:q.id,opt,det,q:1,price:priceOf(q,vi,mod,false)});save();updCart();up.textContent='Agregado';up.disabled=true;return}
-  if(t.closest('[data-gocart]')){close();openCart();return}
-  const cd=t.closest('.card,.vid [data-id]');if(cd){openP(cd.dataset.id);return}
-  if(t.closest('[data-close]')||t.classList.contains('sheet')){close();return}
-  const qb=t.closest('[data-q]');if(qb){const o=$('#pq');o.value=o.textContent=Math.max(1,+o.textContent+ +qb.dataset.q);return}
-  const ch=t.closest('[data-co]');if(ch){const box=ch.parentElement,inp=$('#'+box.dataset.for);box.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b===ch));inp.value=ch.dataset.co;return}
-  const cq=t.closest('[data-cq]');if(cq){const c=cart[+cq.dataset.cq];c.q+=+cq.dataset.d;if(c.q<1)cart.splice(+cq.dataset.cq,1);save();updCart();if(cart.length)openCart();return}
-  const rm=t.closest('[data-rm]');if(rm){cart.splice(+rm.dataset.rm,1);save();updCart();if(cart.length)openCart();return}
-  if(t.closest('#cartbtn'))openCart();
-});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-['q','mf','or'].forEach(i=>$('#'+i).addEventListener(i==='q'?'input':'change',()=>{mas=false;render()}));
-function porLink(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(CATS.some(c=>c[0]===h))irA(h,true);else{const p=h&&byId(h);if(p&&!p.link&&(p.cat!=='v'||mayor)){openP(h)}}}
-addEventListener('hashchange',porLink);
-cart=cart.filter(c=>byId(c.id)&&!(byId(c.id).line&&!c.ln));
-render();updCart();porLink();
-}
-</script>
+<nav class="nv" aria-label="Accesos">
+ <button type="button" data-ir=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Inicio</button>
+ <button type="button" data-arbol><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Categorías</button>
+ <button type="button" class="pd" data-pedido id="pdm"></button>
+ <a id="wab" href="https://wa.me/5493815600218" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.700z"/><path d="M9 9.500c.3 2.800 2.700 5.200 5.500 5.500" stroke-linecap="round"/></svg>WhatsApp</a>
+</nav>
+<div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="st"><div class="pn" id="pn"></div></div>
+<div class="ok" id="ok" role="status"></div>
+<script src="datos/minorista.js?v=mydl6ld7"></script>
+<script src="datos/mayorista.js?v=mydl6ld7"></script>
+<script src="datos/perfumes.js?v=mydl6ld7"></script>
+<script>const FOTO=new Set(["a9s","aci","akc","akj","ap3","ap4","awc","bat","bms","bor","brc","brr","bull","c-cbcarga","c-cbini","c-cbmag","c-cbmay","c-cbplus","c-cbpro","c-cbs1","c-cbs2","c-cbs3","c35","c60","c60a","cabc","cabm","cap","car","circ","clr","cor","corr","cub","cubm","czc","czp","ear","ejk","f9","g9d","gam","holo","i17","imp","jbl","jug","k2c","k3","kaur","kb1","kb2","kb3","kb4","kbri","kcab","kcar","kcub","kcz","kftc","kpar","kpre","ksop","ksw","ktem","m-ad20","m-cam","m-cam17","m-ccc","m-cccmt","m-ccl","m-cml","m-cul","m-rel","m-tpr","m15","m90","mag","max","met","msc","mse","msfc","msp","msr","n_ad25","n_ad25r","n_ad35","n_ad35r","n_add","n_app2s","n_app3","n_au20","n_au45","n_bp10","n_bp20","n_bri","n_butter","n_c40","n_cab5","n_cc20","n_cl20","n_cl25a","n_cl2m","n_cl35","n_cmcc","n_com","n_corcor","n_corcorta","n_cormet","n_css","n_ctc","n_ecoap","n_ecoap4","n_ecocuero","n_epacr","n_epp","n_fap","n_fapa","n_fas","n_frosty","n_fulldiam","n_glossy","n_glow","n_gucci","n_inpods","n_jack","n_jbl760","n_leon","n_macap4","n_ms3en1","n_msco","n_msdiam","n_msmate","n_msop","n_mssoft","n_mujiedi","n_natbri","n_neon","n_pca","n_pegat","n_pin","n_poc","n_pod","n_pol","n_popbri","n_popcor","n_portac","n_rt918","n_s120","n_s25","n_s45","n_s806","n_sca","n_sco","n_scs","n_selfie","n_silap","n_snc","n_snco","n_snl","n_sol45","n_sopapa","n_sot","n_sst","n_standw","n_surt","n_tra","n_tra17","n_turbo","n_venc","n_yx36","o_jbl0","o_jbl1","o_jbl2","o_jbl3","o_jbl4","o_jbl5","p9","p9g","p_clip5","p_go4","p_go5","pf1","pf11","pf14","pf16","pf2","pf24","pf26","pf28","pf31","pf37","pf38","pf39","pf4","pf40","pf41","pf42","pf43","pf44","pf46","pf47","pf48","pf49","pf50","pf6","pf61","pf62","pf63","pf64","pf65","pf68","pf69","pf70","pf71","pf72","pf74","pf75","pf76","pf78","pf80","pf81","pf82","pf86","pf88","pf89","pf90","pf91","pf92","pf93","pf95","pf96","pf99","pro2","puf","rfc","sei","sel","sil","sop","sw","tar","tem","tven","v_blacksheep","v_ebcreate","v_ebdesign","v_elf30k","v_elf40ktrio","v_elfbc5000","v_flavorbeast","v_funky","v_iceking","v_ignite2500","v_ignitemix","v_ignitevsweet","v_lenox15","v_lenox60","v_liquido","v_lostmary5000","v_lostmarymo","v_orion","v_palette_b","v_rabbeats","v_reign_b","v_smok","ven","vent","w_gt5","w_i8","w_s7u","w_s9","w_t500","w_z66","x-ac-cable-cc","x-ac-cable-usb-light","x-ac-lens-brillo","x-ac-lens-varios","x-au-earpods-light","x-au-p9-colores","x-magsafe-17","x-silicone-case","x-silicone-colores"]);</script>
+<script src="tienda.js?v=mydl6ld7"></script>
 </body>
 </html>

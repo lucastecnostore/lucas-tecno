@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121214,#f3f3f5);--mut:light-dark(#62626c,#a3a3ad);--line:light-dark(#e7e7ec,#2a2a31);--card:light-dark(#f6f6f8,#18181d);--acc:#d6195f;--acc2:light-dark(#fde7ef,#2a1220);--wa:#12a150}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#121214,#f3f3f5);--mut:light-dark(#62626c,#a3a3ad);--line:light-dark(#e7e7ec,#2a2a31);--card:light-dark(#f6f6f8,#18181d);--acc:#6b2cff;--acc2:light-dark(#f0eaff,#2a1220);--wa:#12a150}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -411,7 +411,7 @@ function lensTex(){return ck('lens',()=>{const N=256,[c,x]=cv(N,N);const g=x.cre
  x.fillStyle='#020306';x.beginPath();x.arc(128,128,34,0,7);x.fill();x.fillStyle='rgba(255,255,255,.75)';x.beginPath();x.arc(104,100,9,0,7);x.fill();
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})}
 function screenTex(pc,notch){const d=new Date();const ds=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});return ck('scr'+pc+notch+ds,()=>{const w=600,h=1240,[c,x]=cv(w,h);
- const g=x.createLinearGradient(0,0,w*.5,h);g.addColorStop(0,mix(pc,.2));g.addColorStop(.55,mix(pc,-.4));g.addColorStop(1,'#d6195f');x.fillStyle=g;x.fillRect(0,0,w,h);
+ const g=x.createLinearGradient(0,0,w*.5,h);g.addColorStop(0,mix(pc,.2));g.addColorStop(.55,mix(pc,-.4));g.addColorStop(1,'#6b2cff');x.fillStyle=g;x.fillRect(0,0,w,h);
  x.fillStyle='rgba(255,255,255,.1)';x.beginPath();x.arc(w*.85,h*.75,320,0,7);x.fill();x.beginPath();x.arc(w*.1,h*.35,200,0,7);x.fill();
  x.fillStyle='#fff';x.textAlign='center';x.font='500 30px Inter,sans-serif';x.fillText(ds,w/2,245);x.font='800 170px Archivo,sans-serif';x.fillText('9:41',w/2,410);
  x.fillStyle='#000';if(notch==='n'){x.beginPath();x.roundRect(w*.27,-20,w*.46,82,34);x.fill()}else{x.beginPath();x.roundRect(w*.36,34,w*.28,62,31);x.fill()}
@@ -689,7 +689,7 @@ function rAcc(){
  const T=(ped.length?pedTotal():0)+parts().reduce((a,x)=>a+x.p,0),nx=T<15000?15000:30000;$('#gift').innerHTML=T>=30000?'<b>Te ganaste 2 templados de regalo.</b><div><u style="width:100%"></u></div>':T>=15000?`<b>Te ganaste un templado de regalo.</b> Con ${money(nx-T)} más, son 2.<div><u style="width:${T/nx*100}%"></u></div>`:`Te faltan <b>${money(nx-T)}</b> para llevarte un templado de regalo.<div><u style="width:${T/nx*100}%"></u></div>`}
 /* combina por color: mismo tono, contraste o brillo */
 const hsl=c=>{const[r,g,b]=hex(c).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m,l=(M+m)/2;let h=0;if(d)h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,d?d/(1-Math.abs(2*l-1)):0,l]};
-let mg=0;function magic(){const c=caseO(),cc=VIEWS[c.id]?VIEWS[c.id][S.cc][1]:'#d6195f',A=hsl(cc),st=mg++%3;
+let mg=0;function magic(){const c=caseO(),cc=VIEWS[c.id]?VIEWS[c.id][S.cc][1]:'#6b2cff',A=hsl(cc),st=mg++%3;
  const sco=(a,o)=>{const B=hsl(a[1]),dh=Math.abs(((B[0]-A[0]+540)%360)-180);if(A[1]<.14)return o===0?B[1]*2+Math.abs(B[2]-A[2]):-B[1]+Math.abs(B[2]-A[2])*.3;return o===0?dh/60+Math.abs(B[2]-A[2])+(B[1]<.14?1.5:0):Math.abs(dh-180)/60+(B[1]<.2?1.5:0)};
  const best=(g,o,f)=>ACC[g].map((a,i)=>[a,i]).filter(q=>!q[0][3]&&(!f||f(q[0]))).sort((p,q)=>sco(p[0],o)-sco(q[0],o))[0][1];
  S.ac=st===0?{v:best('v',0),n:best('n',0)}:st===1?{v:best('v',1),n:best('n',1)}:{c:best('c',0),v:best('v',0,a=>a[2]==='n_pegat')};
@@ -727,7 +727,7 @@ const cname=()=>{const c=caseO();return c.n+(c.cols&&c.cols.length>1&&!NC.includ
 const loadI=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
 const cover=(x,i,X,Y,w,h)=>{const iw=i.naturalWidth||i.width,ih=i.naturalHeight||i.height,k=Math.max(w/iw,h/ih),W=w/k,H=h/k;x.drawImage(i,(iw-W)/2,(ih-H)/2,W,H,X,Y,w,h)};
 function fitText(x,t,max,size,f){do{x.font=f.replace('$',size);size-=2}while(x.measureText(t).width>max&&size>20)}
-function foot(x,a,b){x.fillStyle='#d6195f';x.fillRect(0,1610,1080,310);x.fillStyle='#fff';x.textAlign='center';fitText(x,a,980,66,'800 $px Archivo,sans-serif');x.fillText(a,540,1705);x.font='600 40px Inter,sans-serif';x.fillText(b,540,1770);x.font='800 44px Archivo,sans-serif';x.fillText('Probá la tuya gratis · @lucas_tecno_store',540,1860)}
+function foot(x,a,b){x.fillStyle='#6b2cff';x.fillRect(0,1610,1080,310);x.fillStyle='#fff';x.textAlign='center';fitText(x,a,980,66,'800 $px Archivo,sans-serif');x.fillText(a,540,1705);x.font='600 40px Inter,sans-serif';x.fillText(b,540,1770);x.font='800 44px Archivo,sans-serif';x.fillText('Probá la tuya gratis · @lucas_tecno_store',540,1860)}
 async function send(cv,txt){const bl=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92)),f=new File([bl],'mi-funda.jpg',{type:'image/jpeg'}),u=link();
  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:txt+' '+u});return}catch(e){if(e.name==='AbortError')return}}
  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='mi-funda.jpg';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3);try{await navigator.clipboard.writeText(u);toast('Imagen guardada y link copiado')}catch(e){toast('Imagen guardada')}}
@@ -735,7 +735,7 @@ async function shareOne(){const cv=document.createElement('canvas');cv.width=108
 function shareCmp(){const cv=document.createElement('canvas');cv.width=1080;cv.height=1920;const x=cv.getContext('2d');x.fillStyle='#fbe9f0';x.fillRect(0,0,1080,1920);const n=cmp.length;
  x.textAlign='center';x.fillStyle='#121214';x.font='800 92px Archivo,sans-serif';x.fillText('¿Cuál me compro?',540,150);
  const two=n<=2,w=two?610:500,h=two?674:553;
- cmp.forEach((d,i)=>{const X=two?235:n===3&&i===2?290:30+(i%2)*520,Y=two?205+i*696:330+Math.floor(i/2)*590;x.save();x.beginPath();x.roundRect(X,Y,w,h,40);x.clip();cover(x,d.cv,X,Y,w,h);x.restore();x.fillStyle='#d6195f';x.beginPath();x.arc(X+64,Y+64,46,0,7);x.fill();x.fillStyle='#fff';x.font='800 54px Archivo,sans-serif';x.fillText(i+1,X+64,Y+83)});
+ cmp.forEach((d,i)=>{const X=two?235:n===3&&i===2?290:30+(i%2)*520,Y=two?205+i*696:330+Math.floor(i/2)*590;x.save();x.beginPath();x.roundRect(X,Y,w,h,40);x.clip();cover(x,d.cv,X,Y,w,h);x.restore();x.fillStyle='#6b2cff';x.beginPath();x.arc(X+64,Y+64,46,0,7);x.fill();x.fillStyle='#fff';x.font='800 54px Archivo,sans-serif';x.fillText(i+1,X+64,Y+83)});
  foot(x,'Comentá '+cmp.map((_,i)=>i+1).join(', ').replace(/, (\d)$/,' o $1'),'Fundas para iPhone '+S.m);return cv}
 function rCmp(){$('#cmpsec').hidden=!cmp.length;$('#cmpn').textContent=cmp.length+' de 4';$('#cmp').innerHTML=cmp.map((d,i)=>`<div><img src="${d.u}" alt="Ver ${d.n}" data-ci="${i}"><p>${d.n}<br><b>${d.p?money(d.p):'Consultar'}</b></p><button type="button" data-cx="${i}" aria-label="Quitar de la comparación">×</button></div>`).join('');$('#cmpshare').hidden=cmp.length<2}
 $('#bgf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const b=await createImageBitmap(f,{imageOrientation:'from-image'});const k=Math.min(1,1920/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);myPic=c;bgi='foto';paintBg()}catch(_){toast('No pude abrir esa foto. Probá con otra.')}e.target.value=''});
