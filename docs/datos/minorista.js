@@ -45,7 +45,7 @@ const P=[
  {id:'i17',cat:'f',sec:'Fundas',n:'Importadas línea 17, únicas',img:'importadas-17',p:0},
  {id:'m15',cat:'f',sec:'Fundas',n:'Magnética MagSafe (13 / 14 / 15)',img:'magnetica-131415',p:0},
  {id:'k3',cat:'c',co:SILC,sec:'Combos',n:'Combo 3 Silicone Case',img:'combo-3-fundas',p:12000,old:18000,tag:'Más vendido',nt:'Elegí los 3 modelos y colores. Línea 17: 3 x $16.000',m:[...range('X / XS','16 Pro Max'),...L17],line:1,units:3,as:'sil'},
- {id:'kb1',cat:'c',sec:'Combos de protección',n:'Combo protección básica',img:'mw-tra',p:7500,tag:'Básico',nt:'Funda transparente anti-shock + templado clásico',m:ALL},
+ {id:'kb1',cat:'c',sec:'Combos de protección',n:'Combo protección básica',img:'mw-tra',p:6500,old:7000,p17:7000,tag:'Ahorrás $500',nt:'Funda transparente anti-shock + templado clásico. Línea 17: $7.000',m:ALL},
  {id:'kb2',cat:'c',sec:'Combos de protección',n:'Combo básico mejorado',img:'mw-tra',p:10000,old:11000,p17:11000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado clásico + cubre cámara. Línea 17: $11.000',m:ALL},
  {id:'kb3',cat:'c',sec:'Combos de protección',n:'Combo privacidad',img:'mw-tra',p:11000,old:12000,p17:12000,tag:'Ahorrás $1.000',nt:'Funda anti-shock + templado antiespía + cubre cámara. Línea 17: $12.000',m:ALL},
  {id:'kb4',cat:'c',co:SILC,sec:'Combos de protección',n:'Combo Silicone completo',img:'silicone-premium',p:11500,old:12500,p17:12500,tag:'Ahorrás $1.000',nt:'Silicone Case + templado clásico + cubre cámara. Línea 17 y 18: $12.500',m:[...ALL,...L18]},
